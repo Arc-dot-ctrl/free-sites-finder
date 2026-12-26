@@ -1,0 +1,25 @@
+# Changelog
+
+## v2 — 2026-12-26 (333 sites)
+
+- Added 223 newly researched and live-tested free sites (256 hidden gems
+  in total) across 20 categories.
+- New categories: Writing & text, Study & learning, Free photos/video/music.
+- Show-more paging (60 cards at a time) so the bigger catalogue stays fast
+  on phones; new quick searches and search synonyms.
+- Honest verification notes: a few famous official sites bot-block or time
+  out in automated link checks and are noted as such in the app.
+- Health & Security Checker: 13 passed, 3 warnings, 0 failed.
+- Paywall-trap candidates (preview-only downloaders, enterprise trials,
+  dead services) were excluded.
+
+## v1 — 2026-12-26 (110 sites)
+
+- First release: 110 verified free sites (81 hidden gems, 29 well-known)
+  across 17 categories.
+- Search by task, category chips, No-signup / Runs-in-browser /
+  Hidden-gems filters, sort options, empty state with suggestions.
+- Health & Security Checker with permissions audit:
+  13 passed, 3 warnings, 0 failed.
+- Note: remove.bg shut down on 2026-12-01 and redirects to Canva, so it is
+  explained in the app rather than listed as a standalone tool.

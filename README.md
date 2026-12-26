@@ -1,0 +1,43 @@
+# Free Sites Finder
+
+Find verified free websites for specific tasks — search by task (for example
+"convert PDF", "remove background", "OCR", "text to speech") and get free
+sites that do that job, mostly lesser-known hidden gems mixed with a few
+well-known ones.
+
+## What each site card shows
+
+- Official link (opens in a new tab), marked **Hidden gem** or **Well-known**
+- What task it is for, a short description, and how it works
+- Free limits (labelled **Unverified** where they could not be confirmed on
+  the official site — never invented)
+- Signup needed: yes or no
+- Runs in browser vs. files uploaded to a server
+- Privacy, watermark, or licence caution where relevant
+
+Only real, official HTTPS sites with a genuine free offer are listed.
+Clone, spam, phishing, fake-free (pay-to-download) and ad-trap sites are
+excluded.
+
+## Features
+
+- Instant search by task, with synonyms and quick-task shortcuts
+- Category filters, plus **No signup**, **Runs in browser**, and
+  **Hidden gems only** filters
+- Sort options, empty state with suggestions, mobile-friendly layout
+- Built-in **Health & Security Checker** with a permissions audit
+
+## Versions
+
+| Version | Date | Sites | Notes |
+| --- | --- | --- | --- |
+| [v1](versions/v1-110-sites/index.html) | 2026-12-26 | 110 | First release, 17 categories |
+| [v2](versions/v2-333-sites/index.html) | 2026-12-26 | 333 | 223 researched additions, 20 categories, Show-more paging |
+
+[`index.html`](index.html) at the repository root is always the latest
+version. Each version is a single self-contained HTML file — open it in any
+browser, no build step or server needed.
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version. New
+verified sites are researched, tested, and added on a weekly update cycle;
+each update lands here as a new version.

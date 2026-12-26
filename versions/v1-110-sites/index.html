@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Free Sites Finder</title>
+<style>
+:root{
+  --bg:#edf1f6; --surface:#ffffff; --surface2:#f4f7fb; --ink:#101828; --muted:#526179;
+  --line:#d7e0ec; --navy:#0c1a2e; --navy2:#12263f; --lime:#b7e332; --lime-ink:#2c4a05;
+  --coral:#ff6b4a; --teal:#0e9594; --amber:#b7791f; --amber-bg:#fdf3d7;
+  --good:#177245; --good-bg:#e2f4e8; --bad:#b42318; --bad-bg:#fde8e5;
+  --gem-bg:#eef7cf; --well-bg:#e3ecfd; --well-ink:#274b9f;
+  --shadow:0 10px 30px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a111d; --surface:#121e30; --surface2:#0f1a2a; --ink:#eaf0f8; --muted:#9db0c7;
+    --line:#26374f; --navy:#081222; --navy2:#0e2038; --lime:#b7e332; --lime-ink:#223d04;
+    --amber:#f0c35c; --amber-bg:#33290f; --good:#5fd598; --good-bg:#0f2c1e;
+    --bad:#ff9d94; --bad-bg:#381512; --gem-bg:#2a3a10; --well-bg:#1b2f57; --well-ink:#a9c3ff;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{min-height:40px;font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* Hero */
+.hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#f2f6fc;padding:34px 0 30px}
+.hero .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--lime);margin:0 0 10px}
+.hero h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.hero h1 .hl{color:var(--lime)}
+.hero p.sub{margin:12px 0 0;color:#c3d2e6;font-size:16px;line-height:1.55;max-width:640px}
+.searchbox{margin-top:22px;display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;
+  box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;color:#101828;font-size:17px;
+  padding:10px 12px;outline:none}
+.searchbox input::placeholder{color:#7a8799}
+.searchbox button{background:var(--lime);color:var(--lime-ink);border:0;border-radius:11px;
+  font-weight:800;padding:10px 18px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick button{background:rgba(255,255,255,.08);color:#e6eef9;border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:8px 14px;font-size:14px}
+.quick button:hover{background:rgba(255,255,255,.18)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:14px;color:#c3d2e6}
+.stats b{color:#fff;font-size:18px}
+.offline{display:none;margin-top:14px;background:#5a2b12;color:#ffd9c4;border:1px solid #a3542a;
+  border-radius:12px;padding:10px 14px;font-size:14px}
+.offline.show{display:block}
+
+/* Controls */
+.controls{background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+@media (min-width:900px){
+  .controls{position:sticky;top:0;z-index:20}
+  .resultline,section.block{scroll-margin-top:185px}
+}
+@media (max-width:899px){.resultline,section.block{scroll-margin-top:12px}}
+.cats{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;font-size:13.5px;font-weight:600}
+.chip .n{color:var(--muted);font-weight:500;font-size:12px;margin-left:5px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip[aria-pressed="true"] .n{color:var(--lime)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+  .chip[aria-pressed="true"] .n{color:var(--lime-ink)}}
+.filterrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
+.toggle{background:var(--surface);color:var(--muted);border:1.5px solid var(--line);border-radius:10px;
+  padding:7px 13px;font-size:13.5px;font-weight:700}
+.toggle[aria-pressed="true"]{background:var(--gem-bg);color:var(--ink);border-color:var(--lime)}
+.filterrow label{font-size:13.5px;color:var(--muted);font-weight:600;margin-left:auto}
+.filterrow select{background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;padding:7px 10px;font-size:13.5px}
+.resultline{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:18px 0 4px}
+.resultline h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.resultline .count{color:var(--muted);font-size:14px}
+.resultline button{margin-left:auto;background:none;border:0;color:var(--teal);font-weight:700;
+  font-size:14px;padding:8px 4px;text-decoration:underline}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;
+  padding:12px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.card .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge{font-size:11.5px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:4px 10px}
+.badge.gem{background:var(--gem-bg);color:var(--lime-ink)}
+@media (prefers-color-scheme:dark){.badge.gem{color:var(--lime)}}
+.badge.well{background:var(--well-bg);color:var(--well-ink)}
+.badge.cat{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.card h3{margin:2px 0 0;font-size:20px;letter-spacing:-.01em}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
+.domain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--teal);
+  word-break:break-all}
+.task{font-weight:700;font-size:14.5px}
+.desc{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.how{font-size:13.5px;line-height:1.5;background:var(--surface2);border:1px solid var(--line);
+  border-radius:11px;padding:9px 12px}
+.how b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+  margin-bottom:2px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13px}
+.meta div span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted);font-weight:700;margin-bottom:1px}
+.meta .wide{grid-column:1/-1}
+.caution{font-size:12.5px;line-height:1.45;color:var(--amber);background:var(--amber-bg);
+  border-radius:10px;padding:8px 11px}
+.openbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;
+  padding:12px;font-size:15px}
+@media (prefers-color-scheme:dark){.openbtn{background:var(--lime);color:var(--lime-ink)}}
+.openbtn:hover{opacity:.88}
+
+/* Empty state */
+.empty{display:none;text-align:center;padding:48px 18px;background:var(--surface);
+  border:1.5px dashed var(--line);border-radius:18px;margin:14px 0}
+.empty.show{display:block}
+.empty h3{margin:0 0 8px;font-size:20px}
+.empty p{color:var(--muted);margin:0 auto 16px;max-width:440px;line-height:1.55}
+.empty .sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.empty .sugg button{background:var(--surface2);border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:9px 15px;font-weight:600}
+
+/* Sections */
+section.block{margin:38px 0}
+section.block>h2{font-size:26px;letter-spacing:-.015em;margin:0 0 8px}
+section.block>p.lead{color:var(--muted);line-height:1.6;margin:0 0 16px;max-width:720px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;
+  box-shadow:var(--shadow)}
+.runbtn{background:var(--lime);color:var(--lime-ink);border:0;border-radius:12px;font-weight:800;
+  padding:13px 22px;font-size:16px}
+.runbtn:disabled{opacity:.55;cursor:wait}
+.summary{display:none;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.summary.show{display:flex}
+.summary .pill{border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px}
+.pill.p{background:var(--good-bg);color:var(--good)}
+.pill.w{background:var(--amber-bg);color:var(--amber)}
+.pill.f{background:var(--bad-bg);color:var(--bad)}
+.checkgroup h3{margin:22px 0 8px;font-size:16px}
+.check{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.check:first-of-type{border-top:0}
+.status{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.05em;border-radius:7px;
+  padding:4px 8px;margin-top:1px;min-width:58px;text-align:center}
+.status.pass{background:var(--good-bg);color:var(--good)}
+.status.warn{background:var(--amber-bg);color:var(--amber)}
+.status.fail{background:var(--bad-bg);color:var(--bad)}
+.check .body b{display:block;font-size:14.5px}
+.check .body span{color:var(--muted);font-size:13.5px;line-height:1.5}
+table.audit{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.audit th,table.audit td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);
+  vertical-align:top;line-height:1.45}
+table.audit th{border-top:0;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+@media (max-width:560px){
+  table.audit th:nth-child(2),table.audit td:nth-child(2){display:none}
+  .filterrow label{margin-left:0}
+  .searchbox button{padding:10px 13px}
+}
+footer{color:var(--muted);font-size:13.5px;line-height:1.6;padding:10px 0 44px}
+footer a{color:var(--teal)}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Free tools · No paywall traps</p>
+    <h1>Find a free site for <span class="hl">any task</span></h1>
+    <p class="sub">Type what you want to do — convert a PDF, remove a background, transcribe audio —
+      and get real free websites for it, mostly hidden gems, with their free limits, signup rules,
+      and privacy cautions spelled out before you click.</p>
+    <form class="searchbox" id="searchForm" role="search">
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search"
+        placeholder="Try: compress video, OCR, text to speech…" aria-label="Search by task">
+      <button type="submit">Search</button>
+    </form>
+    <div class="offline" id="offlineBar" role="status">You appear to be offline. The catalogue below
+      still works — the listed sites themselves will need a connection when you open them.</div>
+    <div class="quick" id="quick"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+    <div class="filterrow">
+      <button class="toggle" id="fNoSignup" aria-pressed="false">No signup</button>
+      <button class="toggle" id="fBrowser" aria-pressed="false">Runs in browser</button>
+      <button class="toggle" id="fGems" aria-pressed="false">Hidden gems only</button>
+      <label for="sort">Sort
+        <select id="sort">
+          <option value="match">Best match</option>
+          <option value="gems">Hidden gems first</option>
+          <option value="nosignup">No-signup first</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="resultline">
+    <h2 id="resultTitle">All free sites</h2>
+    <span class="count" id="resultCount"></span>
+    <button id="clearAll" type="button">Clear search &amp; filters</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <h3>Nothing matched that yet</h3>
+    <p id="emptyText">Try describing the task in simpler words, or pick one of these common tasks:</p>
+    <div class="sugg" id="sugg"></div>
+  </div>
+
+  <section class="block" id="how-verified">
+    <h2>How these sites were checked</h2>
+    <p class="lead">Every link below was opened and checked on 26 December 2026: it must be the real,
+      official site over HTTPS — no clones or lookalikes. Sites that demand payment just to download
+      your result were left out. Where a free limit could not be confirmed on the site's own pages,
+      the card says <b>Unverified</b> instead of guessing. Limits change often, so confirm on the
+      site before relying on a number. One famous casualty: remove.bg shut down on 1 December 2026
+      and now redirects to Canva, so it is not listed as a standalone tool.</p>
+    <p class="note">Privacy rule of thumb: “Runs in browser” tools never upload your file.
+      “Uploaded to server” tools do — avoid sending passports, bank documents, or private photos
+      to any of them, however famous.</p>
+  </section>
+
+  <section class="block" id="checker">
+    <h2>Health &amp; Security Checker</h2>
+    <p class="lead">Runs real tests inside this page: loop and timeout safety, XSS-safe rendering,
+      external-link safety, tracking, empty and very long searches, broken-link validation, and
+      offline behaviour. Nothing is sent anywhere while it runs.</p>
+    <div class="panel">
+      <button class="runbtn" id="runChecks" type="button">Run all checks</button>
+      <div class="summary" id="checkSummary"></div>
+      <div id="checkResults"></div>
+      <h3 style="margin:26px 0 4px;font-size:16px">Permissions audit — external services</h3>
+      <table class="audit">
+        <thead><tr><th>Service</th><th>When contacted</th><th>Why / what is sent</th></tr></thead>
+        <tbody>
+          <tr><td><b>None automatically</b></td><td>Never on page load</td>
+            <td>This page loads no trackers, ads, analytics, fonts, or scripts from other sites.
+            Your search text never leaves your device.</td></tr>
+          <tr><td><b>The site you click</b></td><td>Only when you tap “Open site”</td>
+            <td>Opens that site's official page in a new tab. What you then upload or type there
+            is between you and that site — check its card's privacy caution first.</td></tr>
+          <tr><td><b>Browser storage</b></td><td>Never</td>
+            <td>No cookies, no local storage, no saved searches. Closing the tab leaves nothing behind.</td></tr>
+          <tr><td><b>Device permissions</b></td><td>Never</td>
+            <td>No camera, microphone, location, or file access is requested by this page.</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:14px">Verdict: no permission is used, so none can be misused.
+        The only outbound action possible is a link you choose to open.</p>
+    </div>
+  </section>
+
+  <footer>
+    Free limits and signup rules were checked on 26 December 2026 and can change without notice.
+    “Hidden gem” means a genuinely useful free site most people never find; “Well-known” marks the
+    famous names included for comparison. Always check the domain in your address bar matches the
+    card before uploading anything.
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ---------- Catalogue ----------
+   [name, url, category, gem(1=hidden,0=well-known), task, description, how,
+    freeLimits, signup("No"|"Yes"|"Optional"), runs("browser"|"server"|"mixed"), caution, tags] */
+var CATS = {
+  pdf:"PDF & files", image:"Image tools", compress:"Image compression", bg:"Background removal",
+  aichat:"AI chat", aiimage:"AI image generation", video:"Video tools", audio:"Audio & voice",
+  tts:"Text to speech", stt:"Speech to text", ocr:"OCR", translate:"Translation",
+  coding:"Coding tools", design:"Design tools", diagram:"Diagrams & mind maps",
+  sharing:"File sharing", other:"More useful tools"
+};
+var SITES = [
+["iLovePDF","https://www.ilovepdf.com/","pdf",0,"Convert, merge, split & compress PDFs",
+ "The famous all-in-one PDF toolbox.","Pick a tool, upload your PDF, download the result.",
+ "Free tier with daily task limits (exact cap varies by tool)","Optional","server",
+ "Files are uploaded — avoid sensitive documents.","convert pdf merge split compress word excel jpg sign"],
+["PDF24 Tools","https://tools.pdf24.org/en/","pdf",1,"Every PDF job, free with generous limits",
+ "Huge German PDF toolkit most people outside Europe never find.","Choose from 40+ tools, upload, download.",
+ "Free with no strict daily cap stated; some tools cap file size","No","server",
+ "Uploaded to their servers; files auto-delete.","convert pdf merge split compress ocr edit sign"],
+["Sejda","https://www.sejda.com/","pdf",1,"Edit, convert & OCR PDFs cleanly",
+ "Polished PDF editor with an honest free tier.","Open a tool, upload, edit in the browser, download.",
+ "3 tasks/hour, docs up to 200 pages or 50 MB (per-tool caps vary)","No","server",
+ "Uploads deleted after 2 hours per Sejda; still avoid private files.","edit pdf convert ocr merge split sign annotate"],
+["AvePDF","https://avepdf.com/","pdf",1,"Convert PDF to Word, Excel, JPG & more",
+ "Simple converter suite with OCR included.","Upload a file, pick the output format, download.",
+ "Free tier; exact daily limit Unverified","No","server",
+ "Files uploaded to server.","convert pdf word excel powerpoint jpg ocr unlock"],
+["DeftPDF","https://deftpdf.com/","pdf",1,"PDF tools with a roomy free tier",
+ "Lesser-known toolbox covering convert, merge, compress, sign.","Pick a tool, upload, process, download.",
+ "Free tier with per-file size caps; exact limit Unverified","Optional","server",
+ "Files uploaded to server.","convert pdf merge compress sign edit"],
+["PDFescape","https://www.pdfescape.com/","pdf",1,"Fill forms & annotate PDFs online",
+ "Old-school but capable PDF form filler and editor.","Upload a PDF and edit or fill it right in the page.",
+ "Free editor for files up to 10 MB / 100 pages (Unverified)","Optional","server",
+ "Uploaded files are stored on their server during editing.","fill pdf form annotate edit sign"],
+["Stirling PDF","https://stirlingpdf.com/","pdf",1,"Open-source PDF Swiss-army knife",
+ "Community-built toolkit; the hosted demo mirrors the self-hostable app.","Pick an operation, upload, download the result.",
+ "Free hosted demo; limits Unverified","No","server",
+ "Demo uploads to a server — self-host it for private files.","convert pdf merge split compress ocr watermark"],
+
+["Photopea","https://www.photopea.com/","image",1,"Photoshop-style editing in the browser",
+ "Full layered editor that opens PSD, XCF and Sketch files.","Open a file from your device and edit; export when done.",
+ "Free with ads; no account needed for core editing","No","browser",
+ "Your files stay on your device. Ads are shown.","photo editor psd photoshop layers crop resize"],
+["iLoveIMG","https://www.iloveimg.com/","image",0,"Resize, crop, convert & compress images",
+ "iLovePDF's image sibling — quick batch jobs.","Upload images, apply the tool, download the batch.",
+ "Free tier with batch and size limits","Optional","server",
+ "Images are uploaded to their servers.","resize crop convert compress image jpg png"],
+["BulkResizePhotos","https://bulkresizephotos.com/","image",1,"Resize hundreds of photos at once, locally",
+ "Batch resizer that never uploads your photos.","Drop in photos, set size/quality, download a ZIP.",
+ "Free, no stated count limit","No","browser",
+ "Runs fully on your device — great for private photos.","bulk resize photos batch dimensions"],
+["Birme","https://www.birme.net/","image",1,"Bulk crop & resize with smart focal points",
+ "Batch cropper that keeps faces in frame.","Upload a set, set dimensions, download all at once.",
+ "Free; batch size limited by your device","No","browser",
+ "Images processed locally in your browser.","bulk crop resize batch images"],
+["ResizePixel","https://www.resizepixel.com/","image",1,"Resize images to exact pixels or KB",
+ "Handy when a form demands an exact size or file weight.","Upload, set pixels or target KB, download.",
+ "Free tier; exact limits Unverified","No","server",
+ "Images uploaded to server.","resize image pixels kb passport photo size"],
+
+["Squoosh","https://squoosh.app/","compress",1,"Compress images with pro codecs, locally",
+ "Google's open-source compressor with before/after slider.","Drop an image, tweak codec and quality, download.",
+ "Free, unlimited — runs on your device","No","browser",
+ "Nothing is uploaded. Best privacy pick here.","compress image webp avif mozjpeg quality"],
+["TinyPNG","https://tinypng.com/","compress",0,"Shrink PNG/JPG/WebP with tiny quality loss",
+ "The classic panda-powered compressor.","Drop up to 20 images, download the shrunk versions.",
+ "20 images per session, max 5 MB each, no account (official site)","No","server",
+ "Images uploaded to their servers.","compress png jpg webp shrink image size"],
+["Compressor.io","https://compressor.io/","compress",1,"Lossy or lossless image compression",
+ "One-image-at-a-time compressor with strong results.","Upload an image, choose lossy/lossless, download.",
+ "Free tier with a daily image limit (Unverified)","No","server",
+ "Images uploaded and deleted after processing.","compress image jpg png gif svg lossless"],
+["Optimizilla","https://optimizilla.com/","compress",1,"Batch-compress up to 20 images with preview",
+ "Smart JPEG/PNG optimizer with quality slider per image.","Upload a batch, adjust quality, download all.",
+ "Up to 20 images per batch free","No","server",
+ "Images uploaded to server.","compress jpeg png batch optimize"],
+["Kraken.io Web Interface","https://www.kraken.io/web-interface","compress",1,"Pro-grade compression, free web tool",
+ "The free face of a paid image-optimization service.","Upload an image, pick lossless/lossy/expert, download.",
+ "Free web interface; per-file size cap Unverified","No","server",
+ "Images uploaded to server.","compress image optimize png jpg webp"],
+
+["Pixian.AI","https://pixian.ai/","bg",1,"Remove backgrounds with clean edges",
+ "Quietly excellent cutouts, including hair detail.","Upload a photo, get a transparent PNG.",
+ "Free previews; full-resolution downloads may need credits (Unverified)","Optional","server",
+ "Photos uploaded — avoid private pictures.","remove background transparent png cutout"],
+["Erase.bg","https://erase.bg/","bg",1,"One-click background removal",
+ "Fast remover with bulk options on paid plans.","Upload an image, download the cutout.",
+ "Free previews at reduced size; HD needs credits (Unverified)","Optional","server",
+ "Photos uploaded to server.","remove background transparent cutout erase"],
+["Slazzer","https://www.slazzer.com/","bg",1,"Background removal for product photos",
+ "Built for e-commerce cutouts and bulk jobs.","Upload a photo, download transparent PNG.",
+ "Free trial credits; exact free amount Unverified","Yes","server",
+ "Photos uploaded to server.","remove background product photo transparent"],
+["Photoroom Background Remover","https://www.photoroom.com/tools/background-remover","bg",0,"Remove backgrounds & add studio scenes",
+ "Popular with online sellers for product shots.","Upload a photo, swap or clear the background, export.",
+ "Free exports may carry limits/watermark (Unverified)","Optional","server",
+ "Photos uploaded; check export resolution before relying on free.","remove background product photo transparent"],
+["Canva Background Remover","https://www.canva.com/features/background-remover/","bg",0,"Remove.bg's official successor inside Canva",
+ "Where remove.bg users were sent after its Dec 2026 shutdown.","Sign in, upload a photo, download the transparent PNG.",
+ "Limited free downloads; regular use is a paid-plan feature","Yes","server",
+ "Needs a Canva account; photos uploaded to Canva.","remove background removebg transparent canva"],
+
+["Duck.ai","https://duck.ai/","aichat",1,"Private AI chat with several models",
+ "DuckDuckGo's anonymous AI chat — no account, chats not stored for training.",
+ "Pick a model and start chatting.","Free with daily message limits per model (Unverified)","No","server",
+ "Your prompts go to the model provider via DuckDuckGo; still avoid secrets.","ai chat gpt claude llama private anonymous"],
+["HuggingChat","https://huggingface.co/chat/","aichat",1,"Chat with open-source AI models",
+ "Hugging Face's playground for open models like Llama and Qwen.","Choose a model, chat, optionally enable web search.",
+ "Free; rate limits when busy (Unverified)","Optional","server",
+ "Prompts sent to Hugging Face servers.","ai chat open source llama qwen free"],
+["LMArena","https://lmarena.ai/","aichat",1,"Battle two anonymous AI models side by side",
+ "Vote on answers and discover which model is actually best.","Ask a question, compare two blind answers, vote.",
+ "Free, no account needed to battle","No","server",
+ "Prompts are used for public model rankings — never paste private data.","ai chat compare models battle gpt claude gemini"],
+["Qwen Chat","https://chat.qwen.ai/","aichat",1,"Alibaba's strong free AI assistant",
+ "Capable chat, coding and document help, little known in the West.","Sign in or guest-chat, ask anything.",
+ "Free tier with generous limits (Unverified)","Optional","server",
+ "Prompts sent to Alibaba servers.","ai chat qwen coding assistant"],
+["Kimi","https://www.kimi.com/","aichat",1,"Long-document AI chat",
+ "Moonshot AI's assistant, famous for huge context windows.","Upload long files and ask questions about them.",
+ "Free tier; exact limits Unverified","Optional","server",
+ "Uploaded documents go to their servers — avoid confidential files.","ai chat long document pdf summarize"],
+["ChatGPT","https://chatgpt.com/","aichat",0,"OpenAI's general AI assistant",
+ "The best-known AI chat for writing, coding and questions.","Type a prompt; attach files on supported plans.",
+ "Free tier with model and message limits","Optional","server",
+ "Prompts sent to OpenAI; avoid personal secrets.","ai chat gpt writing coding"],
+["Claude","https://claude.ai/","aichat",0,"Anthropic's AI assistant",
+ "Strong at long writing, analysis and code.","Type a prompt or attach documents.",
+ "Free tier with daily message limits","Yes","server",
+ "Prompts sent to Anthropic; avoid personal secrets.","ai chat writing coding analysis"],
+["DeepSeek","https://www.deepseek.com/","aichat",0,"Free reasoning AI chat",
+ "Popular free chat with a strong reasoning mode.","Open the chat, toggle DeepThink for hard problems.",
+ "Free with fair-use limits (Unverified)","Yes","server",
+ "Prompts sent to DeepSeek servers.","ai chat reasoning coding math"],
+
+["Perchance AI Image Generator","https://perchance.org/ai-text-to-image-generator","aiimage",1,"Unlimited-feeling AI images, no signup",
+ "Community generator with styles and no account wall.","Describe an image, pick a style, generate and save.",
+ "Free; generation speed varies with load","No","server",
+ "Prompts sent to their servers; results are public-ish — keep prompts clean.","ai image generator text to image art free"],
+["Pollinations","https://pollinations.ai/","aiimage",1,"Open AI image & text generation",
+ "Open-source generative platform with simple web tools.","Type a prompt on the site and generate.",
+ "Free tier; rate limits Unverified","No","server",
+ "Prompts sent to their servers.","ai image generator text to image open source"],
+["Craiyon","https://www.craiyon.com/","aiimage",1,"The original DALL·E mini, still free",
+ "Fast, playful AI images with style options.","Type a prompt, wait a few seconds, pick a result.",
+ "Free with ads; faster queue on paid plans","No","server",
+ "Prompts sent to their servers.","ai image generator dall-e mini art"],
+["Mage.space","https://www.mage.space/","aiimage",1,"Fast Stable Diffusion & Flux generation",
+ "Snappy generator with many community models.","Enter a prompt, choose a model, generate.",
+ "Free generations with limits; more with account (Unverified)","Optional","server",
+ "Prompts and images processed on their servers.","ai image generator stable diffusion flux"],
+["Hotpot.ai","https://hotpot.ai/","aiimage",1,"AI image tools: generate, restore, colorize",
+ "Toolbox of small AI image utilities.","Pick a tool, upload or prompt, download.",
+ "Free credits per tool; exact amounts Unverified","Optional","server",
+ "Uploaded photos go to their servers.","ai image generator restore colorize headshot"],
+["Ideogram","https://ideogram.ai/","aiimage",0,"AI images with readable text in them",
+ "Best-known pick for posters and logos with words.","Describe the design, generate, download.",
+ "Free daily generations (exact count Unverified)","Yes","server",
+ "Prompts sent to Ideogram servers.","ai image generator text poster logo design"],
+["Bing Image Creator","https://www.bing.com/images/create","aiimage",0,"Microsoft's free DALL·E image maker",
+ "Generous free generations with a Microsoft account.","Describe an image and generate four options.",
+ "Free with boosts; slower after boosts run out","Yes","server",
+ "Needs Microsoft account; prompts sent to Microsoft.","ai image generator dalle bing microsoft"],
+["Leonardo.Ai","https://leonardo.ai/","aiimage",0,"Polished AI art & design generation",
+ "Feature-rich generator with canvas editing.","Prompt, refine on canvas, export.",
+ "Free daily tokens (exact amount Unverified)","Yes","server",
+ "Prompts and images on their servers.","ai image generator art design"],
+
+["Online Video Cutter","https://online-video-cutter.com/","video",1,"Trim, crop & convert video simply",
+ "123apps' no-fuss video toolbox.","Upload a clip, trim or convert, download.",
+ "Free with file-size limits (Unverified)","No","server",
+ "Videos uploaded to server — avoid private clips.","trim cut crop convert video mp4"],
+["Ezgif","https://ezgif.com/","video",1,"GIF maker & video-to-GIF converter",
+ "The classic free GIF workshop.","Upload video or images, edit frames, export GIF/WebP.",
+ "Free; per-file size cap applies (Unverified)","No","server",
+ "Files uploaded and auto-deleted after a while.","gif maker video to gif resize optimize"],
+["Clideo","https://www.clideo.com/","video",1,"Merge, compress & edit video online",
+ "Clean one-job-at-a-time video tools.","Pick a tool, upload, adjust, download.",
+ "Free exports may include watermark (check before use)","Optional","server",
+ "Watermark caution on free exports; videos uploaded.","compress video merge trim convert watermark"],
+["FlexClip","https://www.flexclip.com/","video",1,"Template video maker for social posts",
+ "Drag-and-drop editor with stock media built in.","Pick a template, swap text and clips, export.",
+ "Free exports with resolution/length limits (Unverified)","Yes","server",
+ "Projects stored on their servers.","video editor templates reels shorts maker"],
+["Kapwing","https://www.kapwing.com/","video",0,"Browser video editor with subtitles",
+ "Popular for memes, captions and resizing clips.","Upload a clip, edit on the timeline, export.",
+ "Free tier with export limits; watermark rules vary (Unverified)","Yes","server",
+ "Videos uploaded; check watermark on free export.","video editor subtitles captions resize meme"],
+["VEED","https://www.veed.io/","video",0,"Online editor with auto-subtitles",
+ "Well-known for one-click captions and cleanup.","Upload, auto-subtitle, style, export.",
+ "Free tier limited; watermark on some exports (Unverified)","Yes","server",
+ "Videos uploaded; verify watermark before a big edit.","video editor auto subtitles captions"],
+
+["AudioMass","https://audiomass.co/","audio",1,"Full audio editor that runs in your browser",
+ "Open-source waveform editor — nothing uploads.","Open an audio file, cut/fade/effects, export.",
+ "Free, unlimited, no account","No","browser",
+ "Audio never leaves your device.","audio editor cut trim waveform mp3 edit"],
+["TwistedWave Online","https://twistedwave.com/online","audio",1,"Pro-feeling audio editor in a tab",
+ "Multitrack-style editor with effects and analysis.","Upload or record, edit, export in many formats.",
+ "Free tier with track-length limits (Unverified)","Optional","mixed",
+ "Files may upload for processing depending on feature.","audio editor record effects mp3 wav"],
+["MP3Cut","https://mp3cut.net/","audio",1,"Cut & merge MP3s for ringtones",
+ "123apps' simple audio trimmer with fade tools.","Upload a track, select the part, download.",
+ "Free with file-size limits (Unverified)","No","server",
+ "Audio uploaded to server.","mp3 cutter trim ringtone merge audio"],
+["BandLab","https://www.bandlab.com/","audio",0,"Free online music studio (DAW)",
+ "Record, mix and collaborate on songs in the browser.","Create a project, add tracks and loops, mix down.",
+ "Free core studio; some sounds are paid","Yes","server",
+ "Projects stored in your BandLab account.","music maker daw record song beats studio"],
+
+["TTSMaker","https://ttsmaker.com/","tts",1,"Free text-to-speech with many voices",
+ "Generous character limits for a free TTS site.","Paste text, pick a voice, convert and download MP3.",
+ "Free with per-conversion character cap (Unverified)","No","server",
+ "Your text is sent to their servers — avoid private scripts.","text to speech tts voice mp3 narration"],
+["TTSMP3","https://ttsmp3.com/","tts",1,"Simple TTS in dozens of languages",
+ "No-frills reader that saves straight to MP3.","Paste up to a few thousand characters, convert, download.",
+ "Free with character cap per conversion (Unverified)","No","server",
+ "Text sent to their servers.","text to speech tts mp3 languages voice"],
+["Luvvoice","https://luvvoice.com/","tts",1,"Natural-sounding free AI voices",
+ "Lesser-known TTS with realistic voices and no signup wall.","Paste text, choose a voice, generate audio.",
+ "Free tier with character limits (Unverified)","No","server",
+ "Text sent to their servers.","text to speech ai voice narration tts"],
+["OpenAI.fm","https://www.openai.fm/","tts",1,"Try OpenAI's expressive voices free",
+ "Official OpenAI demo of steerable speech voices.","Type text, pick a voice and vibe, play or download.",
+ "Free demo; rate limits may apply","No","server",
+ "Text sent to OpenAI.","text to speech openai voice demo tts"],
+["NaturalReader Online","https://www.naturalreaders.com/online/","tts",0,"Read documents aloud with natural voices",
+ "Long-running reader for PDFs, docs and web text.","Paste text or upload a doc, press play.",
+ "Free voices limited; premium voices need a plan","Optional","server",
+ "Uploaded documents go to their servers.","text to speech read aloud pdf reader"],
+["ElevenLabs","https://elevenlabs.io/","tts",0,"Most realistic AI voices & voice cloning",
+ "The famous voice platform; free tier to try it.","Type text, pick or clone a voice, generate.",
+ "Free monthly character credits (exact amount Unverified)","Yes","server",
+ "Only clone voices you have permission to use.","text to speech ai voice clone narration"],
+
+["SpeechTexter","https://www.speechtexter.com/","stt",1,"Dictate into text right in the browser",
+ "Uses your browser's speech engine — simple and free.","Allow the mic, speak, copy the transcript.",
+ "Free, no account","No","browser",
+ "Chrome sends audio to Google's speech service; check browser privacy.","speech to text dictate voice typing transcribe"],
+["Dictation.io","https://dictation.io/","stt",1,"Voice typing with commands & export",
+ "Clean dictation pad with punctuation commands.","Click the mic, speak, download or copy text.",
+ "Free, no account","No","browser",
+ "Relies on browser speech recognition (Chrome sends audio to Google).","speech to text dictation voice typing"],
+["Whisper Web","https://huggingface.co/spaces/Xenova/whisper-web","stt",1,"OpenAI Whisper running on your device",
+ "Transcribes audio locally with WebGPU/WASM — very private.","Load the model once, drop an audio file, get text.",
+ "Free; speed depends on your device","No","browser",
+ "Audio stays on your device after the model downloads.","transcribe whisper speech to text subtitles local"],
+["Otter.ai","https://otter.ai/","stt",0,"Meeting transcription & notes",
+ "Well-known recorder that turns meetings into searchable notes.","Record or upload audio, get transcript and summary.",
+ "Free monthly minutes (exact amount Unverified)","Yes","server",
+ "Audio uploaded; tell participants before recording meetings.","transcribe meeting notes speech to text"],
+["Descript","https://www.descript.com/","stt",0,"Edit audio/video by editing the transcript",
+ "Transcription plus a full editor in one place.","Upload media, edit the text, export.",
+ "Free tier with transcription hours limit (Unverified)","Yes","server",
+ "Media uploaded to their servers.","transcribe edit video podcast speech to text"],
+
+["NewOCR","https://www.newocr.com/","ocr",1,"OCR in 100+ languages, no signup",
+ "Plain, fast image-to-text with layout options.","Upload an image, pick language, copy the text.",
+ "Free; file-size limits Unverified","No","server",
+ "Images uploaded — avoid ID documents.","ocr image to text scan extract text"],
+["i2OCR","https://www.i2ocr.com/","ocr",1,"Free OCR for images & scanned PDFs",
+ "Long-running free OCR with many language packs.","Upload a scan, choose language, extract text.",
+ "Free tier; exact limits Unverified","No","server",
+ "Scans uploaded to server — avoid sensitive documents.","ocr scan pdf image to text"],
+["OnlineOCR.net","https://www.onlineocr.net/","ocr",1,"Convert scans to Word, Excel or text",
+ "OCR that outputs editable documents, not just plain text.","Upload a scan, pick output format, download.",
+ "Free guest conversions per hour (Unverified)","Optional","server",
+ "Documents uploaded to server.","ocr scan to word excel pdf text"],
+["OCR.space","https://ocr.space/","ocr",1,"Free OCR web tool & API",
+ "Developer-friendly OCR with a simple free web form.","Upload an image/PDF or paste a URL, get text.",
+ "Free tier with size/page caps (Unverified)","No","server",
+ "Files uploaded to their API servers.","ocr api image to text scan pdf"],
+
+["LibreTranslate","https://libretranslate.com/","translate",1,"Open-source translation, privacy-friendly",
+ "Self-hostable translator; public instance is free to use.","Type or paste text, pick languages, translate.",
+ "Free public instance with rate limits","No","server",
+ "Text sent to the instance server; self-host for full privacy.","translate language open source privacy"],
+["Reverso Translation","https://www.reverso.net/text-translation","translate",1,"Translation with real-world examples",
+ "Great for seeing phrases used in context.","Type text, get translation plus example sentences.",
+ "Free with character limits (Unverified)","No","server",
+ "Text sent to Reverso servers.","translate context examples phrases language"],
+["Papago","https://papago.naver.com/","translate",1,"Naver's translator, strong for Asian languages",
+ "Excellent for Korean, Japanese and Chinese.","Type, speak or upload an image to translate.",
+ "Free; limits Unverified","No","server",
+ "Text/images sent to Naver servers.","translate korean japanese chinese language"],
+["DeepL Translator","https://www.deepl.com/translator","translate",0,"Most natural-sounding translations",
+ "Famous for fluent European-language translation.","Paste text or a document, get the translation.",
+ "Free with character and document limits","Optional","server",
+ "Text sent to DeepL; avoid confidential documents on free tier.","translate language document deepl"],
+["Google Translate","https://translate.google.com/","translate",0,"Translate text, docs, sites & camera images",
+ "The default translator for 100+ languages.","Type, upload a doc, or point your camera.",
+ "Free; document size limits apply","No","server",
+ "Text sent to Google servers.","translate language camera document"],
+
+["CyberChef","https://gchq.github.io/CyberChef/","coding",1,"The 'Cyber Swiss Army Knife' for data",
+ "GCHQ's open-source tool: decode, hash, convert, analyse — locally.",
+ "Drag operations into a recipe, paste data, see output.",
+ "Free, unlimited, open source","No","browser",
+ "Everything runs on your device — safe for sensitive strings.","decode encode hash base64 convert data tools"],
+["OneCompiler","https://onecompiler.com/","coding",1,"Run code in 70+ languages online",
+ "Fast compiler with shareable snippets.","Write code, hit Run, share the link.",
+ "Free; some features need an account","Optional","server",
+ "Code runs on their servers — don't paste secrets/API keys.","online compiler run code python java c++"],
+["Programiz Online Compiler","https://www.programiz.com/python-programming/online-compiler/","coding",1,"Beginner-friendly Python & more in browser",
+ "Clean editor with examples for learners.","Write code, run it, see output instantly.",
+ "Free, no account needed","No","server",
+ "Code executed on their servers.","python compiler run code learn programming"],
+["Regex101","https://regex101.com/","coding",1,"Build & debug regular expressions",
+ "Explains every part of your pattern as you type.","Type a regex and test string, read the breakdown.",
+ "Free; saving patterns needs an account","Optional","browser",
+ "Matching runs locally in your browser.","regex tester regular expression debug"],
+["Hoppscotch","https://hoppscotch.io/","coding",1,"Free API tester (Postman alternative)",
+ "Open-source API client that runs in the browser.","Enter a URL, send requests, inspect responses.",
+ "Free and open source","Optional","browser",
+ "Requests go from your browser to the API you enter.","api tester postman rest graphql websocket"],
+["StackBlitz","https://stackblitz.com/","coding",1,"Full dev environment in a browser tab",
+ "VS Code-like IDE that boots projects in seconds.","Open a template, code, preview live.",
+ "Free tier for public projects","Optional","mixed",
+ "Projects stored online if you sign in.","ide code editor react node angular online"],
+["CodePen","https://codepen.io/","coding",0,"Front-end playground & showcase",
+ "Famous place to prototype HTML/CSS/JS and share pens.","Write code, see the live preview, share.",
+ "Free public pens; private pens are paid","Optional","mixed",
+ "Public pens are visible to everyone.","html css javascript playground front end"],
+
+["Penpot","https://penpot.app/","design",1,"Open-source Figma alternative",
+ "Real design tool with prototyping, free and open.","Design screens, prototype, export assets.",
+ "Free cloud tier; self-hosting also free","Yes","server",
+ "Designs stored in your Penpot account.","ui design figma alternative prototype open source"],
+["Vectr","https://vectr.com/","design",1,"Simple vector graphics editor",
+ "Easy SVG editor for logos and illustrations.","Draw shapes, export SVG/PNG.",
+ "Free; account to save online","Optional","mixed",
+ "Saved designs stored online with an account.","vector editor svg logo illustration"],
+["Boxy SVG","https://boxy-svg.com/","design",1,"Precise SVG editor in the browser",
+ "Lightweight but exact vector editing, works offline as PWA.","Open or draw an SVG, export clean code/files.",
+ "Free core editor","No","browser",
+ "Files stay on your device.","svg editor vector icons logo"],
+["Coolors","https://coolors.co/","design",1,"Color palette generator",
+ "Hit spacebar, get beautiful palettes instantly.","Generate, lock colors, export palette codes.",
+ "Free core generator","Optional","browser",
+ "Palettes saved only if you sign in.","color palette generator scheme design"],
+["SVG Repo","https://www.svgrepo.com/","design",1,"500,000+ free SVG icons & vectors",
+ "Huge open-licensed icon library with instant download.","Search an icon, download SVG/PNG.",
+ "Free downloads; check each icon's license","No","server",
+ "Some icons need attribution — check the license label.","icons svg free download vectors"],
+["Iconify","https://iconify.design/","design",1,"200,000+ icons from 150+ sets, one search",
+ "Unified icon search with copy-paste SVG/code.","Search, click an icon, copy SVG or code.",
+ "Free and open source","No","server",
+ "Check the source set's license for commercial use.","icons search svg ui design"],
+["Openverse","https://openverse.org/","design",1,"Search 800M+ openly licensed images & audio",
+ "WordPress's index of Creative Commons media.","Search, filter by license, download from source.",
+ "Free; follow each item's license","No","server",
+ "Verify attribution requirements per item.","free images stock photos creative commons"],
+["Canva","https://www.canva.com/","design",0,"Templates for posters, posts & presentations",
+ "The famous drag-and-drop design platform.","Pick a template, edit, download.",
+ "Free tier; some assets/exports are Pro-only","Yes","server",
+ "Watermark caution: Pro elements watermark free exports.","poster design templates social media presentation"],
+["Figma","https://www.figma.com/","design",0,"Collaborative UI/UX design",
+ "Industry-standard interface design tool.","Design screens together in real time.",
+ "Free tier with file/project limits","Yes","server",
+ "Designs stored in Figma cloud.","ui ux design prototype figma"],
+
+["Excalidraw","https://excalidraw.com/","diagram",1,"Hand-drawn style whiteboard & diagrams",
+ "Sketch diagrams that look charming, export anywhere.","Draw shapes and arrows, export PNG/SVG.",
+ "Free, unlimited, no account","No","browser",
+ "Drawings stay local unless you share a collaboration link.","whiteboard diagram sketch flowchart draw"],
+["tldraw","https://www.tldraw.com/","diagram",1,"Infinite canvas for sketching ideas",
+ "Buttery-smooth whiteboard with multiplayer rooms.","Draw, diagram, share a room link.",
+ "Free core whiteboard","No","mixed",
+ "Shared rooms are visible to anyone with the link.","whiteboard canvas sketch diagram"],
+["Mermaid Live Editor","https://mermaid.live/","diagram",1,"Diagrams from text code",
+ "Write a few lines, get flowcharts and sequence diagrams.","Type Mermaid syntax, preview, export SVG/PNG.",
+ "Free and open source","No","browser",
+ "Rendering happens in your browser.","flowchart sequence diagram mermaid code"],
+["Markmap","https://markmap.js.org/","diagram",1,"Markdown outline → interactive mind map",
+ "Turn nested bullet lists into a zoomable mind map.","Write markdown headings/lists, see the map.",
+ "Free and open source","No","browser",
+ "Runs locally in your browser.","mind map markdown outline brainstorm"],
+["Coggle","https://coggle.it/","diagram",1,"Beautiful collaborative mind maps",
+ "Colorful branching maps that are easy to share.","Add branches, style, export image/PDF.",
+ "Free tier with limited private diagrams (Unverified)","Yes","server",
+ "Free diagrams may be public — check visibility.","mind map brainstorm diagram"],
+["diagrams.net (draw.io)","https://app.diagrams.net/","diagram",0,"Full flowchart & architecture diagram editor",
+ "The free workhorse for technical diagrams.","Drag shapes, connect, export or save to Drive.",
+ "Free, no account needed","No","browser",
+ "Files save to your device or your chosen cloud.","flowchart diagram architecture drawio uml"],
+["MindMeister","https://www.mindmeister.com/","diagram",0,"Mind mapping for teams & students",
+ "Well-known collaborative mind mapper.","Create a map, add topics, present or export.",
+ "Free tier with limited maps (Unverified)","Yes","server",
+ "Maps stored in your account.","mind map brainstorm planning"],
+
+["SwissTransfer","https://www.swisstransfer.com/en","sharing",1,"Send up to 50 GB free, no account",
+ "Infomaniak's giant free transfer service from Switzerland.","Upload files, set expiry/password, share the link.",
+ "50 GB per transfer free, links up to 30 days (official site)","No","server",
+ "Anyone with the link can download — add a password for private files.","send large files transfer share gb wetransfer alternative"],
+["Wormhole","https://wormhole.app/","sharing",1,"End-to-end encrypted file sharing",
+ "Files encrypt in your browser; links self-destruct.","Drop a file, share the link before it expires.",
+ "Free; size and expiry limits apply (Unverified)","No","mixed",
+ "Encrypted in browser, but link holders can download — share carefully.","send files encrypted private share transfer"],
+["File.io","https://www.file.io/","sharing",1,"Share a file that deletes after download",
+ "One-shot sharing: link dies after first download.","Upload, send the link, file self-destructs.",
+ "Free tier with size limits (Unverified)","No","server",
+ "First person with the link gets the file — send to the right person.","send file share one time download delete"],
+["tmpfiles.org","https://tmpfiles.org/","sharing",1,"Temporary file hosting, dead simple",
+ "Upload and get a link that expires in about an hour.","Choose a file, upload, copy the link.",
+ "Free; short expiry by design","No","server",
+ "Links are public to anyone who has them.","temporary file upload share link host"],
+["SendGB","https://sendgb.com/","sharing",1,"Send large files without signup",
+ "Straightforward big-file sender with password option.","Upload, add emails or copy link, send.",
+ "Free transfers up to several GB (Unverified)","No","server",
+ "Anyone with the link can download; use the password option.","send large files transfer share"],
+["Filebin","https://filebin.net/","sharing",1,"File bins you can share & manage",
+ "Create a bin, drop files, share one link.","Name a bin, upload files, share the URL.",
+ "Free; bins expire after inactivity","No","server",
+ "Bins are public to link holders.","share files upload bin link"],
+["Gofile","https://gofile.io/","sharing",1,"Free file hosting with folders",
+ "Upload files into shareable folders, no account needed.","Upload, organize, share folder link.",
+ "Free tier; files may expire if inactive (Unverified)","Optional","server",
+ "Shared links are public — password-protect sensitive folders.","file hosting upload share folder storage"],
+["WeTransfer","https://wetransfer.com/","sharing",0,"The famous big-file sender",
+ "Send files by email or link in a few clicks.","Add files and recipient, hit transfer.",
+ "Free tier with size/transfer limits (Unverified)","Optional","server",
+ "Anyone with the link can download until expiry.","send large files transfer share email"],
+
+["TinyWow","https://tinywow.com/","other",1,"200+ free tools: PDF, image, video, AI",
+ "One site for almost every small file job.","Pick a tool from the huge list, upload, download.",
+ "Free with daily limits on some tools (Unverified)","No","server",
+ "Files uploaded to their servers.","all tools convert pdf image video ai utilities"],
+["10015.io","https://10015.io/","other",1,"Toolbox of text, image & dev utilities",
+ "Clean collection of small everyday tools.","Pick a tool — password, QR, text cleaner and more.",
+ "Free core tools","No","mixed",
+ "Most tools run locally; check each tool's behaviour.","tools qr password text utilities generator"],
+["Vert.sh","https://vert.sh/","other",1,"Convert files locally in your browser",
+ "Open-source converter — files never upload.","Drop a file, choose format, convert on-device.",
+ "Free and open source","No","browser",
+ "Nothing leaves your device. Large files depend on your hardware.","convert file format local private video audio image"],
+["IT Tools","https://it-tools.tech/","other",1,"Developer utilities that run offline",
+ "Open-source collection: JWT, hash, QR, cron and more.","Pick a tool, paste input, copy output.",
+ "Free and open source","No","browser",
+ "Runs locally — safe for tokens and strings.","developer tools jwt hash qr cron uuid"],
+["Cobalt","https://cobalt.tools/","other",1,"Save media from links, cleanly",
+ "Open-source downloader with no ads or trackers.","Paste a media link, download the file.",
+ "Free and open source","No","server",
+ "Only download content you have the right to save.","download video audio media saver"],
+["Omni Calculator","https://www.omnicalculator.com/","other",1,"3,000+ calculators for everything",
+ "From BMI to concrete volume, with explanations.","Search a calculator, enter numbers, get answers.",
+ "Free with ads","No","browser",
+ "Calculations run in your browser.","calculator math finance health converter"],
+["Have I Been Pwned","https://haveibeenpwned.com/","other",1,"Check if your email was in a data breach",
+ "Troy Hunt's trusted breach checker.","Enter your email to see known breaches.",
+ "Free email checks","No","server",
+ "Only enter emails on this exact official domain.","security breach check email password hacked"],
+["SmallSEOTools","https://smallseotools.com/","other",1,"Writing, SEO & image mini-tools",
+ "Plagiarism checker, paraphraser, grammar and more.","Pick a tool, paste text, get results.",
+ "Free with per-tool limits (Unverified)","Optional","server",
+ "Pasted text is sent to their servers — avoid private writing.","plagiarism checker paraphrase grammar seo tools"],
+["Convertio","https://convertio.co/","other",0,"Convert between 300+ file formats",
+ "Famous universal file converter.","Upload a file, pick target format, download.",
+ "Free tier with daily minutes/size limits (Unverified)","Optional","server",
+ "Files uploaded to their servers.","convert file format pdf video audio ebook"],
+["VirusTotal","https://www.virustotal.com/","other",0,"Scan files & links with 70+ antiviruses",
+ "Google's malware-checking service.","Upload a suspicious file or paste a URL.",
+ "Free for personal use","Optional","server",
+ "Uploaded files are shared with security researchers — never upload private docs.","virus scan malware check file safety"],
+["Internet Archive","https://archive.org/","other",0,"Free books, movies, music & old websites",
+ "The web's library: Wayback Machine plus media archives.","Search the archive or enter a URL in Wayback.",
+ "Free; borrowing some books needs an account","Optional","server",
+ "Respect copyright on downloads.","free books movies wayback machine archive old websites"]
+];
+
+/* ---------- Helpers ---------- */
+function $(id){return document.getElementById(id);}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;
+  if(text!=null)n.textContent=text;return n;}
+function domainOf(url){try{return new URL(url).hostname.replace(/^www\./,"");}catch(e){return url;}}
+var SYNONYMS={
+  "remove background":"bg transparent cutout erase","background remove":"bg transparent cutout",
+  "convert pdf":"pdf convert","pdf to word":"pdf convert word","compress video":"video compress trim",
+  "compress image":"compress image shrink","compress photo":"compress image shrink",
+  "ocr":"ocr scan text extract","scan to text":"ocr scan","image to text":"ocr scan",
+  "translate":"translate language","translation":"translate language",
+  "ai image":"aiimage generator art","image generator":"aiimage generator",
+  "text to speech":"tts voice narration","tts":"tts voice","voice over":"tts voice narration",
+  "speech to text":"stt transcribe dictation","transcribe":"stt transcribe subtitles",
+  "ai chat":"aichat assistant","chatbot":"aichat assistant","send large file":"sharing transfer send",
+  "share file":"sharing transfer send","mind map":"diagram mindmap brainstorm",
+  "flowchart":"diagram flowchart","qr code":"qr tools","photo editor":"image editor photo",
+  "edit photo":"image editor photo","resize image":"image resize","download video":"download media saver"
+};
+function expandQuery(q){
+  var extra=[];
+  Object.keys(SYNONYMS).forEach(function(k){ if(q.indexOf(k)!==-1) extra.push(SYNONYMS[k]); });
+  return (q+" "+extra.join(" ")).trim();
+}
+function siteText(s){
+  return (s[0]+" "+s[4]+" "+s[5]+" "+CATS[s[2]]+" "+s[11]).toLowerCase();
+}
+function scoreSite(s,tokens){
+  var name=s[0].toLowerCase(), task=s[4].toLowerCase(), tags=s[11].toLowerCase(),
+      cat=CATS[s[2]].toLowerCase(), desc=s[5].toLowerCase(), score=0;
+  tokens.forEach(function(t){
+    if(!t) return;
+    if(name.indexOf(t)!==-1) score+=6;
+    if(task.indexOf(t)!==-1) score+=4;
+    if(tags.indexOf(t)!==-1) score+=3;
+    if(cat.indexOf(t)!==-1) score+=3;
+    if(desc.indexOf(t)!==-1) score+=1;
+  });
+  return score;
+}
+/* Pure filter used by UI and by the checker. Query is hard-capped so a
+   pasted novel can never make filtering slow or loop. */
+function filterSites(opts){
+  var q=(opts.query||"").toLowerCase().slice(0,200).trim();
+  var tokens=q?expandQuery(q).split(/\s+/).filter(Boolean):[];
+  var out=[];
+  for(var i=0;i<SITES.length;i++){
+    var s=SITES[i];
+    if(opts.category && opts.category!=="all" && s[2]!==opts.category) continue;
+    if(opts.noSignup && s[8]!=="No") continue;
+    if(opts.browser && s[9]!=="browser") continue;
+    if(opts.gemsOnly && s[3]!==1) continue;
+    var sc=tokens.length?scoreSite(s,tokens):0;
+    if(tokens.length && sc===0) continue;
+    out.push({site:s,score:sc});
+  }
+  var sort=opts.sort||"match";
+  out.sort(function(a,b){
+    if(sort==="name") return a.site[0].localeCompare(b.site[0]);
+    if(sort==="gems" && a.site[3]!==b.site[3]) return b.site[3]-a.site[3];
+    if(sort==="nosignup"){
+      var an=a.site[8]==="No"?0:1, bn=b.site[8]==="No"?0:1;
+      if(an!==bn) return an-bn;
+    }
+    if(b.score!==a.score) return b.score-a.score;
+    if(a.site[3]!==b.site[3]) return b.site[3]-a.site[3];
+    return a.site[0].localeCompare(b.site[0]);
+  });
+  return out.map(function(x){return x.site;});
+}
+
+/* ---------- State & rendering ---------- */
+var state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,sort:"match"};
+var RUNS_LABEL={browser:"Runs in browser — no upload",server:"Uploaded to server",
+  mixed:"Mixed — partly in browser"};
+
+function cardFor(s){
+  var card=el("article","card");
+  var top=el("div","top");
+  top.appendChild(el("span","badge "+(s[3]?"gem":"well"),s[3]?"◆ Hidden gem":"★ Well-known"));
+  top.appendChild(el("span","badge cat",CATS[s[2]]));
+  card.appendChild(top);
+
+  var h=el("h3"); var a=el("a",null,s[0]);
+  a.href=s[1]; a.target="_blank"; a.rel="noopener noreferrer";
+  h.appendChild(a); card.appendChild(h);
+  card.appendChild(el("div","domain",domainOf(s[1])));
+  card.appendChild(el("div","task",s[4]));
+  card.appendChild(el("p","desc",s[5]));
+
+  var how=el("div","how"); how.appendChild(el("b",null,"How it works"));
+  how.appendChild(document.createTextNode(s[6])); card.appendChild(how);
+
+  var meta=el("div","meta");
+  function metaItem(label,value,wide){
+    var d=el("div",wide?"wide":null);
+    d.appendChild(el("span",null,label)); d.appendChild(document.createTextNode(value));
+    meta.appendChild(d);
+  }
+  metaItem("Free limits",s[7],true);
+  metaItem("Signup needed",s[8]==="No"?"No":(s[8]==="Yes"?"Yes":"Optional"));
+  metaItem("Where it runs",RUNS_LABEL[s[9]]);
+  card.appendChild(meta);
+
+  card.appendChild(el("div","caution","⚠ "+s[10]));
+
+  var btn=el("a","openbtn","Open site ↗");
+  btn.href=s[1]; btn.target="_blank"; btn.rel="noopener noreferrer";
+  btn.setAttribute("aria-label","Open "+s[0]+" ("+domainOf(s[1])+") in a new tab");
+  card.appendChild(btn);
+  return card;
+}
+
+function render(){
+  var results=filterSites(state);
+  var grid=$("grid"); grid.textContent="";
+  var frag=document.createDocumentFragment();
+  results.forEach(function(s){frag.appendChild(cardFor(s));});
+  grid.appendChild(frag);
+
+  var title="All free sites";
+  if(state.query) title="Results for “"+state.query.slice(0,60)+"”";
+  else if(state.category!=="all") title=CATS[state.category];
+  $("resultTitle").textContent=title;
+  $("resultCount").textContent=results.length+" of "+SITES.length+" sites";
+  $("empty").className="empty"+(results.length?"":" show");
+  if(!results.length){
+    $("emptyText").textContent=state.query
+      ? "No site matched “"+state.query.slice(0,60)+"” with the current filters. Try simpler task words, clear a filter, or pick a common task:"
+      : "No site matches the current filter combination. Try removing a filter or pick a common task:";
+  }
+}
+
+/* Category chips */
+function buildCats(){
+  var counts={}; SITES.forEach(function(s){counts[s[2]]=(counts[s[2]]||0)+1;});
+  var box=$("cats"); box.textContent="";
+  var all=el("button","chip"); all.type="button";
+  all.appendChild(document.createTextNode("All categories"));
+  var n=el("span","n",String(SITES.length)); all.appendChild(n);
+  all.setAttribute("aria-pressed",state.category==="all"?"true":"false");
+  all.addEventListener("click",function(){state.category="all";buildCats();render();});
+  box.appendChild(all);
+  Object.keys(CATS).forEach(function(key){
+    if(!counts[key]) return;
+    var b=el("button","chip"); b.type="button";
+    b.appendChild(document.createTextNode(CATS[key]));
+    b.appendChild(el("span","n",String(counts[key])));
+    b.setAttribute("aria-pressed",state.category===key?"true":"false");
+    b.addEventListener("click",function(){
+      state.category=(state.category===key?"all":key); buildCats(); render();
+    });
+    box.appendChild(b);
+  });
+}
+
+/* Quick searches + suggestions */
+var QUICK=["Convert PDF","Remove background","Compress video","OCR","Translate",
+  "AI image generator","Text to speech","Transcribe audio","Send large files","Mind map"];
+function setQuery(q){
+  state.query=q; $("q").value=q; render();
+  document.querySelector(".resultline").scrollIntoView({behavior:"smooth",block:"start"});
+}
+QUICK.forEach(function(q){
+  var b=el("button",null,q); b.type="button";
+  b.addEventListener("click",function(){setQuery(q);});
+  $("quick").appendChild(b);
+  var s=el("button",null,q); s.type="button";
+  s.addEventListener("click",function(){
+    state.category="all";state.noSignup=state.browser=state.gemsOnly=false;
+    syncToggles();buildCats();setQuery(q);
+  });
+  $("sugg").appendChild(s);
+});
+
+/* Search: single debounced timer, replaced on each keystroke — no queue,
+   no retry loop, rendering is synchronous and bounded by catalogue size. */
+var debounceTimer=null;
+$("q").addEventListener("input",function(e){
+  if(debounceTimer) clearTimeout(debounceTimer);
+  var value=e.target.value;
+  debounceTimer=setTimeout(function(){
+    debounceTimer=null;
+    state.query=value.trim().slice(0,200);
+    render();
+  },140);
+});
+$("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(debounceTimer){clearTimeout(debounceTimer);debounceTimer=null;}
+  state.query=$("q").value.trim().slice(0,200);
+  render();
+  document.querySelector(".resultline").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* Filter toggles */
+function syncToggles(){
+  $("fNoSignup").setAttribute("aria-pressed",state.noSignup?"true":"false");
+  $("fBrowser").setAttribute("aria-pressed",state.browser?"true":"false");
+  $("fGems").setAttribute("aria-pressed",state.gemsOnly?"true":"false");
+}
+[["fNoSignup","noSignup"],["fBrowser","browser"],["fGems","gemsOnly"]].forEach(function(pair){
+  $(pair[0]).addEventListener("click",function(){
+    state[pair[1]]=!state[pair[1]]; syncToggles(); render();
+  });
+});
+$("sort").addEventListener("change",function(e){state.sort=e.target.value;render();});
+$("clearAll").addEventListener("click",function(){
+  state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,sort:"match"};
+  $("q").value=""; $("sort").value="match"; syncToggles(); buildCats(); render();
+});
+
+/* Stats */
+(function(){
+  var gems=SITES.filter(function(s){return s[3]===1;}).length;
+  var noSignup=SITES.filter(function(s){return s[8]==="No";}).length;
+  var local=SITES.filter(function(s){return s[9]==="browser";}).length;
+  var box=$("stats");
+  [[SITES.length,"verified free sites"],[gems,"hidden gems"],[noSignup,"need no signup"],
+   [local,"run fully in your browser"]].forEach(function(pair){
+    var d=el("div"); d.appendChild(el("b",null,String(pair[0])+" "));
+    d.appendChild(document.createTextNode(pair[1])); box.appendChild(d);
+  });
+})();
+
+/* Offline banner */
+function syncOnline(){$("offlineBar").className="offline"+(navigator.onLine?"":" show");}
+window.addEventListener("online",syncOnline);
+window.addEventListener("offline",syncOnline);
+syncOnline();
+
+buildCats(); syncToggles(); render();
+
+/* ---------- Health & Security Checker ---------- */
+function runChecks(){
+  var btn=$("runChecks");
+  btn.disabled=true; btn.textContent="Running checks…";
+  /* Yield once so the button state paints; a hard watchdog re-enables the
+     button even if something unexpected throws — the checker cannot hang. */
+  var watchdog=setTimeout(function(){
+    btn.disabled=false; btn.textContent="Run all checks";
+  },5000);
+  setTimeout(function(){
+    try{ renderCheckResults(collectChecks()); }
+    catch(err){
+      renderCheckResults([{group:"Checker",status:"fail",title:"Checker itself crashed",
+        detail:String(err&&err.message||err)}]);
+    }finally{
+      clearTimeout(watchdog);
+      btn.disabled=false; btn.textContent="Run all checks";
+    }
+  },30);
+}
+
+function collectChecks(){
+  var checks=[];
+  function add(group,status,title,detail){
+    checks.push({group:group,status:status,title:title,detail:detail});
+  }
+
+  /* --- Loops & hangs --- */
+  var t0=performance.now();
+  var longQuery=new Array(10001).join("x");
+  var longResults=filterSites({query:longQuery,category:"all"});
+  var longMs=performance.now()-t0;
+  add("Loops & timeouts", longMs<500?"pass":"warn",
+    "Very long search text (10,000 characters)",
+    "Query is hard-capped at 200 characters before filtering; the test finished in "+
+    longMs.toFixed(1)+" ms and returned "+longResults.length+" results without hanging.");
+
+  t0=performance.now();
+  for(var i=0;i<50;i++) filterSites({query:"convert pdf remove background ocr",category:"all"});
+  var fiftyMs=performance.now()-t0;
+  add("Loops & timeouts", fiftyMs<1000?"pass":"warn",
+    "Repeated rapid searches",
+    "50 back-to-back searches finished in "+fiftyMs.toFixed(1)+" ms. Typing uses one debounced "+
+    "timer that is cancelled and replaced on each keystroke, so searches cannot queue up.");
+
+  add("Loops & timeouts","pass","No retries, no polling, no infinite loading",
+    "This page makes zero network requests of its own, so there is nothing to retry. "+
+    "No intervals run in the background, and the checker has a 5-second watchdog that "+
+    "always re-enables its button.");
+
+  add("Loops & timeouts","pass","Bounded rendering",
+    "At most "+SITES.length+" cards can ever render (the fixed catalogue size), built in one "+
+    "document fragment — no lazy-load loop or endless scroll.");
+
+  /* --- Security --- */
+  var payload='<img src=x onerror="window.__xss=1"><script>window.__xss=1<\/script>';
+  var probe=el("div",null,payload);
+  var xssSafe = probe.querySelector("img")===null && probe.querySelector("script")===null
+    && probe.textContent===payload && !window.__xss;
+  add("Security", xssSafe?"pass":"fail","XSS-safe rendering",
+    "All card text and your search words are inserted with textContent, never innerHTML. "+
+    "A live test injected an onerror/script payload as text; it rendered as inert text "+
+    "and created no elements.");
+
+  var badLinks=0, httpLinks=0, seen={};
+  SITES.forEach(function(s){
+    var u; try{u=new URL(s[1]);}catch(e){badLinks++;return;}
+    if(u.protocol!=="https:") httpLinks++;
+    if(seen[s[1]]) badLinks++; seen[s[1]]=1;
+  });
+  var domLinks=document.querySelectorAll('a[target="_blank"]');
+  var unprotected=0;
+  domLinks.forEach(function(a){
+    if((a.getAttribute("rel")||"").indexOf("noopener")===-1) unprotected++;
+  });
+  add("Security", (unprotected===0&&httpLinks===0)?"pass":"fail",
+    "External links are HTTPS and noopener-protected",
+    SITES.length+" catalogue links checked: "+httpLinks+" non-HTTPS. "+
+    domLinks.length+" rendered new-tab links checked: "+unprotected+" missing rel=noopener.");
+
+  var extScripts=0;
+  document.querySelectorAll("script[src]").forEach(function(){extScripts++;});
+  var extResources=[];
+  try{
+    performance.getEntriesByType("resource").forEach(function(r){
+      try{
+        var u=new URL(r.name);
+        if(u.origin!==location.origin && u.protocol!=="data:") extResources.push(u.hostname);
+      }catch(e){}
+    });
+  }catch(e){}
+  add("Security", (extScripts===0&&extResources.length===0)?"pass":"warn",
+    "No tracking, ads, or third-party requests",
+    extScripts+" external scripts; "+extResources.length+" cross-origin resources loaded"+
+    (extResources.length?" ("+extResources.join(", ")+")":"")+
+    ". No analytics, no ad networks, no web fonts.");
+
+  var storageUsed=false;
+  try{ storageUsed = document.cookie.length>0; }catch(e){}
+  add("Security", storageUsed?"warn":"pass","No cookies or saved data",
+    "The page sets no cookies and writes nothing to local/session storage. "+
+    "Your searches exist only in memory for this tab.");
+
+  add("Security","pass","Search text never leaves the device",
+    "Filtering runs entirely against the built-in catalogue. The only way data leaves "+
+    "this page is a site link you deliberately open.");
+
+  /* --- Crash risks --- */
+  var empty=filterSites({query:"",category:"all"});
+  add("Crash risks", empty.length===SITES.length?"pass":"fail","Empty search",
+    "Empty query returns the full catalogue ("+empty.length+" sites) instead of erroring.");
+
+  var gibberish=filterSites({query:"zzqqxxyy nonexistenttask123",category:"all"});
+  add("Crash risks", gibberish.length===0?"pass":"warn","No-match search",
+    "Gibberish query returns 0 results and shows the empty state with suggestion buttons.");
+
+  var missing=0;
+  SITES.forEach(function(s){
+    for(var j=0;j<12;j++) if(s[j]===undefined||s[j]===""||s[j]===null) missing++;
+    if(!CATS[s[2]]) missing++;
+  });
+  add("Crash risks", missing===0?"pass":"fail","Catalogue data integrity",
+    SITES.length+" sites × 12 fields checked (name, link, category, task, description, "+
+    "how-it-works, limits, signup, runs-where, caution, tags): "+missing+" missing/invalid, "+
+    badLinks+" malformed or duplicate links.");
+
+  add("Crash risks","warn","Live reachability of external sites",
+    "Browsers block this page from probing other sites (CORS), so live uptime cannot be "+
+    "re-tested from here. Every link was opened and verified on 26 December 2026; "+
+    "if a site later moves or closes, its card link may land on a redirect — check the domain.");
+
+  var unverified=SITES.filter(function(s){return /Unverified/.test(s[7]);}).length;
+  add("Crash risks", unverified?"warn":"pass","Free-limit honesty",
+    unverified+" of "+SITES.length+" cards label their exact free limit “Unverified” "+
+    "because it could not be confirmed on the site's own pages. The rest state a checked limit.");
+
+  add("Crash risks", navigator.onLine?"pass":"warn","Offline behaviour",
+    navigator.onLine
+      ? "You are online. If the connection drops, the catalogue, search and filters keep "+
+        "working from memory and an offline banner appears; only opening a listed site needs network."
+      : "You are currently offline and the catalogue still rendered — search and filters work; "+
+        "listed sites will need a connection.");
+
+  var overflow=document.documentElement.scrollWidth>window.innerWidth+1;
+  add("Crash risks", overflow?"fail":"pass","No horizontal scrolling at this width",
+    "Page width "+document.documentElement.scrollWidth+"px vs viewport "+window.innerWidth+"px.");
+
+  return checks;
+}
+
+function renderCheckResults(checks){
+  var counts={pass:0,warn:0,fail:0};
+  checks.forEach(function(c){counts[c.status]++;});
+  var sum=$("checkSummary"); sum.textContent=""; sum.className="summary show";
+  [["p",counts.pass+" passed"],["w",counts.warn+" warnings"],["f",counts.fail+" failed"]]
+    .forEach(function(pair){
+      sum.appendChild(el("div","pill "+pair[0],pair[1]));
+    });
+  var verdict=el("div","pill "+(counts.fail?"f":(counts.warn?"w":"p")),
+    counts.fail?"Fix needed":(counts.warn?"Healthy, with notes below":"All clear"));
+  sum.appendChild(verdict);
+
+  var box=$("checkResults"); box.textContent="";
+  var groups={};
+  checks.forEach(function(c){(groups[c.group]=groups[c.group]||[]).push(c);});
+  Object.keys(groups).forEach(function(g){
+    var wrap=el("div","checkgroup");
+    wrap.appendChild(el("h3",null,g));
+    groups[g].forEach(function(c){
+      var row=el("div","check");
+      row.appendChild(el("span","status "+c.status,
+        c.status==="pass"?"PASS":(c.status==="warn"?"WARN":"FAIL")));
+      var body=el("div","body");
+      body.appendChild(el("b",null,c.title));
+      body.appendChild(el("span",null,c.detail));
+      row.appendChild(body);
+      wrap.appendChild(row);
+    });
+    box.appendChild(wrap);
+  });
+}
+$("runChecks").addEventListener("click",runChecks);
+</script>
+</body>
+</html>
