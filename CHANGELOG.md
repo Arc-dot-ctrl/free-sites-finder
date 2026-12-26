@@ -1,5 +1,18 @@
 # Changelog
 
+## v3 — 2026-12-26 (450 sites)
+
+- Added 117 newly researched and live-tested free sites (360 hidden gems,
+  199 no-signup, 65 run fully in-browser) across 20 categories.
+- New finds include browser-local OCR, unlimited/no-login text-to-speech,
+  resume builders, citation generators, on-device AI image upscalers,
+  screen recorders and caption tools, free media libraries, free study
+  courses, and everyday utilities.
+- A few famous official domains bot-blocked or rate-limited the automated
+  link checker and are noted as such in the app; unverifiable or
+  paywall-trap candidates were excluded.
+- Health & Security Checker: 13 passed, 3 warnings, 0 failed.
+
 ## v2 — 2026-12-26 (333 sites)
 
 - Added 223 newly researched and live-tested free sites (256 hidden gems

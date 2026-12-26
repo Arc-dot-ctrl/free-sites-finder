@@ -33,11 +33,12 @@ excluded.
 | --- | --- | --- | --- |
 | [v1](versions/v1-110-sites/index.html) | 2026-12-26 | 110 | First release, 17 categories |
 | [v2](versions/v2-333-sites/index.html) | 2026-12-26 | 333 | 223 researched additions, 20 categories, Show-more paging |
+| [v3](versions/v3-450-sites/index.html) | 2026-12-26 | 450 | 117 more researched additions, 360 hidden gems |
 
 [`index.html`](index.html) at the repository root is always the latest
 version. Each version is a single self-contained HTML file — open it in any
 browser, no build step or server needed.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version. New
-verified sites are researched, tested, and added on a weekly update cycle;
+verified sites are researched, tested, and added on a daily update cycle;
 each update lands here as a new version.
