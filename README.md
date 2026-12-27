@@ -34,6 +34,7 @@ excluded.
 | [v1](versions/v1-110-sites/index.html) | 2026-12-26 | 110 | First release, 17 categories |
 | [v2](versions/v2-333-sites/index.html) | 2026-12-26 | 333 | 223 researched additions, 20 categories, Show-more paging |
 | [v3](versions/v3-450-sites/index.html) | 2026-12-26 | 450 | 117 more researched additions, 360 hidden gems |
+| [v4](versions/v4-468-sites/index.html) | 2026-12-27 | 468 | 20 verified additions, 2 removals (Ideogram no longer free, Haikei domain expired), 375 hidden gems |
 
 [`index.html`](index.html) at the repository root is always the latest
 version. Each version is a single self-contained HTML file — open it in any

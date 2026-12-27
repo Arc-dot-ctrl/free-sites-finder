@@ -1,5 +1,19 @@
 # Changelog
 
+## v4 — 2026-12-27 (468 sites)
+
+- Added 20 newly researched and verified free sites (375 hidden gems,
+  214 no-signup, 74 run fully in-browser): SignWell, JPEG.rocks,
+  Cleanup.pictures, miniPaint, Piskel, DownSub, Audo, myNoise, Scribe OCR,
+  Transkribus, Compiler Explorer, JSON Crack, fffuel, nomnoml, OneLook,
+  PhET, Apertium, EasyUpload, Privnote and When2meet.
+- Removed 2 sites found in spot-checks: Ideogram (new accounts no longer
+  get free credits; pay-as-you-go starts at $10) and Haikei (domain
+  registration expired).
+- Health & Security Checker: 13 passed, 3 warnings, 0 failed. Tested task
+  searches, category chips, all filters, sort, empty and very long
+  searches, Show-more paging and mobile layout (no horizontal scrolling).
+
 ## v3 — 2026-12-26 (450 sites)
 
 - Added 117 newly researched and live-tested free sites (360 hidden gems,
