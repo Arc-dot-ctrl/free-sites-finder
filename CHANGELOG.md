@@ -1,5 +1,20 @@
 # Changelog
 
+## v5 — 2026-12-28 (488 sites)
+
+- Added 20 newly researched and verified free sites (394 hidden gems,
+  231 no-signup, 88 run fully in-browser): PicForge Image Compressor,
+  SVGOMG, Pixmunk Background Remover, Stayput Background Remover,
+  Clean Meta EXIF Remover, SplitPhotos Image Splitter, ZipTool OCR,
+  Wavetotext, BlackBox Free Audio to Text, Omnibus Tools Text to Speech,
+  MicroSAS Text to MP3, Poly Haven, ambientCG, Kenney, LibreTexts,
+  Mathigon, Lumo by Proton, VideoSmaller, Wavacity and BeepBox.
+- Spot-checked 12 existing links; all alive/free as listed (Unsplash was
+  bot-blocked to the checker but corroborated alive), so no removals.
+- Health & Security Checker: 13 passed, 3 warnings, 0 failed. Tested task
+  searches, category chips, all filters, sort, empty and very long
+  searches, Show-more paging and mobile layout (no horizontal scrolling).
+
 ## v4 — 2026-12-27 (468 sites)
 
 - Added 20 newly researched and verified free sites (375 hidden gems,
