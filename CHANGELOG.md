@@ -1,5 +1,31 @@
 # Changelog
 
+## v7 — 2026-12-29 (508 sites)
+
+- Same 508-site catalogue as v6; this release implements all seven
+  points from a brutally honest critique of the app (rated 6.5/10):
+  - **Best pick + runner-up verdicts** for 21 common tasks, with
+    side-by-side comparison and compare-any-3.
+  - **Hidden gems cut from 413 to 103** (roughly the top fifth), so
+    the badge means something; well-known brands are no longer gems.
+  - **Typo-tolerant ranked search** (all-words matching) and a
+    curated homepage instead of alphabetical order.
+  - **Compact mobile layout**: best picks visible in the first
+    viewport, category chips and filters collapsed.
+  - **Favourites, recently viewed, shareable search links**, and a
+    per-card report-a-problem option.
+  - Pricing-page links fixed to point at the tool itself; every bare
+    "Unverified" limit replaced with a fuller explanation.
+  - Health & Security Checker and in-app changelog bloat removed.
+- Honest remainder: **200 of 508 free limits are still labelled
+  "Limit unverified"** (308 checked). They are demoted in ranking and
+  hideable via the "Checked limits only" filter, and are being
+  re-verified in batches on the daily update cycle. No limit was
+  invented to clear the backlog.
+- Tested: three audits with no console errors and no mobile
+  overflow; typo searches, favourite, compare, and report dialog
+  checked live.
+
 ## v6 — 2026-12-29 (508 sites)
 
 - Added 20 newly researched and verified free sites (413 hidden gems,

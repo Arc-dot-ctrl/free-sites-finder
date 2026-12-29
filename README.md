@@ -21,11 +21,15 @@ excluded.
 
 ## Features
 
-- Instant search by task, with synonyms and quick-task shortcuts
-- Category filters, plus **No signup**, **Runs in browser**, and
-  **Hidden gems only** filters
-- Sort options, empty state with suggestions, mobile-friendly layout
-- Built-in **Health & Security Checker** with a permissions audit
+- Instant typo-tolerant search by task, with synonyms, quick-task
+  shortcuts, and a curated homepage
+- **Best pick** and runner-up verdicts for 21 common tasks, with
+  side-by-side comparison (or compare any 3 sites yourself)
+- Category filters, plus **No signup**, **Runs in browser**,
+  **Hidden gems only**, and **Checked limits only** filters
+- Favourites, recently viewed, shareable search links, and a
+  per-card report-a-problem option
+- Sort options, empty state with suggestions, compact mobile layout
 
 ## Versions
 
@@ -37,6 +41,7 @@ excluded.
 | [v4](versions/v4-468-sites/index.html) | 2026-12-27 | 468 | 20 verified additions, 2 removals (Ideogram no longer free, Haikei domain expired), 375 hidden gems |
 | [v5](versions/v5-488-sites/index.html) | 2026-12-28 | 488 | 20 verified additions, no removals, 394 hidden gems |
 | [v6](versions/v6-508-sites/index.html) | 2026-12-29 | 508 | 20 verified additions, no removals, 413 hidden gems |
+| [v7](versions/v7-508-sites/index.html) | 2026-12-29 | 508 | Critique fixes: best-pick verdicts, gems cut to 103, typo-tolerant search, favourites/share links; 200 limits still unverified |
 
 [`index.html`](index.html) at the repository root is always the latest
 version. Each version is a single self-contained HTML file — open it in any

@@ -174,17 +174,107 @@ table.audit th{border-top:0;color:var(--muted);font-size:12px;text-transform:upp
 footer{color:var(--muted);font-size:13.5px;line-height:1.6;padding:10px 0 44px}
 footer a{color:var(--teal)}
 .note{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* Decision layer, trust labels, retention, compact mobile */
+.badge.best{background:var(--navy);color:var(--lime)}
+.badge.runner{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.badge.checked{background:var(--good-bg);color:var(--good)}
+.badge.unchecked{background:var(--amber-bg);color:var(--amber)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted);align-items:center}
+.trust .dots{color:var(--teal);letter-spacing:2px;font-size:11px}
+.cardactions{display:flex;gap:7px;flex-wrap:wrap}
+.cardactions button{background:var(--surface2);border:1px solid var(--line);color:var(--ink);
+  border-radius:9px;padding:7px 11px;font-size:13px;font-weight:700}
+.cardactions button[aria-pressed="true"]{background:var(--gem-bg);border-color:var(--lime)}
+.bestsec{margin:20px 0 4px}
+.bestsec h2{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
+.bestsec p{color:var(--muted);margin:0 0 12px;font-size:14px;line-height:1.5}
+.taskgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px}
+.taskcard{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;color:var(--ink);box-shadow:var(--shadow)}
+.taskcard b{display:block;font-size:15px}
+.taskcard span{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:3px}
+.taskcard .pick{color:var(--teal);font-weight:800}
+.verdict{display:none;background:var(--surface);border:2px solid var(--lime);border-radius:18px;
+  padding:18px;margin:16px 0 4px;box-shadow:var(--shadow)}
+.verdict.show{display:block}
+.verdict h2{margin:0 0 6px;font-size:20px}
+.verdict p{margin:0 0 12px;color:var(--muted);line-height:1.55;font-size:14.5px}
+.verdict table,.comparebox table{width:100%;border-collapse:collapse;font-size:13.5px}
+.verdict th,.verdict td,.comparebox th,.comparebox td{text-align:left;padding:8px;
+  border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
+.verdict th,.comparebox th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+@media (max-width:560px){.verdict td:nth-child(3),.verdict th:nth-child(3){display:none}}
+.recent{display:none;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.recent.show{display:flex}
+.recent button{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;color:var(--ink);font-weight:600;font-size:13px}
+.comparebox{display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:18px;margin:16px 0 4px;box-shadow:var(--shadow);overflow-x:auto}
+.comparebox.show{display:block}
+.comparebox h2{margin:0 0 8px;font-size:19px}
+.ranknote{color:var(--muted);font-size:13px;margin:2px 0 0;line-height:1.5}
+details.trustnote{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:16px 20px;margin:34px 0 8px}
+details.trustnote summary{font-weight:800;cursor:pointer;font-size:16px}
+details.trustnote ul{color:var(--muted);line-height:1.6;font-size:14px;padding-left:20px}
+.catsToggle{display:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;margin-bottom:9px}
+.quick button.extra{display:none}
+.quick.open button.extra{display:inline-block}
+.quick button.moreq{background:transparent;border-style:dashed}
+dialog#reportDlg{border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  color:var(--ink);max-width:min(520px,92vw);padding:22px}
+dialog#reportDlg::backdrop{background:rgba(8,18,34,.55)}
+dialog#reportDlg h2{margin:0 0 8px;font-size:20px}
+dialog#reportDlg label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 5px}
+dialog#reportDlg select,dialog#reportDlg textarea{width:100%;background:var(--surface2);
+  color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+dialog#reportDlg textarea{min-height:96px}
+.dlgrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.dlgrow button{border-radius:11px;padding:11px 18px;font-weight:800;border:1px solid var(--line);
+  background:var(--surface2);color:var(--ink)}
+.dlgrow button.primary{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+@media (max-width:700px){
+  .hero{padding:20px 0 18px}
+  .hero h1{font-size:29px}
+  .hero p.sub{font-size:14.5px;margin-top:8px}
+  .searchbox{margin-top:14px}
+  .quick{margin-top:10px;gap:6px}
+  .quick button{padding:7px 11px;font-size:13px}
+  .stats{margin-top:12px;font-size:12.5px;gap:5px 16px}
+  .stats b{font-size:15px}
+  .controls{padding:11px 0 9px}
+  .catsToggle{display:inline-block}
+  .cats{display:none}
+  .cats.open{display:flex}
+  .bestsec{margin-top:14px}
+  .taskgrid{grid-template-columns:1fr 1fr}
+  .taskcard{padding:11px 12px}
+}
+@media (max-width:430px){.taskgrid{grid-template-columns:1fr}}
+
+@media (max-width:700px){
+  .hero .kicker{display:none}
+  .hero p.sub{font-size:14px;line-height:1.45}
+  .quick button:nth-child(5),.quick button:nth-child(6){display:none}
+  .quick.open button:nth-child(5),.quick.open button:nth-child(6){display:inline-block}
+  .stats div:nth-child(n+3){display:none}
+  .filterrow{display:none}
+  .filterrow.open{display:flex}
+  .bestsec h2{font-size:19px}
+  .bestsec p{display:none}
+  .taskgrid{grid-template-columns:1fr 1fr;gap:8px}
+}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <p class="kicker">Free tools · No paywall traps</p>
+    <p class="kicker">Free tools · Limits stated before you click</p>
     <h1>Find a free site for <span class="hl">any task</span></h1>
-    <p class="sub">Type what you want to do — convert a PDF, remove a background, transcribe audio —
-      and get real free websites for it, mostly hidden gems, with their free limits, signup rules,
-      and privacy cautions spelled out before you click.</p>
+    <p class="sub">Type the task. You get a best pick first, then the rest ranked by checked limits, no-signup and in-browser use — with signup, privacy and limit warnings on every card.</p>
     <form class="searchbox" id="searchForm" role="search">
       <input id="q" type="search" autocomplete="off" enterkeyhint="search"
         placeholder="Try: compress video, OCR, text to speech…" aria-label="Search by task">
@@ -197,18 +287,32 @@ footer a{color:var(--teal)}
   </div>
 </header>
 
+<div class="wrap">
+  <section class="bestsec" id="bestSec">
+    <h2>Start here — best pick per task</h2>
+    <p>One recommendation and one runner-up for the tasks people actually come for. Tap a task to see why, and what you give up with each.</p>
+    <div class="taskgrid" id="taskGrid"></div>
+  </section>
+</div>
+
 <div class="controls">
   <div class="wrap">
+    <button class="catsToggle" id="catsToggle" type="button" aria-expanded="false">Categories</button>
+    <button class="catsToggle" id="filtersToggle" type="button" aria-expanded="false">Filters &amp; sort</button>
     <div class="cats" id="cats" role="group" aria-label="Categories"></div>
-    <div class="filterrow">
+    <div class="filterrow" id="filterRow">
       <button class="toggle" id="fNoSignup" aria-pressed="false">No signup</button>
       <button class="toggle" id="fBrowser" aria-pressed="false">Runs in browser</button>
       <button class="toggle" id="fGems" aria-pressed="false">Hidden gems only</button>
+      <button class="toggle" id="fChecked" aria-pressed="false">Checked limits only</button>
+      <button class="toggle" id="fFavs" aria-pressed="false">★ Favourites</button>
       <label for="sort">Sort
         <select id="sort">
           <option value="match">Best match</option>
           <option value="gems">Hidden gems first</option>
           <option value="nosignup">No-signup first</option>
+          <option value="friction">Lowest friction first</option>
+          <option value="checked">Checked limits first</option>
           <option value="name">Name A–Z</option>
         </select>
       </label>
@@ -217,11 +321,15 @@ footer a{color:var(--teal)}
 </div>
 
 <main class="wrap">
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+  <div class="recent" id="recentRow"></div>
+  <div class="comparebox" id="compareBox"></div>
   <div class="resultline">
     <h2 id="resultTitle">All free sites</h2>
     <span class="count" id="resultCount"></span>
     <button id="clearAll" type="button">Clear search &amp; filters</button>
   </div>
+  <p class="ranknote" id="rankNote"></p>
   <div class="grid" id="grid"></div>
   <button class="showmore" id="showMore" type="button">Show more sites</button>
   <div class="empty" id="empty">
@@ -230,71 +338,55 @@ footer a{color:var(--teal)}
     <div class="sugg" id="sugg"></div>
   </div>
 
-  <section class="block" id="how-verified">
-    <h2>How these sites were checked</h2>
-    <p class="lead">Every link was checked on 29 December 2026 (v6): it must be the real, official site
-      over HTTPS — no clones or lookalikes. In the latest v6 update, 20 newly verified sites were
-      added and none were removed (508 total across 20 categories — private in-browser zip/unzip,
-      a no-registration file converter, a never-expiring QR/barcode generator, cron and shell
-      helpers, JSON-to-code, CSS Grid and Git practice, code screenshots, colour palettes,
-      Sankey and sequence diagrams, icons, font pairings, a free resume builder, device mockups,
-      public-domain ebooks, an interactive periodic table and example-sentence translations among
-      them). A spot-check on 29 December 2026 found iLovePDF, PDF24, Sejda, AvePDF, TinyWow,
-      VERT.sh, PairDrop and regex101 all alive and still genuinely free as listed (regex101 now
-      has an optional Pro tier, but its core tester remains free with no account). Earlier, on
-      27 December 2026, Ideogram and Haikei were removed — neither is listed as a usable site
-      any more. Each new link was tested live before adding:
-      most opened successfully, while a small number of famous official sites block automated
-      checks (bot protection) — those are included only where the domain is the well-known
-      official one, and their exact free limits are labelled Unverified. Candidates that could
-      not be verified live, and sites that demand payment just to download your result, were left out.
-      Where a free limit could not be confirmed on the site's own pages, the card says
-      <b>Unverified</b> instead of guessing. Limits change often, so confirm on the site before
-      relying on a number. Newly found verified sites are added in regular updates. One famous
-      casualty: remove.bg shut down on 1 December 2026 and now redirects to Canva, so it is not
-      listed as a standalone tool.</p>
-    <p class="note">Privacy rule of thumb: “Runs in browser” tools never upload your file.
-      “Uploaded to server” tools do — avoid sending passports, bank documents, or private photos
-      to any of them, however famous.</p>
-  </section>
-
-  <section class="block" id="checker">
-    <h2>Health &amp; Security Checker</h2>
-    <p class="lead">Runs real tests inside this page: loop and timeout safety, XSS-safe rendering,
-      external-link safety, tracking, empty and very long searches, broken-link validation, and
-      offline behaviour. Nothing is sent anywhere while it runs.</p>
-    <div class="panel">
-      <button class="runbtn" id="runChecks" type="button">Run all checks</button>
-      <div class="summary" id="checkSummary"></div>
-      <div id="checkResults"></div>
-      <h3 style="margin:26px 0 4px;font-size:16px">Permissions audit — external services</h3>
-      <table class="audit">
-        <thead><tr><th>Service</th><th>When contacted</th><th>Why / what is sent</th></tr></thead>
-        <tbody>
-          <tr><td><b>None automatically</b></td><td>Never on page load</td>
-            <td>This page loads no trackers, ads, analytics, fonts, or scripts from other sites.
-            Your search text never leaves your device.</td></tr>
-          <tr><td><b>The site you click</b></td><td>Only when you tap “Open site”</td>
-            <td>Opens that site's official page in a new tab. What you then upload or type there
-            is between you and that site — check its card's privacy caution first.</td></tr>
-          <tr><td><b>Browser storage</b></td><td>Never</td>
-            <td>No cookies, no local storage, no saved searches. Closing the tab leaves nothing behind.</td></tr>
-          <tr><td><b>Device permissions</b></td><td>Never</td>
-            <td>No camera, microphone, location, or file access is requested by this page.</td></tr>
-        </tbody>
-      </table>
-      <p class="note" style="margin-top:14px">Verdict: no permission is used, so none can be misused.
-        The only outbound action possible is a link you choose to open.</p>
-    </div>
-  </section>
+  <details class="trustnote" id="how-verified">
+    <summary>How sites are checked, ranked and labelled</summary>
+    <ul>
+      <li><b>Checked 29 December 2026.</b> Every link is the real official site over HTTPS.
+        A card says <b>Limit checked</b> when its free limit was confirmed on the site's own pages,
+        and <b>Limit unverified</b> when it could not be — those sites rank lower and can be hidden
+        with “Checked limits only”. Limits change, so confirm before relying on a number.</li>
+      <li><b>Ranking:</b> best picks first, then search match, checked limits, no signup and
+        in-browser use. The “low friction” dots summarise those same facts — they are not a
+        quality rating. Weak duplicates are demoted, not deleted, so niche tools stay findable.</li>
+      <li><b>Hidden gem</b> is now reserved for roughly the top fifth of each category by that
+        low-friction score. Famous names are labelled “Well-known”; everything else gets no badge.</li>
+      <li><b>Privacy:</b> “Runs in browser” tools never upload your file. “Uploaded to server”
+        tools do — keep passports, bank documents and private photos away from them.
+        This page itself loads no trackers, ads or external scripts, and asks for no device
+        permissions. Favourites and recently viewed sites live in this tab and in the page
+        link (the part after #) — bookmark the link to keep them; nothing is stored on a server.</li>
+      <li>Spot a dead link or a wrong limit? Use <b>Report</b> on its card to copy a ready-made
+        correction note. One famous casualty: remove.bg shut down on 1 December 2026 and now
+        redirects to Canva, so it is not listed as a standalone tool.</li>
+    </ul>
+  </details>
 
   <footer>
-    Free limits and signup rules were checked on 29 December 2026 (v6) — 508 sites listed — and can change without notice.
-    “Hidden gem” means a genuinely useful free site most people never find; “Well-known” marks the
-    famous names included for comparison. Always check the domain in your address bar matches the
-    card before uploading anything.
+    Limits and signup rules checked 29 December 2026 and can change without notice.
+    Always check the domain in your address bar matches the card before uploading anything.
   </footer>
 </main>
+
+<dialog id="reportDlg" aria-labelledby="reportTitle">
+  <h2 id="reportTitle">Report a problem</h2>
+  <p class="note" id="reportSite"></p>
+  <label for="reportReason">What's wrong?</label>
+  <select id="reportReason">
+    <option>Link is broken or goes to the wrong page</option>
+    <option>Free limit on the card is wrong</option>
+    <option>Signup rule on the card is wrong</option>
+    <option>Site now charges / watermarks the free result</option>
+    <option>Site looks like a clone or scam</option>
+    <option>Something else</option>
+  </select>
+  <label for="reportText">Correction note (copy and send it wherever you report issues)</label>
+  <textarea id="reportText" readonly></textarea>
+  <div class="dlgrow">
+    <button class="primary" id="reportCopy" type="button">Copy report</button>
+    <button id="reportClose" type="button">Close</button>
+  </div>
+  <p class="note" id="reportDone" role="status"></p>
+</dialog>
 
 <script>
 "use strict";
@@ -383,7 +475,7 @@ var SITES = [
 
 ["Pixian.AI","https://pixian.ai/","bg",1,"Remove backgrounds with clean edges",
  "Quietly excellent cutouts, including hair detail.","Upload a photo, get a transparent PNG.",
- "Free previews; full-resolution downloads may need credits (Unverified)","Optional","server",
+ "Free website use up to 0.25 megapixels (about 500×500) with no account; full resolution up to 25 megapixels needs pay-as-you-go credits","Optional","server",
  "Photos uploaded — avoid private pictures.","remove background transparent png cutout"],
 ["Erase.bg","https://erase.bg/","bg",1,"One-click background removal",
  "Fast remover with bulk options on paid plans.","Upload an image, download the cutout.",
@@ -404,7 +496,7 @@ var SITES = [
 
 ["Duck.ai","https://duck.ai/","aichat",1,"Private AI chat with several models",
  "DuckDuckGo's anonymous AI chat — no account, chats not stored for training.",
- "Pick a model and start chatting.","Free with daily message limits per model (Unverified)","No","server",
+ "Pick a model and start chatting.","Free with a daily usage limit; DuckDuckGo does not publish a message count (bigger models use more of the allowance), resetting at midnight UTC","No","server",
  "Your prompts go to the model provider via DuckDuckGo; still avoid secrets.","ai chat gpt claude llama private anonymous"],
 ["HuggingChat","https://huggingface.co/chat/","aichat",1,"Chat with open-source AI models",
  "Hugging Face's playground for open models like Llama and Qwen.","Choose a model, chat, optionally enable web search.",
@@ -466,7 +558,7 @@ var SITES = [
 
 ["Online Video Cutter","https://online-video-cutter.com/","video",1,"Trim, crop & convert video simply",
  "123apps' no-fuss video toolbox.","Upload a clip, trim or convert, download.",
- "Free with file-size limits (Unverified)","No","server",
+ "Free plan: 5 files/day, up to 500 MB each, with ads","No","server",
  "Videos uploaded to server — avoid private clips.","trim cut crop convert video mp4"],
 ["Ezgif","https://ezgif.com/","video",1,"GIF maker & video-to-GIF converter",
  "The classic free GIF workshop.","Upload video or images, edit frames, export GIF/WebP.",
@@ -512,7 +604,7 @@ var SITES = [
  "Your text is sent to their servers — avoid private scripts.","text to speech tts voice mp3 narration"],
 ["TTSMP3","https://ttsmp3.com/","tts",1,"Simple TTS in dozens of languages",
  "No-frills reader that saves straight to MP3.","Paste up to a few thousand characters, convert, download.",
- "Free with character cap per conversion (Unverified)","No","server",
+ "Free: 3,000 characters/day with regular voices, 1,000/day with AI voices, no account","No","server",
  "Text sent to their servers.","text to speech tts mp3 languages voice"],
 ["Luvvoice","https://luvvoice.com/","tts",1,"Natural-sounding free AI voices",
  "Lesser-known TTS with realistic voices and no signup wall.","Paste text, choose a voice, generate audio.",
@@ -936,7 +1028,7 @@ var SITES = [
 ["PairDrop", "https://pairdrop.net/", "sharing", 1, "AirDrop for any device, in browser", "Send files/text between nearby devices.", "Open on both devices, tap to send.", "Free and open source", "No", "browser", "Runs on your device — your files/text stay local unless the site itself says otherwise.", "airdrop send files nearby devices"],
 ["Snapdrop", "https://snapdrop.net/", "sharing", 1, "Send files between devices on same Wi-Fi", "The original browser AirDrop clone.", "Open on both devices on same network, send.", "Free and open source", "No", "browser", "Runs on your device — your files/text stay local unless the site itself says otherwise.", "airdrop send files wifi devices"],
 ["Grammarly", "https://www.grammarly.com/", "writing", 0, "Grammar, spelling & tone checker", "Writing assistant for docs, email and web.", "Paste text or use the editor/extension.", "Free core checks; advanced suggestions are paid", "Yes", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "grammar checker spelling writing"],
-["LanguageTool", "https://languagetool.org/", "writing", 1, "Grammar checker in 30+ languages", "Open-source based checker, privacy options.", "Paste text, review corrections.", "Free tier with character limits (Unverified)", "Optional", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "grammar checker spelling languages"],
+["LanguageTool", "https://languagetool.org/", "writing", 1, "Grammar checker in 30+ languages", "Open-source based checker, privacy options.", "Paste text, review corrections.", "Free Basic plan: 2,000 characters per text field and 3 AI rephrasings/day; browser extension is Premium-only", "Optional", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "grammar checker spelling languages"],
 ["Hemingway Editor", "https://hemingwayapp.com/", "writing", 1, "Make writing bold & clear", "Highlights hard sentences and passive voice.", "Paste text, fix highlighted issues.", "Free web editor", "No", "browser", "Runs on your device — your files/text stay local unless the site itself says otherwise.", "writing editor clarity readability"],
 ["QuillBot", "https://quillbot.com/", "writing", 0, "Paraphraser, grammar & summarizer", "Rewrite sentences in different tones.", "Paste text, choose mode, paraphrase.", "Free tier with word limits (Unverified)", "Optional", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "paraphrase rewrite grammar summarize"],
 ["Wordtune", "https://www.wordtune.com/", "writing", 1, "Rewrite sentences to sound better", "AI rephrasing for clarity and tone.", "Highlight a sentence, pick a rewrite.", "Free daily rewrites (Unverified)", "Yes", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "rewrite paraphrase writing ai"],
@@ -1108,10 +1200,10 @@ var SITES = [
 ["miniPaint","https://viliusle.github.io/miniPaint/","image",1,"Photo editing with layers, PSD and filters","Free open-source (MIT) Photoshop-like editor running locally; even its AI tools run in the browser.","Open the editor, drop/paste an image or PSD, edit with layers/masks/filters, export PNG/JPG/WebP/PSD and more.","Free, no account/ads/paid tier; exact limits Unverified (practical limit is device memory)","No","browser","Images are never uploaded per the project; heavy AI features need a modern browser. No watermark.","photo editor photoshop alternative psd layers remove background private"],
 ["Piskel","https://www.piskelapp.com/","image",1,"Pixel art and animated sprites","Free open-source sprite editor with frames, layers, onion skinning and live preview.","Create a sprite, draw frames, preview the animation, export GIF/PNG sprite sheet/ZIP.","Free, no paid tier; exact limits Unverified","Optional","browser","Work lives in the browser until exported — export often. Avoid piskel.net (unofficial lookalike). No watermark.","pixel art sprite animation gif maker game art"],
 ["DownSub","https://app.downsub.com/","video",1,"Download subtitles/transcripts from a video link","Paste a YouTube/Viki/Vimeo or other supported link and save its caption tracks as SRT, VTT, TXT and more.","Paste the link, pick a subtitle language (including auto-generated) and format, download or read the transcript.","Free $0 forever, no card, no account; single subtitle/transcript downloads free (AI translation/batch are Pro)","No","server","Only works if the video already has a caption track; downloaded captions remain subject to copyright.","youtube transcript subtitle downloader srt vtt captions video to text"],
-["Audo","https://audo.ai/pricing","audio",1,"AI audio cleanup: noise/echo removal, enhance voice","Browser studios plus single-purpose AI tools for cleaning speech, transcription, captions and stem splitting.","Open a studio/tool, edit locally or run an AI tool on the first part of a file, download.","All 6 browser studios free for local editing; 1-10 free daily AI runs per tool, no sign-up, no watermark (e.g. noise removal first minute, 3x/day)","No","mixed","Free AI use covers only the first part of a file a few times a day, not whole long files. Download promptly; uploads are temporary.","remove noise audio enhancer echo removal clean voice podcast cleanup transcribe"],
+["Audo","https://audo.ai/","audio",1,"AI audio cleanup: noise/echo removal, enhance voice","Browser studios plus single-purpose AI tools for cleaning speech, transcription, captions and stem splitting.","Open a studio/tool, edit locally or run an AI tool on the first part of a file, download.","Local editing in its browser studios is free; AI noise removal/enhancement and transcription free for the first minute a few times a day, no sign-up","No","mixed","Free AI use covers only the first part of a file a few times a day, not whole long files. Download promptly; uploads are temporary.","remove noise audio enhancer echo removal clean voice podcast cleanup transcribe"],
 ["myNoise","https://mynoise.net/","audio",1,"Background soundscapes for focus, sleep and calm","350+ adjustable soundscapes (rain, cafe, white/pink/brown noise, nature) shaped by 10 sliders.","Open a soundscape, move the sliders to mask your surroundings, leave it playing in the tab.","Mostly free with donor perks; no numeric cap stated (Unverified)","No","browser","Sounds are for personal, private listening only — not free sounds to reuse/sample in your own work without a licence.","white noise rain sounds focus sounds sleep sounds background noise soundscape"],
-["Scribe OCR","https://scribeocr.com/","ocr",1,"OCR scanned PDFs/images and proofread the text","Free open-source OCR that overlays editable text on the scan for proofreading and makes searchable PDFs.","Import a PDF or image series, run Recognize Text, proofread, download the searchable PDF/text.","Free and open-source; file-size/page cap Unverified","No","browser","Recognition runs locally in the browser; quality depends on scan quality and device speed. Best for print, not handwriting.","ocr searchable pdf scan to text proofread ocr digitise document tesseract"],
-["Transkribus","https://www.transkribus.org/pricing","ocr",1,"Handwritten/historical document recognition","AI platform specialised in handwriting, print and mixed-script documents, with editor and model training.","Create a free account, upload pages, run AI recognition, edit, export in basic formats.","Free plan: 50 credits/month, no credit card, 20 GB storage; handwriting recognition costs 1 credit/page (about 50 pages/month)","Yes","server","Documents are uploaded to Transkribus servers; best models and all export formats need paid plans.","handwriting ocr handwritten text recognition historical documents manuscript htr"],
+["Scribe OCR","https://scribeocr.com/","ocr",1,"OCR scanned PDFs/images and proofread the text","Free open-source OCR that overlays editable text on the scan for proofreading and makes searchable PDFs.","Import a PDF or image series, run Recognize Text, proofread, download the searchable PDF/text.","Free and open-source, no account; runs in your browser, so practical file size depends on your device","No","browser","Recognition runs locally in the browser; quality depends on scan quality and device speed. Best for print, not handwriting.","ocr searchable pdf scan to text proofread ocr digitise document tesseract"],
+["Transkribus","https://www.transkribus.org/","ocr",1,"Handwritten/historical document recognition","AI platform specialised in handwriting, print and mixed-script documents, with editor and model training.","Create a free account, upload pages, run AI recognition, edit, export in basic formats.","Free plan: 50 credits/month, no credit card, 20 GB storage; handwriting recognition costs 1 credit/page (about 50 pages/month)","Yes","server","Documents are uploaded to Transkribus servers; best models and all export formats need paid plans.","handwriting ocr handwritten text recognition historical documents manuscript htr"],
 ["Compiler Explorer","https://godbolt.org/","coding",0,"Compile code and inspect the generated assembly","Interactive compiler for C, C++, Rust, Go, Java, Python and 30+ languages, with many compiler versions and flags.","Write/paste code, pick language + compiler + flags; assembly output updates in real time.","Free open-source, donation-funded; no cap stated (Unverified)","No","server","Code is sent to their servers to compile — do not paste secrets/proprietary code; shared links expose the code.","compiler assembly c++ rust godbolt optimisation disassembly"],
 ["JSON Crack","https://jsoncrack.com/","coding",0,"Visualise JSON/YAML/XML/CSV as a graph","Turns nested data into a zoomable node graph; also formats, validates, converts and generates types/schema.","Paste/upload data in the editor; the graph renders instantly; export PNG/JPEG/SVG.","Free open-source (Apache-2.0); very large files may hit a node limit (exact cap Unverified)","No","browser","Data is processed on your device per the official site; avoid the ToDiagram handoff for sensitive data.","json viewer yaml xml csv graph formatter validator jq schema"],
 ["fffuel","https://fffuel.co/","design",1,"Generate SVG backgrounds, patterns and gradients","50+ small generative tools: mesh/fluid gradients, noise textures, seamless patterns, logo makers, palettes.","Open a generator, tweak sliders, copy the SVG code or download SVG/PNG.","Free with no sign-up and no usage limits per official pages","No","browser","Licence allows personal + commercial use with no attribution, but do not resell/redistribute the generated images as standalone assets.","svg generator background gradient pattern logo maker texture colour palette"],
@@ -1145,13 +1237,13 @@ var SITES = [
 ["ezyZip","https://www.ezyzip.com/unzip-files-online.html","pdf",1,"Unzip/extract archives — ZIP, RAR, 7Z, TAR, ISO & 350+ formats","Browser-based archiver that opens, previews and extracts archives, including password-protected ones, without installing software.","Drag in an archive, browse/preview its contents, then save individual files or all files to a folder.","100% free; 2 GB file-size limit (official comparison table)","No","browser","No watermark; files are processed on-device, not uploaded. Cloud import (Drive/Dropbox/OneDrive) requires signing into that service; \"Save All\" can overwrite same-named files.","zip unzip archive extract rar 7z tar iso password protected unpack compress files no upload"],
 ["FreeFileConvert","https://freefileconvert.com/","pdf",1,"Convert audio, video, image, document, archive, presentation, ebook and font files","Broad format converter with a genuinely usable no-registration free tier.","Upload files, pick the output format, convert on its servers and download.","Free tier: 25 conversion minutes/day, up to 1 GB per file, up to 5 files per batch, unlimited operations/day, no registration needed (official FAQ)","Optional","server","Files typically deleted after ~12 hours; official FAQ warns against uploading highly sensitive documents; free tier has ads.","convert file format audio video image document ebook font archive presentation"],
 ["TEC-IT QR Code Generator","https://www.tec-it.com/en/online-barcode-generator/qr-code","other",1,"Create QR codes (text, URL, Wi-Fi, vCard, SMS, email, event) and 100+ barcode types","Professional barcode maker's free generator; codes hold the data directly with no redirect, so they never expire.","Choose the QR variant, enter text/URL, set resolution/module size, download PNG/GIF/JPG.","Free PNG/GIF/JPG downloads, no sign-up; SVG vector and higher resolutions need a paid plan; codes do not expire","No","server","Treat entered data as sent to TEC-IT (browser-vs-server Unverified). Don't put secrets in QR codes — anyone scanning sees the content. Downloaded image has no quiet-zone margin; leave 4 modules clear when printing.","qr code generator barcode wifi vcard sms email event never expire tec-it"],
-["Crontab Guru","https://crontab.guru/","coding",1,"Cron expression editor and explainer","Translates a cron schedule expression into plain English and shows next run times.","Type/paste a 5-field cron expression and read the live description and examples.","Unverified","No","browser","No watermark; page promotes the separate Monitor.io product — don't confuse it with this free editor.","cron crontab schedule expression editor explain next run linux"],
-["explainshell","https://explainshell.com","coding",1,"Explain a Linux/shell command","Breaks a shell command into parts and matches each flag/argument to its man-page help text.","Paste a full command (with pipes/flags) and press Explain to see each part annotated.","Unverified","No","server","Command is sent to the server and appears in the URL — never paste commands containing passwords, tokens or private paths. It explains syntax only and does not guarantee a command is safe to run.","explain shell linux command bash man page flags terminal pipes"],
-["quicktype","https://app.quicktype.io/","coding",1,"Generate typed code/models from JSON","Infers types from sample JSON (or JSON Schema/GraphQL) and generates models/serializers in many languages.","Paste JSON, pick a target language, copy the generated code.","Unverified","No","browser","Official docs say the web app is local/offline and does not upload samples. Still avoid pasting real secrets into any web tool.","json to code types models typescript python generate schema graphql serializers"],
-["Layoutit Grid","https://grid.layoutit.com","coding",1,"Visual CSS Grid layout generator","Draw a CSS Grid layout visually and get matching HTML/CSS code.","Set rows/columns/areas on the canvas and copy the generated HTML/CSS.","Unverified","No","browser","No watermark in exported code; generated code is a starting point — add your own responsive breakpoints.","css grid layout generator visual html code rows columns areas"],
-["Learn Git Branching","https://learngitbranching.js.org","coding",1,"Interactive Git practice — branch, merge, rebase","Visual Git simulator with levels and a sandbox where typed commands animate the commit tree.","Type real Git commands in the terminal and watch branches/commits move to solve each level.","Unverified","No","browser","Simulated repo only — does not touch your real files; progress stored locally in the browser.","learn git branching merge rebase practice simulator visual commit tree"],
+["Crontab Guru","https://crontab.guru/","coding",1,"Cron expression editor and explainer","Translates a cron schedule expression into plain English and shows next run times.","Type/paste a 5-field cron expression and read the live description and examples.","Free web editor, no account; no usage cap stated on the site","No","browser","No watermark; page promotes the separate Monitor.io product — don't confuse it with this free editor.","cron crontab schedule expression editor explain next run linux"],
+["explainshell","https://explainshell.com","coding",1,"Explain a Linux/shell command","Breaks a shell command into parts and matches each flag/argument to its man-page help text.","Paste a full command (with pipes/flags) and press Explain to see each part annotated.","Free web tool, no account; no usage cap stated on the site","No","server","Command is sent to the server and appears in the URL — never paste commands containing passwords, tokens or private paths. It explains syntax only and does not guarantee a command is safe to run.","explain shell linux command bash man page flags terminal pipes"],
+["quicktype","https://app.quicktype.io/","coding",1,"Generate typed code/models from JSON","Infers types from sample JSON (or JSON Schema/GraphQL) and generates models/serializers in many languages.","Paste JSON, pick a target language, copy the generated code.","Free web app, no account; runs locally in your browser","No","browser","Official docs say the web app is local/offline and does not upload samples. Still avoid pasting real secrets into any web tool.","json to code types models typescript python generate schema graphql serializers"],
+["Layoutit Grid","https://grid.layoutit.com","coding",1,"Visual CSS Grid layout generator","Draw a CSS Grid layout visually and get matching HTML/CSS code.","Set rows/columns/areas on the canvas and copy the generated HTML/CSS.","Free web generator, no account; exported code has no watermark","No","browser","No watermark in exported code; generated code is a starting point — add your own responsive breakpoints.","css grid layout generator visual html code rows columns areas"],
+["Learn Git Branching","https://learngitbranching.js.org","coding",1,"Interactive Git practice — branch, merge, rebase","Visual Git simulator with levels and a sandbox where typed commands animate the commit tree.","Type real Git commands in the terminal and watch branches/commits move to solve each level.","Free interactive simulator, no account; progress saved in your browser","No","browser","Simulated repo only — does not touch your real files; progress stored locally in the browser.","learn git branching merge rebase practice simulator visual commit tree"],
 ["ShellCheck","https://www.shellcheck.net/","coding",1,"Check/lint a shell script for bugs","Static analysis that finds bugs and quoting/portability problems in bash/sh scripts.","Paste a script into the online editor and read the warnings.","Unverified (tool itself is GPLv3 free software)","No","server","Treat pasted scripts as sent to the web service — do not paste scripts containing secrets/credentials; install ShellCheck locally for sensitive scripts.","shellcheck shell script lint bash check bugs quoting static analysis"],
-["Carbon","https://carbon.now.sh/","coding",0,"Create a beautiful code screenshot image","Turns a code snippet into a styled, syntax-highlighted image for docs/posts/slides.","Paste/drop code, pick theme/language, export the image.","Unverified","No","browser","Never include API keys/secrets in the snippet image; a code image should not replace copyable text in docs.","code screenshot snippet image carbon share code png syntax highlighted"],
+["Carbon","https://carbon.now.sh/","coding",0,"Create a beautiful code screenshot image","Turns a code snippet into a styled, syntax-highlighted image for docs/posts/slides.","Paste/drop code, pick theme/language, export the image.","Free web tool, no account; export code images from the browser","No","browser","Never include API keys/secrets in the snippet image; a code image should not replace copyable text in docs.","code screenshot snippet image carbon share code png syntax highlighted"],
 ["Realtime Colors","https://www.realtimecolors.com/","design",1,"Preview/export website color palettes and fonts","Applies text/background/primary/secondary/accent colors and fonts to a live sample website.","Randomize or edit the 5 colors/fonts, check contrast, then export.","100% free; export all you want (ZIP PNG/TXT, CSS, Tailwind, SCSS, CSV, shades, QR, custom code)","No","browser","Share/QR links encode your palette/fonts in the URL; no watermark.","color palette colour fonts website preview contrast tailwind css export shades"],
 ["SankeyMATIC","https://sankeymatic.com","diagram",1,"Make Sankey flow diagrams","Turns flow amounts between stages into a clean Sankey chart for budgets, energy, journeys, etc.","Type lines like \"Source [Amount] Target\", customize, export PNG/SVG.","Free to use; usage limits Unverified (no published cap found)","No","browser","Local processing including PNG/SVG generation. Do not create a Public Link for sensitive data — anyone with the link can see the diagram data; no watermark.","sankey flow diagram chart budget energy visualisation png svg"],
 ["Phosphor Icons","https://phosphoricons.com","design",1,"Free SVG icon library in six weights","Flexible interface icon family in six weights: thin, light, regular, bold, fill, duotone.","Search, preview weight, copy/download SVG/PNG or use packages.","Full family free under MIT license; no paid tier found","No","web","Keep the MIT copyright/license notice with redistributed copies; brand-logo icons remain their owners' trademarks; no watermark.","icons svg phosphor icon library mit duotone interface"],
@@ -1169,6 +1261,152 @@ function $(id){return document.getElementById(id);}
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;
   if(text!=null)n.textContent=text;return n;}
 function domainOf(url){try{return new URL(url).hostname.replace(/^www\./,"");}catch(e){return url;}}
+var CHECKED_ON="29 Dec 2026";
+/* Hidden gem is reserved for roughly the top fifth of each category, ranked by
+   the low-friction score below (checked limit, no signup, in-browser use).
+   Famous names never get it, however good they are. */
+var GEM_SET={}; ["BentoPDF", "ezyZip", "PDFgear", "FreeFileConvert", "AvePDF", "BulkResizePhotos", "Birme", "Online PNG Tools", "Favicon.io", "PhotoEnhancer.co", "Xilfy Image Upscaler", "PicForge Image Compressor", "Optimizilla", "JPEG Optimizer", "Pixmunk Background Remover", "Stayput Background Remover", "Cleanup.pictures", "LMArena", "Pi", "Lumo by Proton", "OpenRouter Chat", "HuggingChat", "Craiyon", "Pollinations", "NightCafe", "Dezgo", "Mage.space", "instamp4", "ClipLime", "SayScreen Tools", "GetTezly", "VideoSmaller", "Smooth Clip Tools", "AudioMass", "Chrome Music Lab", "Online Sequencer", "Bear Audio Tool", "GetSongBPM", "ToolCMB Text & Audio", "AudioSaw Text to Speech", "SubtitleKit Text to Speech", "Omnibus Tools Text to Speech", "SpeechTexter", "Dictation.io", "Whisper Web", "Pixkoala Image to Text", "ZipTool OCR", "PixelTools OCR", "Linguee", "WordReference", "dict.cc", "LibreTranslate", "DevDocs", "JSONLint", "Transform Tools", "Animista", "GeoJSON.io", "CSS Gradient", "Hoppscotch", "Boxy SVG", "fffuel", "Realtime Colors", "Fontshare", "DaFont", "1001 Fonts", "Font Squirrel", "Lucide", "Heroicons", "Mermaid Live Editor", "Markmap", "RAWGraphs", "nomnoml", "tldraw", "ToffeeShare", "PairDrop", "Snapdrop", "ShareDrop", "FilePizza", "Vert.sh", "IT Tools", "Omni Calculator", "OptiPix", "NativeConvert", "FreelyIMG", "ZeroTools", "RevUpBrain Utilities", "WordCounter", "OpenResume", "Utilvo Academic Tools", "Thesaurus.com", "Dictionary.com", "Ptable", "LibriVox", "Standard Ebooks", "GeoGebra", "Photomath", "Semantic Scholar", "OpenStax", "Life of Pix", "StockSnap", "Gratisography", "Incompetech", "Free Music Archive"].forEach(function(n){GEM_SET[n]=1;});
+var FAMOUS_EXTRA={"Adobe Color":1,"AnkiWeb":1,"Grammarly":1,"Quizlet":1,"Google Fonts":1,
+  "Unsplash":1,"Pexels":1,"Pixabay":1,"freeCodeCamp":1,"MDN Web Docs":1,"LanguageTool":1};
+function isGem(s){return !!GEM_SET[s[0]];}
+function isWellKnown(s){return s[3]===0||!!FAMOUS_EXTRA[s[0]];}
+function limitChecked(s){return !/unverified/i.test(s[7]);}
+/* Transparent friction score (0-7 raw): facts on the card, not a quality rating. */
+function watermarkRisk(s){
+  var t=s[10]+" "+s[7];
+  if(!/watermark/i.test(t))return false;
+  return !/(no|never|without|zero)[^.]{0,24}watermark|watermark[- ]free/i.test(t);
+}
+function frictionRaw(s){
+  var v=0;
+  if(s[8]==="No")v+=2; else if(s[8]==="Optional")v+=1;
+  if(s[9]==="browser")v+=3; else if(s[9]==="mixed")v+=1.5; else if(s[9]==="web")v+=1;
+  if(limitChecked(s))v+=2;
+  if(watermarkRisk(s))v-=1;
+  return Math.max(0,v);
+}
+function friction5(s){return Math.round(frictionRaw(s)/7*5);}
+function frictionWhy(s){
+  var bits=[];
+  bits.push(s[8]==="No"?"no signup":(s[8]==="Optional"?"signup optional":"signup needed"));
+  bits.push(s[9]==="browser"?"runs in browser":(s[9]==="mixed"?"partly in browser":
+    (s[9]==="web"?"browse/download site":"uploaded to server")));
+  bits.push(limitChecked(s)?"limit checked":"limit unverified");
+  if(watermarkRisk(s))bits.push("watermark caution");
+  else if(/watermark/i.test(s[10]+" "+s[7]))bits.push("no watermark");
+  return bits.join(" · ");
+}
+var BY_NAME={}; SITES.forEach(function(s){BY_NAME[s[0]]=s;});
+
+/* ---------- Best picks: one decision + one runner-up per common task ---------- */
+var TASKS=[
+ {label:"Convert / edit a PDF",q:"convert pdf",keys:["pdf"],best:"BentoPDF",runner:"PDF24 Tools",
+  why:"BentoPDF does the common PDF jobs in your browser with no account, so documents never leave your device.",
+  alt:"PDF24 Tools has the bigger toolbox, but your file is uploaded to its servers."},
+ {label:"Remove a background",q:"remove background",keys:["remove background","background remove","transparent","cutout"],
+  best:"Pixmunk Background Remover",runner:"Pixian.AI",
+  why:"Pixmunk runs on your device, needs no signup and claims no watermark or run limit.",
+  alt:"Pixian.AI can give cleaner edges on hair, but it uploads your photo and free downloads cap at 0.25 megapixels."},
+ {label:"Compress an image",q:"compress image",keys:["compress image","compress photo","shrink image","image size"],
+  best:"Squoosh",runner:"TinyPNG",
+  why:"Squoosh compresses locally with pro codecs and a before/after slider — unlimited and private.",
+  alt:"TinyPNG is faster for a batch of up to 20, but images are uploaded and capped at 5 MB each."},
+ {label:"Compress / trim video",q:"compress video",keys:["compress video","trim video","video cutter","cut video"],
+  best:"VideoSmaller",runner:"Online Video Cutter",
+  why:"VideoSmaller states its free terms plainly: up to 10 videos, 1 GB each, never a watermark.",
+  alt:"Online Video Cutter is better for quick trims and crops, free for 5 files a day up to 500 MB, but uploads your video."},
+ {label:"Edit a photo",q:"photo editor",keys:["photo editor","edit photo","photoshop"],
+  best:"Photopea",runner:"iLoveIMG",
+  why:"Photopea is a real layered editor (it opens PSD files) that runs locally with no account.",
+  alt:"iLoveIMG is simpler for resize/crop/convert batches, but uploads your images."},
+ {label:"OCR — image or scan to text",q:"ocr",keys:["ocr","scan to text","image to text"],
+  best:"ZipTool OCR",runner:"Scribe OCR",
+  why:"ZipTool OCR runs locally with stated limits (25 MB per image) and handles Hindi among other languages.",
+  alt:"Scribe OCR is better when you want a searchable PDF you can proofread; it is free, open-source and local."},
+ {label:"Translate text",q:"translate",keys:["translate","translation"],
+  best:"DeepL Translator",runner:"LibreTranslate",
+  why:"DeepL usually reads most naturally, with clear free character/document limits.",
+  alt:"LibreTranslate is open-source and more private; pick it for sensitive text or self-hosting."},
+ {label:"Text to speech",q:"text to speech",keys:["text to speech","tts","voice over","narration"],
+  best:"Omnibus Tools Text to Speech",runner:"TTSMP3",
+  why:"Omnibus gives 20,000 characters per clip, unlimited clips, no account — and the text stays in your browser. English only.",
+  alt:"TTSMP3 covers many more languages (3,000 free characters a day), but your text goes to its servers."},
+ {label:"Transcribe audio",q:"transcribe audio",keys:["transcribe","speech to text","dictation","subtitles from audio"],
+  best:"Wavetotext",runner:"Whisper Web",
+  why:"Wavetotext transcribes on your device with no signup and no minute limits stated.",
+  alt:"Whisper Web is the well-tested open model running locally; it can be slower on weak devices."},
+ {label:"AI chat",q:"ai chat",keys:["ai chat","chatbot","chatgpt","claude"],
+  best:"Duck.ai",runner:"ChatGPT",
+  why:"Duck.ai needs no account and is built for anonymous chats across several models, within a daily limit DuckDuckGo does not put a number on.",
+  alt:"ChatGPT is the more capable all-rounder, with clearer free-tier limits, in exchange for an account and your prompts."},
+ {label:"AI image generator",q:"ai image generator",keys:["ai image","image generator","text to image"],
+  best:"Perchance AI Image Generator",runner:"Craiyon",
+  why:"Perchance generates with styles and no account wall; speed varies with load.",
+  alt:"Craiyon is quicker and playful, with ads and a faster paid queue."},
+ {label:"Send large files",q:"send large files",keys:["send large","send file","share file","transfer file","wetransfer"],
+  best:"SwissTransfer",runner:"PairDrop",
+  why:"SwissTransfer sends up to 50 GB free with no account, links lasting up to 30 days.",
+  alt:"PairDrop is better for a nearby device — files go browser-to-browser, but both tabs must stay open."},
+ {label:"Diagram / mind map",q:"mind map",keys:["mind map","flowchart","diagram","whiteboard"],
+  best:"Excalidraw",runner:"diagrams.net (draw.io)",
+  why:"Excalidraw is instant, unlimited and local — the fastest way to sketch an idea.",
+  alt:"diagrams.net is the pick for precise technical/architecture diagrams with strict shapes."},
+ {label:"Grammar & writing check",q:"grammar checker",keys:["grammar","spelling","proofread"],
+  best:"LanguageTool",runner:"Hemingway Editor",
+  why:"LanguageTool checks grammar and spelling across 30+ languages; the free plan covers 2,000 characters per check.",
+  alt:"Hemingway does not fix grammar — it makes sentences clearer, locally and free."},
+ {label:"Free stock photos",q:"free stock photos",keys:["stock photo","free photos","free images"],
+  best:"Pexels",runner:"Openverse",
+  why:"Pexels has the deepest free photo/video library with simple licensing.",
+  alt:"Openverse searches 800M+ openly licensed items — better for unusual topics, but check each licence."},
+ {label:"Learn coding",q:"learn coding",keys:["learn coding","learn programming","coding course"],
+  best:"freeCodeCamp",runner:"MDN Web Docs",
+  why:"freeCodeCamp is a full free curriculum with projects and certificates, run by a nonprofit.",
+  alt:"MDN is the reference to keep open while you build — documentation, not a course."},
+ {label:"Build a resume",q:"resume",keys:["resume","cv builder"],
+  best:"OpenResume",runner:"Resumake",
+  why:"OpenResume is free with no signup and runs in your browser, so your details stay on your device.",
+  alt:"Resumake offers more templates; check where your data is processed before entering personal details."},
+ {label:"Convert any file",q:"convert file",keys:["convert file","file converter","convert format"],
+  best:"Vert.sh",runner:"FreeFileConvert",
+  why:"Vert.sh converts files locally in the browser — private, free and open source.",
+  alt:"FreeFileConvert covers more exotic formats, but files are uploaded."},
+ {label:"Edit / clean audio",q:"audio editor",keys:["audio editor","remove noise","clean voice","edit audio"],
+  best:"AudioMass",runner:"Audo",
+  why:"AudioMass is a full waveform editor that never uploads your audio.",
+  alt:"Audo's AI cleanup is stronger for noise/echo, free for the first minute a few times a day."},
+ {label:"Flashcards",q:"flashcards",keys:["flashcards","spaced repetition","memorize"],
+  best:"AnkiWeb",runner:"Brainscape",
+  why:"Anki's spaced repetition is the serious memorisation system; the web version and sync are free.",
+  alt:"Brainscape is friendlier for quick confidence-based decks; certified decks are paid."},
+ {label:"Colour palette",q:"color palette",keys:["color palette","colour palette","color scheme"],
+  best:"Coolors",runner:"Realtime Colors",
+  why:"Coolors generates a usable palette in one spacebar press, with export codes.",
+  alt:"Realtime Colors shows the palette on a live sample website — better for web design decisions."}
+];
+var CAT_TASK={pdf:0,image:4,compress:2,bg:1,aichat:9,aiimage:10,video:3,audio:18,tts:7,stt:8,
+  ocr:5,translate:6,coding:null,design:20,diagram:12,sharing:11,writing:13,study:15,media:14,other:17};
+var BEST_RANK={};
+TASKS.forEach(function(t){BEST_RANK[t.best]=0;if(!(t.runner in BEST_RANK))BEST_RANK[t.runner]=1;});
+function taskForQuery(q){
+  q=(q||"").toLowerCase().trim(); if(!q)return null;
+  for(var i=0;i<TASKS.length;i++){
+    var t=TASKS[i];
+    if(q===t.q)return t;
+    for(var j=0;j<t.keys.length;j++) if(q.indexOf(t.keys[j])!==-1)return t;
+  }
+  /* typo-tolerant: every word of a task query fuzzy-matches a query word */
+  var qt=q.split(/[^a-z0-9]+/).filter(Boolean);
+  for(var k=0;k<TASKS.length;k++){
+    var tt=TASKS[k].q.split(/[^a-z0-9]+/).filter(Boolean);
+    var ok=tt.every(function(w){
+      return qt.some(function(x){return x===w||editDist(x,w)<=(w.length>=5?2:1);});
+    });
+    if(ok&&tt.length>1)return TASKS[k];
+  }
+  return null;
+}
+
 var SYNONYMS={
   "remove background":"bg transparent cutout erase","background remove":"bg transparent cutout",
   "convert pdf":"pdf convert","pdf to word":"pdf convert word","compress video":"video compress trim",
@@ -1211,101 +1449,329 @@ function expandQuery(q){
   Object.keys(SYNONYMS).forEach(function(k){ if(q.indexOf(k)!==-1) extra.push(SYNONYMS[k]); });
   return (q+" "+extra.join(" ")).trim();
 }
-function siteText(s){
-  return (s[0]+" "+s[4]+" "+s[5]+" "+CATS[s[2]]+" "+s[11]).toLowerCase();
+var STOP={how:1,to:1,the:1,a:1,an:1,for:1,me:1,my:1,free:1,site:1,sites:1,website:1,
+  online:1,tool:1,tools:1,app:1,please:1,i:1,want:1,need:1,with:1,without:1};
+function stem(w){return w.replace(/(ing|edly|ed|es|s)$/,"");}
+function editDist(a,b){
+  if(Math.abs(a.length-b.length)>2)return 3;
+  var prev=[],cur=[],i,j;
+  for(j=0;j<=b.length;j++)prev[j]=j;
+  for(i=1;i<=a.length;i++){cur[0]=i;
+    for(j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    var t=prev;prev=cur;cur=t;
+  }
+  return prev[b.length];
 }
-function scoreSite(s,tokens){
-  var name=s[0].toLowerCase(), task=s[4].toLowerCase(), tags=s[11].toLowerCase(),
-      cat=CATS[s[2]].toLowerCase(), desc=s[5].toLowerCase(), score=0;
+/* Match quality of one query token against one field's words:
+   exact word > prefix > stem > typo (edit distance 1, or 2 for long words). */
+function tokenMatch(token,field){
+  var words0=field.split(/[^a-z0-9]+/);
+  for(var i=0;i<words0.length;i++) if(words0[i]===token)return 1;
+  if(token.length<=2)return 0;
+  if(field.indexOf(token)!==-1){
+    for(var j=0;j<words0.length;j++) if(words0[j].indexOf(token)===0)return 0.8;
+    return 0.45;
+  }
+  var ws=field.split(/[^a-z0-9]+/),best=0;
+  for(var k=0;k<ws.length;k++){
+    var w=ws[k]; if(!w)continue;
+    if(w.indexOf(token)===0||token.indexOf(w)===0)best=Math.max(best,0.7);
+    else if(stem(w)===stem(token)&&token.length>3)best=Math.max(best,0.65);
+    else if(token.length>=5){
+      var d=editDist(token,w);
+      if(d===1)best=Math.max(best,0.55);
+      else if(token.length===w.length&&token.split("").sort().join("")===w.split("").sort().join(""))
+        best=Math.max(best,0.55);
+      else if(d===2&&token.length>=8)best=Math.max(best,0.4);
+    }
+  }
+  return best;
+}
+function scoreSite(s,tokens,phrase){
+  var fields=[[s[0].toLowerCase(),10],[s[4].toLowerCase(),7],[s[11].toLowerCase(),5],
+              [CATS[s[2]].toLowerCase(),5],[s[5].toLowerCase(),2]];
+  var total=0,matched=0;
   tokens.forEach(function(t){
-    if(!t) return;
-    if(name.indexOf(t)!==-1) score+=6;
-    if(task.indexOf(t)!==-1) score+=4;
-    if(tags.indexOf(t)!==-1) score+=3;
-    if(cat.indexOf(t)!==-1) score+=3;
-    if(desc.indexOf(t)!==-1) score+=1;
+    var best=0;
+    fields.forEach(function(f){best=Math.max(best,tokenMatch(t,f[0])*f[1]);});
+    if(best>0)matched++;
+    total+=best;
   });
-  return score;
+  if(phrase&&tokens.length>1){
+    if(s[0].toLowerCase().indexOf(phrase)!==-1)total+=12;
+    if(s[4].toLowerCase().indexOf(phrase)!==-1)total+=9;
+    if(s[11].toLowerCase().indexOf(phrase)!==-1)total+=6;
+  }
+  /* Every meaningful word should match; partial matches sink hard instead of
+     flooding results the way any-single-word matching used to. */
+  if(tokens.length&&matched<tokens.length)total*= (matched/tokens.length)*0.35;
+  if(s[0] in BEST_RANK)total+= (BEST_RANK[s[0]]===0?6:3);
+  total+=frictionRaw(s)*0.35;
+  return {score:total,matched:matched};
 }
-/* Pure filter used by UI and by the checker. Query is hard-capped so a
-   pasted novel can never make filtering slow or loop. */
 function filterSites(opts){
   var q=(opts.query||"").toLowerCase().slice(0,200).trim();
-  var tokens=q?expandQuery(q).split(/\s+/).filter(Boolean):[];
+  var rawTokens=q?q.split(/[^a-z0-9]+/).filter(function(t){return t&&!STOP[t];}):[];
+  var expanded=q?expandQuery(q).split(/[^a-z0-9]+/).filter(function(t){return t&&!STOP[t];}):[];
+  var tokens=[]; expanded.forEach(function(t){if(tokens.indexOf(t)===-1)tokens.push(t);});
   var out=[];
   for(var i=0;i<SITES.length;i++){
     var s=SITES[i];
-    if(opts.category && opts.category!=="all" && s[2]!==opts.category) continue;
-    if(opts.noSignup && s[8]!=="No") continue;
-    if(opts.browser && s[9]!=="browser") continue;
-    if(opts.gemsOnly && s[3]!==1) continue;
-    var sc=tokens.length?scoreSite(s,tokens):0;
-    if(tokens.length && sc===0) continue;
-    out.push({site:s,score:sc});
+    if(opts.category&&opts.category!=="all"&&s[2]!==opts.category)continue;
+    if(opts.noSignup&&s[8]!=="No")continue;
+    if(opts.browser&&s[9]!=="browser")continue;
+    if(opts.gemsOnly&&!isGem(s))continue;
+    if(opts.checkedOnly&&!limitChecked(s))continue;
+    if(opts.favsOnly&&!favourites[s[0]])continue;
+    var sc=0,strict=true;
+    if(rawTokens.length){
+      var core=scoreSite(s,rawTokens,q);
+      var task0=taskForQuery(q);
+      var isPick=task0&&(s[0]===task0.best||s[0]===task0.runner);
+      if(core.matched===0&&!isPick)continue;
+      strict=core.matched===rawTokens.length||!!isPick;
+      var synTokens=tokens.filter(function(t){return rawTokens.indexOf(t)===-1;});
+      var bonus=synTokens.length?Math.min(4,scoreSite(s,synTokens,"").score*0.15):0;
+      sc=core.score+bonus;
+      var task=taskForQuery(q);
+      if(task&&s[0]===task.best)sc+=18;
+      else if(task&&s[0]===task.runner)sc+=9;
+      if(sc<2)continue;
+    }
+    out.push({site:s,score:sc,strict:strict});
+  }
+  /* Prefer sites matching every query word; only fall back to partial
+     matches when strict matching would leave almost nothing. */
+  if(rawTokens.length>1){
+    var strictOut=out.filter(function(x){return x.strict;});
+    if(strictOut.length>=3)out=strictOut;
   }
   var sort=opts.sort||"match";
-  out.sort(function(a,b){
-    if(sort==="name") return a.site[0].localeCompare(b.site[0]);
-    if(sort==="gems" && a.site[3]!==b.site[3]) return b.site[3]-a.site[3];
-    if(sort==="nosignup"){
-      var an=a.site[8]==="No"?0:1, bn=b.site[8]==="No"?0:1;
-      if(an!==bn) return an-bn;
-    }
-    if(b.score!==a.score) return b.score-a.score;
-    if(a.site[3]!==b.site[3]) return b.site[3]-a.site[3];
+  function curated(a,b){
+    var ra=(a.site[0] in BEST_RANK)?BEST_RANK[a.site[0]]:2;
+    var rb=(b.site[0] in BEST_RANK)?BEST_RANK[b.site[0]]:2;
+    if(ra!==rb)return ra-rb;
+    var fa=frictionRaw(a.site),fb=frictionRaw(b.site);
+    if(fb!==fa)return fb-fa;
+    if(isGem(a.site)!==isGem(b.site))return isGem(b.site)?1:-1;
     return a.site[0].localeCompare(b.site[0]);
+  }
+  out.sort(function(a,b){
+    if(sort==="name")return a.site[0].localeCompare(b.site[0]);
+    if(sort==="gems"&&isGem(a.site)!==isGem(b.site))return isGem(b.site)?1:-1;
+    if(sort==="nosignup"){
+      var an=a.site[8]==="No"?0:1,bn=b.site[8]==="No"?0:1;
+      if(an!==bn)return an-bn;
+    }
+    if(sort==="friction"){
+      var d=frictionRaw(b.site)-frictionRaw(a.site);
+      if(d)return d;
+    }
+    if(sort==="checked"&&limitChecked(a.site)!==limitChecked(b.site))
+      return limitChecked(b.site)?1:-1;
+    if(rawTokens.length&&b.score!==a.score)return b.score-a.score;
+    return curated(a,b);
   });
   return out.map(function(x){return x.site;});
 }
 
-/* ---------- State & rendering ---------- */
-var state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,sort:"match"};
+/* ---------- State: in-tab, mirrored into the page link (hash) ---------- */
+var state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,
+  checkedOnly:false,favsOnly:false,sort:"match"};
+var favourites={},recent=[],compareList=[];
 var RUNS_LABEL={browser:"Runs in browser — no upload",server:"Uploaded to server",
   mixed:"Mixed — partly in browser",web:"Website — browse / download"};
+function syncHash(){
+  try{
+    var p=[];
+    if(state.query)p.push("q="+encodeURIComponent(state.query));
+    if(state.category!=="all")p.push("cat="+encodeURIComponent(state.category));
+    if(state.noSignup)p.push("ns=1");
+    if(state.browser)p.push("br=1");
+    if(state.gemsOnly)p.push("gem=1");
+    if(state.checkedOnly)p.push("chk=1");
+    if(state.favsOnly)p.push("favonly=1");
+    if(state.sort!=="match")p.push("sort="+encodeURIComponent(state.sort));
+    var favs=Object.keys(favourites);
+    if(favs.length)p.push("fav="+encodeURIComponent(favs.join("|")));
+    var hash=p.length?"#"+p.join("&"):"";
+    if(location.hash!==hash)
+      history.replaceState(null,"",hash||location.pathname+location.search);
+  }catch(e){/* hash state is a convenience, never a crash source */}
+}
+function readHash(){
+  try{
+    var h=location.hash.replace(/^#/,""); if(!h)return;
+    h.split("&").forEach(function(pair){
+      var i=pair.indexOf("="); if(i<0)return;
+      var k=pair.slice(0,i),v=decodeURIComponent(pair.slice(i+1));
+      if(k==="q")state.query=v.slice(0,200);
+      else if(k==="cat"&&CATS[v])state.category=v;
+      else if(k==="ns")state.noSignup=v==="1";
+      else if(k==="br")state.browser=v==="1";
+      else if(k==="gem")state.gemsOnly=v==="1";
+      else if(k==="chk")state.checkedOnly=v==="1";
+      else if(k==="favonly")state.favsOnly=v==="1";
+      else if(k==="sort")state.sort=v;
+      else if(k==="fav")v.split("|").forEach(function(n){if(BY_NAME[n])favourites[n]=1;});
+    });
+  }catch(e){}
+}
 
+/* ---------- Cards ---------- */
+function noteRecent(name){
+  recent=recent.filter(function(n){return n!==name;});
+  recent.unshift(name); recent=recent.slice(0,8);
+  renderRecent();
+}
 function cardFor(s){
   var card=el("article","card");
   var top=el("div","top");
-  top.appendChild(el("span","badge "+(s[3]?"gem":"well"),s[3]?"◆ Hidden gem":"★ Well-known"));
+  if(s[0] in BEST_RANK)
+    top.appendChild(el("span","badge "+(BEST_RANK[s[0]]===0?"best":"runner"),
+      BEST_RANK[s[0]]===0?"★ Best pick":"Runner-up"));
+  if(isGem(s))top.appendChild(el("span","badge gem","◆ Hidden gem"));
+  else if(isWellKnown(s))top.appendChild(el("span","badge well","Well-known"));
   top.appendChild(el("span","badge cat",CATS[s[2]]));
+  top.appendChild(el("span","badge "+(limitChecked(s)?"checked":"unchecked"),
+    limitChecked(s)?"Limit checked":"Limit unverified"));
   card.appendChild(top);
 
-  var h=el("h3"); var a=el("a",null,s[0]);
-  a.href=s[1]; a.target="_blank"; a.rel="noopener noreferrer";
-  h.appendChild(a); card.appendChild(h);
+  var h=el("h3");var a=el("a",null,s[0]);
+  a.href=s[1];a.target="_blank";a.rel="noopener noreferrer";
+  a.addEventListener("click",function(){noteRecent(s[0]);});
+  h.appendChild(a);card.appendChild(h);
   card.appendChild(el("div","domain",domainOf(s[1])));
   card.appendChild(el("div","task",s[4]));
   card.appendChild(el("p","desc",s[5]));
 
-  var how=el("div","how"); how.appendChild(el("b",null,"How it works"));
-  how.appendChild(document.createTextNode(s[6])); card.appendChild(how);
+  var how=el("div","how");how.appendChild(el("b",null,"How it works"));
+  how.appendChild(document.createTextNode(s[6]));card.appendChild(how);
 
   var meta=el("div","meta");
   function metaItem(label,value,wide){
     var d=el("div",wide?"wide":null);
-    d.appendChild(el("span",null,label)); d.appendChild(document.createTextNode(value));
+    d.appendChild(el("span",null,label));d.appendChild(document.createTextNode(value));
     meta.appendChild(d);
   }
   metaItem("Free limits",s[7],true);
   metaItem("Signup needed",s[8]==="No"?"No":(s[8]==="Yes"?"Yes":"Optional"));
   metaItem("Where it runs",RUNS_LABEL[s[9]]);
   card.appendChild(meta);
-
   card.appendChild(el("div","caution","⚠ "+s[10]));
 
+  var trust=el("div","trust");
+  var f=friction5(s),dots="";
+  for(var i=0;i<5;i++)dots+=(i<f?"●":"○");
+  var dspan=el("span","dots",dots);dspan.setAttribute("aria-hidden","true");
+  trust.appendChild(dspan);
+  trust.appendChild(el("span",null,"Low friction "+f+"/5 — "+frictionWhy(s)));
+  trust.appendChild(el("span",null,"Checked "+CHECKED_ON));
+  card.appendChild(trust);
+
+  var actions=el("div","cardactions");
+  var fav=el("button",null,favourites[s[0]]?"★ Favourited":"☆ Favourite");
+  fav.type="button";fav.setAttribute("aria-pressed",favourites[s[0]]?"true":"false");
+  fav.setAttribute("aria-label","Favourite "+s[0]);
+  fav.addEventListener("click",function(){
+    if(favourites[s[0]])delete favourites[s[0]];else favourites[s[0]]=1;
+    syncToggles();render(true);
+  });
+  actions.appendChild(fav);
+  var cmp=el("button",null,compareList.indexOf(s[0])!==-1?"✓ Comparing":"⇄ Compare");
+  cmp.type="button";
+  cmp.setAttribute("aria-pressed",compareList.indexOf(s[0])!==-1?"true":"false");
+  cmp.addEventListener("click",function(){
+    var i=compareList.indexOf(s[0]);
+    if(i!==-1)compareList.splice(i,1);
+    else{compareList.push(s[0]);if(compareList.length>3)compareList.shift();}
+    renderCompare();render(true);
+  });
+  actions.appendChild(cmp);
+  var rep=el("button",null,"⚑ Report");
+  rep.type="button";rep.setAttribute("aria-label","Report a problem with "+s[0]);
+  rep.addEventListener("click",function(){openReport(s);});
+  actions.appendChild(rep);
+  card.appendChild(actions);
+
   var btn=el("a","openbtn","Open site ↗");
-  btn.href=s[1]; btn.target="_blank"; btn.rel="noopener noreferrer";
+  btn.href=s[1];btn.target="_blank";btn.rel="noopener noreferrer";
   btn.setAttribute("aria-label","Open "+s[0]+" ("+domainOf(s[1])+") in a new tab");
+  btn.addEventListener("click",function(){noteRecent(s[0]);});
   card.appendChild(btn);
   return card;
 }
 
-var PAGE_SIZE=60, visibleLimit=PAGE_SIZE;
+/* ---------- Verdict + compare + recents ---------- */
+function compareTable(sites){
+  var table=el("table");
+  var head=el("tr");head.appendChild(el("th",null,""));
+  sites.forEach(function(s){head.appendChild(el("th",null,s[0]));});
+  table.appendChild(head);
+  [["Signup",function(s){return s[8]==="No"?"No":(s[8]==="Yes"?"Yes":"Optional");}],
+   ["Where it runs",function(s){return RUNS_LABEL[s[9]];}],
+   ["Free limits",function(s){return s[7]+(limitChecked(s)?"":" (unverified — confirm on site)");}],
+   ["Low friction",function(s){return friction5(s)+"/5 — "+frictionWhy(s);}],
+   ["Caution",function(s){return s[10];}]
+  ].forEach(function(row){
+    var tr=el("tr");tr.appendChild(el("th",null,row[0]));
+    sites.forEach(function(s){tr.appendChild(el("td",null,row[1](s)));});
+    table.appendChild(tr);
+  });
+  return table;
+}
+function renderVerdict(){
+  var box=$("verdict");box.textContent="";
+  var task=taskForQuery(state.query);
+  if(!task&&!state.query&&state.category!=="all"&&CAT_TASK[state.category]!=null)
+    task=TASKS[CAT_TASK[state.category]];
+  if(!task){box.className="verdict";return;}
+  var best=BY_NAME[task.best],runner=BY_NAME[task.runner];
+  if(!best||!runner){box.className="verdict";return;}
+  box.className="verdict show";
+  box.appendChild(el("h2",null,"Best pick for "+task.label.toLowerCase()+": "+task.best));
+  box.appendChild(el("p",null,task.why+" Runner-up: "+task.alt));
+  box.appendChild(compareTable([best,runner]));
+}
+function renderCompare(){
+  var box=$("compareBox");box.textContent="";
+  if(compareList.length<2){
+    box.className="comparebox";
+    if(compareList.length===1){
+      box.className="comparebox show";
+      box.appendChild(el("h2",null,"Comparing: "+compareList[0]));
+      box.appendChild(el("p","note","Add one or two more sites with their Compare buttons to see them side by side."));
+    }
+    return;
+  }
+  box.className="comparebox show";
+  box.appendChild(el("h2",null,"Side-by-side comparison"));
+  box.appendChild(compareTable(compareList.map(function(n){return BY_NAME[n];}).filter(Boolean)));
+  var clear=el("button","toggle","Clear comparison");clear.type="button";
+  clear.addEventListener("click",function(){compareList=[];renderCompare();render(true);});
+  box.appendChild(clear);
+}
+function renderRecent(){
+  var row=$("recentRow");row.textContent="";
+  if(!recent.length){row.className="recent";return;}
+  row.className="recent show";
+  row.appendChild(el("span",null,"Recently viewed (this tab):"));
+  recent.forEach(function(n){
+    var b=el("button",null,n);b.type="button";
+    b.addEventListener("click",function(){setQuery(n);});
+    row.appendChild(b);
+  });
+}
+
+/* ---------- Rendering ---------- */
+var PAGE_SIZE=36,visibleLimit=PAGE_SIZE;
 function render(keepLimit){
-  if(!keepLimit) visibleLimit=PAGE_SIZE;
+  if(!keepLimit)visibleLimit=PAGE_SIZE;
   var results=filterSites(state);
   var shown=results.slice(0,visibleLimit);
-  var grid=$("grid"); grid.textContent="";
+  var grid=$("grid");grid.textContent="";
   var frag=document.createDocumentFragment();
   shown.forEach(function(s){frag.appendChild(cardFor(s));});
   grid.appendChild(frag);
@@ -1313,72 +1779,119 @@ function render(keepLimit){
   if(results.length>shown.length){
     more.className="showmore show";
     more.textContent="Show more sites ("+shown.length+" of "+results.length+" shown)";
-  } else {
-    more.className="showmore";
-  }
+  }else more.className="showmore";
 
-  var title="All free sites";
-  if(state.query) title="Results for “"+state.query.slice(0,60)+"”";
-  else if(state.category!=="all") title=CATS[state.category];
+  var isHome=!state.query&&state.category==="all"&&!state.noSignup&&!state.browser&&
+    !state.gemsOnly&&!state.checkedOnly&&!state.favsOnly;
+  $("bestSec").style.display=isHome?"":"none";
+  var title="Curated catalogue — best picks first";
+  if(state.favsOnly)title="Your favourites";
+  else if(state.query)title="Results for “"+state.query.slice(0,60)+"”";
+  else if(state.category!=="all")title=CATS[state.category];
   $("resultTitle").textContent=title;
   $("resultCount").textContent=results.length+" of "+SITES.length+" sites"+
     (results.length>shown.length?" · showing first "+shown.length:"");
+  $("rankNote").textContent=state.query
+    ?"Ranked by how well each site matches every word (typos tolerated), then checked limits, no signup and in-browser use. Sites with unverified limits sink unless they match best."
+    :"Ranked by best picks first, then checked limits, no signup and in-browser use — not A–Z, and not by how many sites exist.";
   $("empty").className="empty"+(results.length?"":" show");
   if(!results.length){
-    $("emptyText").textContent=state.query
-      ? "No site matched “"+state.query.slice(0,60)+"” with the current filters. Try simpler task words, clear a filter, or pick a common task:"
-      : "No site matches the current filter combination. Try removing a filter or pick a common task:";
+    var sugg=didYouMean(state.query);
+    $("emptyText").textContent=state.favsOnly&&!Object.keys(favourites).length
+      ?"No favourites yet — tap ☆ Favourite on any card. Favourites live in this tab and in the page link, so bookmark the link to keep them."
+      :(state.query
+        ?"No site matched “"+state.query.slice(0,60)+"” with the current filters."+
+          (sugg?" Did you mean “"+sugg+"”?":" Try simpler task words, clear a filter, or pick a common task:")
+        :"No site matches the current filter combination. Try removing a filter or pick a common task:");
   }
+  renderVerdict();
+  syncHash();
+}
+function didYouMean(q){
+  q=(q||"").toLowerCase().trim();if(!q)return null;
+  var candidates=TASKS.map(function(t){return t.q;}).concat(QUICK);
+  var best=null,bestD=99;
+  candidates.forEach(function(c){
+    var d=editDist(q,c.toLowerCase());
+    if(d<bestD){bestD=d;best=c;}
+  });
+  return bestD<=3?best:null;
 }
 
-/* Category chips */
+/* Category chips (collapsed on phones) */
 function buildCats(){
-  var counts={}; SITES.forEach(function(s){counts[s[2]]=(counts[s[2]]||0)+1;});
-  var box=$("cats"); box.textContent="";
-  var all=el("button","chip"); all.type="button";
+  var counts={};SITES.forEach(function(s){counts[s[2]]=(counts[s[2]]||0)+1;});
+  var box=$("cats");box.textContent="";
+  var all=el("button","chip");all.type="button";
   all.appendChild(document.createTextNode("All categories"));
-  var n=el("span","n",String(SITES.length)); all.appendChild(n);
+  all.appendChild(el("span","n",String(SITES.length)));
   all.setAttribute("aria-pressed",state.category==="all"?"true":"false");
   all.addEventListener("click",function(){state.category="all";buildCats();render();});
   box.appendChild(all);
   Object.keys(CATS).forEach(function(key){
-    if(!counts[key]) return;
-    var b=el("button","chip"); b.type="button";
+    if(!counts[key])return;
+    var b=el("button","chip");b.type="button";
     b.appendChild(document.createTextNode(CATS[key]));
     b.appendChild(el("span","n",String(counts[key])));
     b.setAttribute("aria-pressed",state.category===key?"true":"false");
     b.addEventListener("click",function(){
-      state.category=(state.category===key?"all":key); buildCats(); render();
+      state.category=(state.category===key?"all":key);buildCats();render();
     });
     box.appendChild(b);
   });
+  $("catsToggle").textContent="Categories"+(state.category==="all"?"":" · "+CATS[state.category])+" ▾";
 }
+$("filtersToggle").addEventListener("click",function(){
+  var open=$("filterRow").classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
+$("catsToggle").addEventListener("click",function(){
+  var open=$("cats").classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
 
-/* Quick searches + suggestions */
+/* Best-pick task cards + quick searches (first few visible, rest behind More) */
 var QUICK=["Convert PDF","Remove background","Compress video","OCR","Translate",
   "AI image generator","Text to speech","Transcribe audio","Send large files","Mind map",
   "Grammar checker","Free stock photos","Learn coding","AI video generator"];
 function setQuery(q){
-  state.query=q; $("q").value=q; render();
+  state.query=q;$("q").value=q;render();
   document.querySelector(".resultline").scrollIntoView({behavior:"smooth",block:"start"});
 }
-QUICK.forEach(function(q){
-  var b=el("button",null,q); b.type="button";
+TASKS.slice(0,12).forEach(function(t){
+  var b=el("button","taskcard");b.type="button";
+  b.appendChild(el("b",null,t.label));
+  var sp=el("span");sp.appendChild(el("span","pick","★ "+t.best));
+  sp.appendChild(document.createTextNode(" · runner-up "+t.runner));
+  b.appendChild(sp);
+  b.addEventListener("click",function(){setQuery(t.q);});
+  $("taskGrid").appendChild(b);
+});
+QUICK.forEach(function(q,i){
+  var b=el("button",i>=6?"extra":null,q);b.type="button";
   b.addEventListener("click",function(){setQuery(q);});
   $("quick").appendChild(b);
-  var s=el("button",null,q); s.type="button";
+  var s=el("button",null,q);s.type="button";
   s.addEventListener("click",function(){
     state.category="all";state.noSignup=state.browser=state.gemsOnly=false;
+    state.checkedOnly=state.favsOnly=false;
     syncToggles();buildCats();setQuery(q);
   });
   $("sugg").appendChild(s);
 });
+var moreQ=el("button","moreq","More tasks ▾");moreQ.type="button";
+moreQ.setAttribute("aria-expanded","false");
+moreQ.addEventListener("click",function(){
+  var open=$("quick").classList.toggle("open");
+  moreQ.textContent=open?"Fewer tasks ▴":"More tasks ▾";
+  moreQ.setAttribute("aria-expanded",open?"true":"false");
+});
+$("quick").appendChild(moreQ);
 
-/* Search: single debounced timer, replaced on each keystroke — no queue,
-   no retry loop, rendering is synchronous and bounded by catalogue size. */
+/* Search: one debounced timer, replaced per keystroke. */
 var debounceTimer=null;
 $("q").addEventListener("input",function(e){
-  if(debounceTimer) clearTimeout(debounceTimer);
+  if(debounceTimer)clearTimeout(debounceTimer);
   var value=e.target.value;
   debounceTimer=setTimeout(function(){
     debounceTimer=null;
@@ -1399,30 +1912,73 @@ function syncToggles(){
   $("fNoSignup").setAttribute("aria-pressed",state.noSignup?"true":"false");
   $("fBrowser").setAttribute("aria-pressed",state.browser?"true":"false");
   $("fGems").setAttribute("aria-pressed",state.gemsOnly?"true":"false");
+  $("fChecked").setAttribute("aria-pressed",state.checkedOnly?"true":"false");
+  var n=Object.keys(favourites).length;
+  $("fFavs").textContent="★ Favourites"+(n?" ("+n+")":"");
+  $("fFavs").setAttribute("aria-pressed",state.favsOnly?"true":"false");
 }
-[["fNoSignup","noSignup"],["fBrowser","browser"],["fGems","gemsOnly"]].forEach(function(pair){
+[["fNoSignup","noSignup"],["fBrowser","browser"],["fGems","gemsOnly"],
+ ["fChecked","checkedOnly"],["fFavs","favsOnly"]].forEach(function(pair){
   $(pair[0]).addEventListener("click",function(){
-    state[pair[1]]=!state[pair[1]]; syncToggles(); render();
+    state[pair[1]]=!state[pair[1]];syncToggles();render();
   });
 });
 $("sort").addEventListener("change",function(e){state.sort=e.target.value;render();});
 $("clearAll").addEventListener("click",function(){
-  state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,sort:"match"};
-  $("q").value=""; $("sort").value="match"; syncToggles(); buildCats(); render();
+  var favs=favourites;
+  state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,
+    checkedOnly:false,favsOnly:false,sort:"match"};
+  favourites=favs;
+  $("q").value="";$("sort").value="match";syncToggles();buildCats();render();
 });
 
-/* Stats */
+/* Honest headline stats, with denominators */
 (function(){
-  var gems=SITES.filter(function(s){return s[3]===1;}).length;
+  var gems=SITES.filter(isGem).length;
   var noSignup=SITES.filter(function(s){return s[8]==="No";}).length;
   var local=SITES.filter(function(s){return s[9]==="browser";}).length;
+  var checked=SITES.filter(limitChecked).length;
+  function pct(n){return Math.round(n/SITES.length*100)+"%";}
   var box=$("stats");
-  [[SITES.length,"free sites listed"],[gems,"hidden gems"],[noSignup,"need no signup"],
-   [local,"run fully in your browser"]].forEach(function(pair){
-    var d=el("div"); d.appendChild(el("b",null,String(pair[0])+" "));
-    d.appendChild(document.createTextNode(pair[1])); box.appendChild(d);
+  [[SITES.length,"sites listed"],
+   [noSignup+" ("+pct(noSignup)+")","need no signup"],
+   [local+" ("+pct(local)+")","run fully in your browser"],
+   [checked+" ("+pct(checked)+")","with checked free limits"],
+   [gems,"hidden gems (top fifth per category)"]].forEach(function(pair){
+    var d=el("div");d.appendChild(el("b",null,String(pair[0])+" "));
+    d.appendChild(document.createTextNode(pair[1]));box.appendChild(d);
   });
 })();
+
+/* Report a broken/wrong card: builds a copyable note, sends nothing. */
+var reportSite=null;
+function refreshReport(){
+  if(!reportSite)return;
+  $("reportText").value="Free Sites Finder correction\nSite: "+reportSite[0]+
+    " ("+reportSite[1]+")\nProblem: "+$("reportReason").value+
+    "\nCard currently says — free limits: "+reportSite[7]+
+    "; signup: "+reportSite[8]+"; runs: "+RUNS_LABEL[reportSite[9]]+
+    "\nChecked on card: "+CHECKED_ON;
+}
+function openReport(s){
+  reportSite=s;
+  $("reportSite").textContent=s[0]+" — "+domainOf(s[1]);
+  $("reportDone").textContent="";
+  refreshReport();
+  var dlg=$("reportDlg");
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+}
+$("reportReason").addEventListener("change",refreshReport);
+$("reportClose").addEventListener("click",function(){$("reportDlg").close();});
+$("reportCopy").addEventListener("click",function(){
+  var text=$("reportText").value;
+  function done(){$("reportDone").textContent="Copied — paste it wherever you report issues.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done,function(){
+      $("reportText").select();done();
+    });
+  else{$("reportText").select();done();}
+});
 
 /* Offline banner */
 function syncOnline(){$("offlineBar").className="offline"+(navigator.onLine?"":" show");}
@@ -1431,193 +1987,23 @@ window.addEventListener("offline",syncOnline);
 syncOnline();
 
 $("showMore").addEventListener("click",function(){
-  visibleLimit+=PAGE_SIZE; render(true);
+  visibleLimit+=PAGE_SIZE;render(true);
 });
-buildCats(); syncToggles(); render();
 
-/* ---------- Health & Security Checker ---------- */
-function runChecks(){
-  var btn=$("runChecks");
-  btn.disabled=true; btn.textContent="Running checks…";
-  /* Yield once so the button state paints; a hard watchdog re-enables the
-     button even if something unexpected throws — the checker cannot hang. */
-  var watchdog=setTimeout(function(){
-    btn.disabled=false; btn.textContent="Run all checks";
-  },5000);
-  setTimeout(function(){
-    try{ renderCheckResults(collectChecks()); }
-    catch(err){
-      renderCheckResults([{group:"Checker",status:"fail",title:"Checker itself crashed",
-        detail:String(err&&err.message||err)}]);
-    }finally{
-      clearTimeout(watchdog);
-      btn.disabled=false; btn.textContent="Run all checks";
-    }
-  },30);
-}
-
-function collectChecks(){
-  var checks=[];
-  function add(group,status,title,detail){
-    checks.push({group:group,status:status,title:title,detail:detail});
-  }
-
-  /* --- Loops & hangs --- */
-  var t0=performance.now();
-  var longQuery=new Array(10001).join("x");
-  var longResults=filterSites({query:longQuery,category:"all"});
-  var longMs=performance.now()-t0;
-  add("Loops & timeouts", longMs<500?"pass":"warn",
-    "Very long search text (10,000 characters)",
-    "Query is hard-capped at 200 characters before filtering; the test finished in "+
-    longMs.toFixed(1)+" ms and returned "+longResults.length+" results without hanging.");
-
-  t0=performance.now();
-  for(var i=0;i<50;i++) filterSites({query:"convert pdf remove background ocr",category:"all"});
-  var fiftyMs=performance.now()-t0;
-  add("Loops & timeouts", fiftyMs<1000?"pass":"warn",
-    "Repeated rapid searches",
-    "50 back-to-back searches finished in "+fiftyMs.toFixed(1)+" ms. Typing uses one debounced "+
-    "timer that is cancelled and replaced on each keystroke, so searches cannot queue up.");
-
-  add("Loops & timeouts","pass","No retries, no polling, no infinite loading",
-    "This page makes zero network requests of its own, so there is nothing to retry. "+
-    "No intervals run in the background, and the checker has a 5-second watchdog that "+
-    "always re-enables its button.");
-
-  add("Loops & timeouts","pass","Bounded rendering",
-    "Cards render in pages of "+PAGE_SIZE+" (catalogue: "+SITES.length+" sites), built in one "+
-    "document fragment per page — no lazy-load loop or endless scroll. “Show more” is a "+
-    "manual tap, never automatic.");
-
-  /* --- Security --- */
-  var payload='<img src=x onerror="window.__xss=1"><script>window.__xss=1<\/script>';
-  var probe=el("div",null,payload);
-  var xssSafe = probe.querySelector("img")===null && probe.querySelector("script")===null
-    && probe.textContent===payload && !window.__xss;
-  add("Security", xssSafe?"pass":"fail","XSS-safe rendering",
-    "All card text and your search words are inserted with textContent, never innerHTML. "+
-    "A live test injected an onerror/script payload as text; it rendered as inert text "+
-    "and created no elements.");
-
-  var badLinks=0, httpLinks=0, seen={};
-  SITES.forEach(function(s){
-    var u; try{u=new URL(s[1]);}catch(e){badLinks++;return;}
-    if(u.protocol!=="https:") httpLinks++;
-    if(seen[s[1]]) badLinks++; seen[s[1]]=1;
-  });
-  var domLinks=document.querySelectorAll('a[target="_blank"]');
-  var unprotected=0;
-  domLinks.forEach(function(a){
-    if((a.getAttribute("rel")||"").indexOf("noopener")===-1) unprotected++;
-  });
-  add("Security", (unprotected===0&&httpLinks===0)?"pass":"fail",
-    "External links are HTTPS and noopener-protected",
-    SITES.length+" catalogue links checked: "+httpLinks+" non-HTTPS. "+
-    domLinks.length+" rendered new-tab links checked: "+unprotected+" missing rel=noopener.");
-
-  var extScripts=0;
-  document.querySelectorAll("script[src]").forEach(function(){extScripts++;});
-  var extResources=[];
-  try{
-    performance.getEntriesByType("resource").forEach(function(r){
-      try{
-        var u=new URL(r.name);
-        if(u.origin!==location.origin && u.protocol!=="data:") extResources.push(u.hostname);
-      }catch(e){}
-    });
-  }catch(e){}
-  add("Security", (extScripts===0&&extResources.length===0)?"pass":"warn",
-    "No tracking, ads, or third-party requests",
-    extScripts+" external scripts; "+extResources.length+" cross-origin resources loaded"+
-    (extResources.length?" ("+extResources.join(", ")+")":"")+
-    ". No analytics, no ad networks, no web fonts.");
-
-  var storageUsed=false;
-  try{ storageUsed = document.cookie.length>0; }catch(e){}
-  add("Security", storageUsed?"warn":"pass","No cookies or saved data",
-    "The page sets no cookies and writes nothing to local/session storage. "+
-    "Your searches exist only in memory for this tab.");
-
-  add("Security","pass","Search text never leaves the device",
-    "Filtering runs entirely against the built-in catalogue. The only way data leaves "+
-    "this page is a site link you deliberately open.");
-
-  /* --- Crash risks --- */
-  var empty=filterSites({query:"",category:"all"});
-  add("Crash risks", empty.length===SITES.length?"pass":"fail","Empty search",
-    "Empty query returns the full catalogue ("+empty.length+" sites) instead of erroring.");
-
-  var gibberish=filterSites({query:"zzqqxxyy nonexistenttask123",category:"all"});
-  add("Crash risks", gibberish.length===0?"pass":"warn","No-match search",
-    "Gibberish query returns 0 results and shows the empty state with suggestion buttons.");
-
-  var missing=0;
-  SITES.forEach(function(s){
-    for(var j=0;j<12;j++) if(s[j]===undefined||s[j]===""||s[j]===null) missing++;
-    if(!CATS[s[2]]) missing++;
-  });
-  add("Crash risks", missing===0?"pass":"fail","Catalogue data integrity",
-    SITES.length+" sites × 12 fields checked (name, link, category, task, description, "+
-    "how-it-works, limits, signup, runs-where, caution, tags): "+missing+" missing/invalid, "+
-    badLinks+" malformed or duplicate links.");
-
-  add("Crash risks","warn","Live reachability of external sites",
-    "Browsers block this page from probing other sites (CORS), so live uptime cannot be "+
-    "re-tested from here. Every link was opened and verified on 29 December 2026 (v6); "+
-    "if a site later moves or closes, its card link may land on a redirect — check the domain.");
-
-  var unverified=SITES.filter(function(s){return /Unverified/.test(s[7]);}).length;
-  add("Crash risks", unverified?"warn":"pass","Free-limit honesty",
-    unverified+" of "+SITES.length+" cards label their exact free limit “Unverified” "+
-    "because it could not be confirmed on the site's own pages. The rest state a checked limit.");
-
-  add("Crash risks", navigator.onLine?"pass":"warn","Offline behaviour",
-    navigator.onLine
-      ? "You are online. If the connection drops, the catalogue, search and filters keep "+
-        "working from memory and an offline banner appears; only opening a listed site needs network."
-      : "You are currently offline and the catalogue still rendered — search and filters work; "+
-        "listed sites will need a connection.");
-
-  var overflow=document.documentElement.scrollWidth>window.innerWidth+1;
-  add("Crash risks", overflow?"fail":"pass","No horizontal scrolling at this width",
-    "Page width "+document.documentElement.scrollWidth+"px vs viewport "+window.innerWidth+"px.");
-
-  return checks;
-}
-
-function renderCheckResults(checks){
-  var counts={pass:0,warn:0,fail:0};
-  checks.forEach(function(c){counts[c.status]++;});
-  var sum=$("checkSummary"); sum.textContent=""; sum.className="summary show";
-  [["p",counts.pass+" passed"],["w",counts.warn+" warnings"],["f",counts.fail+" failed"]]
-    .forEach(function(pair){
-      sum.appendChild(el("div","pill "+pair[0],pair[1]));
-    });
-  var verdict=el("div","pill "+(counts.fail?"f":(counts.warn?"w":"p")),
-    counts.fail?"Fix needed":(counts.warn?"Healthy, with notes below":"All clear"));
-  sum.appendChild(verdict);
-
-  var box=$("checkResults"); box.textContent="";
-  var groups={};
-  checks.forEach(function(c){(groups[c.group]=groups[c.group]||[]).push(c);});
-  Object.keys(groups).forEach(function(g){
-    var wrap=el("div","checkgroup");
-    wrap.appendChild(el("h3",null,g));
-    groups[g].forEach(function(c){
-      var row=el("div","check");
-      row.appendChild(el("span","status "+c.status,
-        c.status==="pass"?"PASS":(c.status==="warn"?"WARN":"FAIL")));
-      var body=el("div","body");
-      body.appendChild(el("b",null,c.title));
-      body.appendChild(el("span",null,c.detail));
-      row.appendChild(body);
-      wrap.appendChild(row);
-    });
-    box.appendChild(wrap);
-  });
-}
-$("runChecks").addEventListener("click",runChecks);
+/* Restore search/filters/favourites from the page link, then render. */
+readHash();
+$("q").value=state.query;
+if($("sort").querySelector('option[value="'+state.sort+'"]'))$("sort").value=state.sort;
+else state.sort="match";
+buildCats();syncToggles();renderCompare();render();
+window.addEventListener("hashchange",function(){
+  var before=location.hash;
+  readHash();
+  $("q").value=state.query;$("sort").value=state.sort;
+  buildCats();syncToggles();render();
+  if(location.hash!==before)syncHash();
+});
 </script>
+
 </body>
 </html>
