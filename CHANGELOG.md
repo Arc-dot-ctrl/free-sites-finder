@@ -1,5 +1,21 @@
 # Changelog
 
+## v6 — 2026-12-29 (508 sites)
+
+- Added 20 newly researched and verified free sites (413 hidden gems,
+  248 no-signup, 98 run fully in-browser): ezyZip, FreeFileConvert,
+  TEC-IT QR Code Generator, Crontab Guru, explainshell, quicktype,
+  Layoutit Grid, Learn Git Branching, ShellCheck, Carbon,
+  Realtime Colors, SankeyMATIC, Phosphor Icons, Fontpair, Resumake,
+  Shots, SequenceDiagram.org, Standard Ebooks, Ptable and Tatoeba.
+- Spot-checked 8 existing links (iLovePDF, PDF24, Sejda, AvePDF, TinyWow,
+  VERT.sh, PairDrop, regex101); all alive and still genuinely free as
+  listed, so no removals. regex101 now has an optional Pro tier, but its
+  core tester remains free with no account.
+- Health & Security Checker: 13 passed, 3 warnings, 0 failed. Tested task
+  searches, category chips, all filters, sort, empty and very long
+  searches, Show-more paging and mobile layout (no horizontal scrolling).
+
 ## v5 — 2026-12-28 (488 sites)
 
 - Added 20 newly researched and verified free sites (394 hidden gems,

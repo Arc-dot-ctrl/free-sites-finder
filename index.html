@@ -232,14 +232,16 @@ footer a{color:var(--teal)}
 
   <section class="block" id="how-verified">
     <h2>How these sites were checked</h2>
-    <p class="lead">Every link was checked on 28 December 2026 (v5): it must be the real, official site
-      over HTTPS — no clones or lookalikes. In the latest v5 update, 20 newly verified sites were
-      added and none were removed (488 total across 20 categories — private in-browser image
-      compression and background removal, EXIF/GPS removal, image splitting, browser-local OCR,
-      speech-to-text and text-to-speech, CC0 HDRIs/textures/game assets, open textbooks,
-      interactive maths, private AI chat, video compression and browser audio/music tools among
-      them). A 12-link spot-check of existing sites found all alive and free; Unsplash was
-      bot-blocked to the checker but corroborated alive, so it stays listed. Earlier, on
+    <p class="lead">Every link was checked on 29 December 2026 (v6): it must be the real, official site
+      over HTTPS — no clones or lookalikes. In the latest v6 update, 20 newly verified sites were
+      added and none were removed (508 total across 20 categories — private in-browser zip/unzip,
+      a no-registration file converter, a never-expiring QR/barcode generator, cron and shell
+      helpers, JSON-to-code, CSS Grid and Git practice, code screenshots, colour palettes,
+      Sankey and sequence diagrams, icons, font pairings, a free resume builder, device mockups,
+      public-domain ebooks, an interactive periodic table and example-sentence translations among
+      them). A spot-check on 29 December 2026 found iLovePDF, PDF24, Sejda, AvePDF, TinyWow,
+      VERT.sh, PairDrop and regex101 all alive and still genuinely free as listed (regex101 now
+      has an optional Pro tier, but its core tester remains free with no account). Earlier, on
       27 December 2026, Ideogram and Haikei were removed — neither is listed as a usable site
       any more. Each new link was tested live before adding:
       most opened successfully, while a small number of famous official sites block automated
@@ -287,7 +289,7 @@ footer a{color:var(--teal)}
   </section>
 
   <footer>
-    Free limits and signup rules were checked on 28 December 2026 (v5) — 488 sites listed — and can change without notice.
+    Free limits and signup rules were checked on 29 December 2026 (v6) — 508 sites listed — and can change without notice.
     “Hidden gem” means a genuinely useful free site most people never find; “Well-known” marks the
     famous names included for comparison. Always check the domain in your address bar matches the
     card before uploading anything.
@@ -1140,6 +1142,26 @@ var SITES = [
 ["VideoSmaller","https://www.videosmaller.com/","video",1,"Compress and shrink video files","Browser video compressor for MP4/MOV/AVI/MKV/WebM/WMV reducing size by up to 90%, outputs MP4.","Drop up to 10 videos, pick High quality / Balanced (1080p) / Smallest file (720p), download singly or as ZIP.","Up to 10 videos at once, max 1 GB each, no limit on total videos, no paid plan, never a watermark","No","browser","Nothing uploaded; your device does the work (about 30 MB first download; long 4K phone videos may exceed phone memory). Compression is lossy.","video compressor shrink reduce file size mp4 no watermark no signup whatsapp email"],
 ["Wavacity","https://wavacity.com","audio",1,"Edit audio in an Audacity-style browser editor","Free open-source (GPL v2) port of the Audacity audio editor running in the browser, no installation.","Open the site and edit audio directly in the browser editor, then export.","Free open-source; numeric file/track limits Unverified","No","browser","Unofficial community port, not affiliated with or endorsed by Audacity; test small and export early.","audio editor audacity browser waveform open source no install"],
 ["BeepBox","https://www.beepbox.co/","audio",1,"Make and share instrumental music as a link","Free tool for sketching and sharing instrumental/chiptune music in pattern rows; offline version also offered.","Click rows to add/remove notes, arrange patterns, copy the page URL to save/share (song is encoded in the URL).","Always free to use (optional gratuity); numeric limits Unverified","No","browser","No server save — lose the URL, lose the song. A sketch tool, not a full DAW.","music maker chiptune compose melody share song link no signup open source"],
+["ezyZip","https://www.ezyzip.com/unzip-files-online.html","pdf",1,"Unzip/extract archives — ZIP, RAR, 7Z, TAR, ISO & 350+ formats","Browser-based archiver that opens, previews and extracts archives, including password-protected ones, without installing software.","Drag in an archive, browse/preview its contents, then save individual files or all files to a folder.","100% free; 2 GB file-size limit (official comparison table)","No","browser","No watermark; files are processed on-device, not uploaded. Cloud import (Drive/Dropbox/OneDrive) requires signing into that service; \"Save All\" can overwrite same-named files.","zip unzip archive extract rar 7z tar iso password protected unpack compress files no upload"],
+["FreeFileConvert","https://freefileconvert.com/","pdf",1,"Convert audio, video, image, document, archive, presentation, ebook and font files","Broad format converter with a genuinely usable no-registration free tier.","Upload files, pick the output format, convert on its servers and download.","Free tier: 25 conversion minutes/day, up to 1 GB per file, up to 5 files per batch, unlimited operations/day, no registration needed (official FAQ)","Optional","server","Files typically deleted after ~12 hours; official FAQ warns against uploading highly sensitive documents; free tier has ads.","convert file format audio video image document ebook font archive presentation"],
+["TEC-IT QR Code Generator","https://www.tec-it.com/en/online-barcode-generator/qr-code","other",1,"Create QR codes (text, URL, Wi-Fi, vCard, SMS, email, event) and 100+ barcode types","Professional barcode maker's free generator; codes hold the data directly with no redirect, so they never expire.","Choose the QR variant, enter text/URL, set resolution/module size, download PNG/GIF/JPG.","Free PNG/GIF/JPG downloads, no sign-up; SVG vector and higher resolutions need a paid plan; codes do not expire","No","server","Treat entered data as sent to TEC-IT (browser-vs-server Unverified). Don't put secrets in QR codes — anyone scanning sees the content. Downloaded image has no quiet-zone margin; leave 4 modules clear when printing.","qr code generator barcode wifi vcard sms email event never expire tec-it"],
+["Crontab Guru","https://crontab.guru/","coding",1,"Cron expression editor and explainer","Translates a cron schedule expression into plain English and shows next run times.","Type/paste a 5-field cron expression and read the live description and examples.","Unverified","No","browser","No watermark; page promotes the separate Monitor.io product — don't confuse it with this free editor.","cron crontab schedule expression editor explain next run linux"],
+["explainshell","https://explainshell.com","coding",1,"Explain a Linux/shell command","Breaks a shell command into parts and matches each flag/argument to its man-page help text.","Paste a full command (with pipes/flags) and press Explain to see each part annotated.","Unverified","No","server","Command is sent to the server and appears in the URL — never paste commands containing passwords, tokens or private paths. It explains syntax only and does not guarantee a command is safe to run.","explain shell linux command bash man page flags terminal pipes"],
+["quicktype","https://app.quicktype.io/","coding",1,"Generate typed code/models from JSON","Infers types from sample JSON (or JSON Schema/GraphQL) and generates models/serializers in many languages.","Paste JSON, pick a target language, copy the generated code.","Unverified","No","browser","Official docs say the web app is local/offline and does not upload samples. Still avoid pasting real secrets into any web tool.","json to code types models typescript python generate schema graphql serializers"],
+["Layoutit Grid","https://grid.layoutit.com","coding",1,"Visual CSS Grid layout generator","Draw a CSS Grid layout visually and get matching HTML/CSS code.","Set rows/columns/areas on the canvas and copy the generated HTML/CSS.","Unverified","No","browser","No watermark in exported code; generated code is a starting point — add your own responsive breakpoints.","css grid layout generator visual html code rows columns areas"],
+["Learn Git Branching","https://learngitbranching.js.org","coding",1,"Interactive Git practice — branch, merge, rebase","Visual Git simulator with levels and a sandbox where typed commands animate the commit tree.","Type real Git commands in the terminal and watch branches/commits move to solve each level.","Unverified","No","browser","Simulated repo only — does not touch your real files; progress stored locally in the browser.","learn git branching merge rebase practice simulator visual commit tree"],
+["ShellCheck","https://www.shellcheck.net/","coding",1,"Check/lint a shell script for bugs","Static analysis that finds bugs and quoting/portability problems in bash/sh scripts.","Paste a script into the online editor and read the warnings.","Unverified (tool itself is GPLv3 free software)","No","server","Treat pasted scripts as sent to the web service — do not paste scripts containing secrets/credentials; install ShellCheck locally for sensitive scripts.","shellcheck shell script lint bash check bugs quoting static analysis"],
+["Carbon","https://carbon.now.sh/","coding",0,"Create a beautiful code screenshot image","Turns a code snippet into a styled, syntax-highlighted image for docs/posts/slides.","Paste/drop code, pick theme/language, export the image.","Unverified","No","browser","Never include API keys/secrets in the snippet image; a code image should not replace copyable text in docs.","code screenshot snippet image carbon share code png syntax highlighted"],
+["Realtime Colors","https://www.realtimecolors.com/","design",1,"Preview/export website color palettes and fonts","Applies text/background/primary/secondary/accent colors and fonts to a live sample website.","Randomize or edit the 5 colors/fonts, check contrast, then export.","100% free; export all you want (ZIP PNG/TXT, CSS, Tailwind, SCSS, CSV, shades, QR, custom code)","No","browser","Share/QR links encode your palette/fonts in the URL; no watermark.","color palette colour fonts website preview contrast tailwind css export shades"],
+["SankeyMATIC","https://sankeymatic.com","diagram",1,"Make Sankey flow diagrams","Turns flow amounts between stages into a clean Sankey chart for budgets, energy, journeys, etc.","Type lines like \"Source [Amount] Target\", customize, export PNG/SVG.","Free to use; usage limits Unverified (no published cap found)","No","browser","Local processing including PNG/SVG generation. Do not create a Public Link for sensitive data — anyone with the link can see the diagram data; no watermark.","sankey flow diagram chart budget energy visualisation png svg"],
+["Phosphor Icons","https://phosphoricons.com","design",1,"Free SVG icon library in six weights","Flexible interface icon family in six weights: thin, light, regular, bold, fill, duotone.","Search, preview weight, copy/download SVG/PNG or use packages.","Full family free under MIT license; no paid tier found","No","web","Keep the MIT copyright/license notice with redistributed copies; brand-logo icons remain their owners' trademarks; no watermark.","icons svg phosphor icon library mit duotone interface"],
+["Fontpair","https://fontpair.co/all","design",1,"Find free font pairings","Curated Google Fonts + Fontshare heading/body pairings with previews and CSS.","Browse/search pairings, preview, copy CSS/import fonts.","3,000+ curated free pairings; all featured fonts free","No","web","Fonts load from Google Fonts/Fontshare (third-party requests); check each font's own license before logo/merch use; no watermark.","font pairings fonts typography google fonts heading body pair css"],
+["Resumake","https://beta.resumake.io/","writing",1,"Build a resume PDF","Free open-source resume builder with live preview and print-ready PDF.","Fill sections, pick one of 13 templates, download PDF (JSON export also offered).","$0 forever; 13 templates; no watermark, ads or accounts","No","mixed","Saved in browser; resume data is sent to the server only to compile the PDF, then the temporary copy is deleted. Clearing browser storage loses the local save, so export a JSON backup.","resume builder cv pdf templates free no watermark open source"],
+["Shots","https://shots.so/","design",1,"Screenshot and device mockups","Puts screenshots into iPhone/Android/MacBook/browser frames and social/App Store layouts.","Drop in a screenshot, pick device/layout/background, export the image.","Free image design/export, clean/no watermark; video export, higher quality and full toolkit are paid. Account only needed to save","Optional","mixed","Runs in browser per official site; server handling of uploads Unverified — avoid sensitive screenshots until upload/retention is confirmed. Free exports stated clean and commercial use allowed.","mockup screenshot iphone android macbook browser frame app store social device"],
+["SequenceDiagram.org","https://sequencediagram.org","diagram",1,"UML sequence and architecture diagrams","Text + drag-and-drop editor for sequence (and architecture) diagrams.","Type notation or drag participants/messages, export SVG/PNG/print-to-PDF.","Free web editor, no paid plan for the web app; limits Unverified","No","browser","All parsing, processing and drawing is client-side. Sharing URLs encode diagram data; optional Google Drive/OneDrive storage collects data via those services; no license imposed on output.","sequence diagram uml architecture diagram drag drop svg png"],
+["Standard Ebooks","https://standardebooks.org/","study",1,"Download beautifully formatted public-domain ebooks","Volunteer-produced, proofread editions of classic books in EPUB/Kindle/Kobo formats.","Browse the catalogue, open a book, download the format for your ereader or read online.","Free of cost for the whole catalogue (over 1,560 ebooks); Patrons Circle only adds feeds/bulk downloads/voting, not the books","No","web","No DRM; books are U.S. public domain — check local copyright law outside the U.S.","free ebooks public domain classics epub kindle kobo books read standard"],
+["Ptable","https://ptable.com/","study",1,"Interactive periodic table — properties, electrons, isotopes, compounds","Dynamic chemistry reference with temperature/state-of-matter and discovery-year sliders.","Hover/click any element to see properties, orbitals and isotopes, or use the Compounds tab.","Full table free with a single ad banner; optional $1/month Patreon removes ads","No","browser","Installable for offline use. Standard server logs, cookie-free Plausible analytics, one labeled ad banner.","periodic table chemistry elements isotopes electrons compounds science orbitals"],
+["Tatoeba","https://tatoeba.org/","translate",1,"Find example sentences with translations in hundreds of languages","Open, volunteer-built database of sentences and their translations for language learners.","Search a word/phrase, filter by language, compare linked translations (some with native-speaker audio).","Free for any purpose (private/public/commercial); no account needed to search (account only to contribute); corpus downloadable (CC BY, some CC0)","Optional","server","Volunteer translations can contain errors — compare several examples; reuse requires CC BY attribution.","example sentences translations language learning tatoeba sentences audio vocabulary"],
 ];
 
 /* ---------- Helpers ---------- */
@@ -1169,7 +1191,20 @@ var SYNONYMS={
   "citation":"writing citation bibliography apa mla","upscale":"image upscale enlarge enhance",
   "screen record":"video screen recorder record","speed test":"other speed test internet",
   "password":"other password generator","presentation":"design presentation slides templates",
-  "audiobook":"study audiobooks books listen","dictionary":"translate dictionary meaning"
+  "audiobook":"study audiobooks books listen","dictionary":"translate dictionary meaning",
+  "unzip":"zip archive extract rar 7z tar","extract archive":"zip unzip archive",
+  "cron":"cron crontab schedule expression","sankey":"sankey flow diagram chart",
+  "periodic table":"periodic table chemistry elements ptable",
+  "sequence diagram":"sequence diagram uml architecture",
+  "code screenshot":"code screenshot carbon snippet image",
+  "shell command":"shell linux command explainshell bash",
+  "css grid":"css grid layout generator","color palette":"color palette colours fonts realtime",
+  "colour palette":"color palette colours fonts","font pairing":"fonts pairing pair typography",
+  "mockup":"mockup screenshot device iphone frame",
+  "example sentences":"example sentences translations tatoeba language",
+  "convert file":"convert file format audio video document",
+  "git branch":"git branching merge rebase practice","json types":"json types models generate code quicktype",
+  "barcode":"barcode qr code generator","shell script":"shell script lint shellcheck bash check"
 };
 function expandQuery(q){
   var extra=[];
@@ -1529,7 +1564,7 @@ function collectChecks(){
 
   add("Crash risks","warn","Live reachability of external sites",
     "Browsers block this page from probing other sites (CORS), so live uptime cannot be "+
-    "re-tested from here. Every link was opened and verified on 28 December 2026 (v5); "+
+    "re-tested from here. Every link was opened and verified on 29 December 2026 (v6); "+
     "if a site later moves or closes, its card link may land on a redirect — check the domain.");
 
   var unverified=SITES.filter(function(s){return /Unverified/.test(s[7]);}).length;
