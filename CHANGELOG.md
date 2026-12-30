@@ -1,5 +1,36 @@
 # Changelog
 
+## v8 — 2026-12-30 (516 sites)
+
+- Re-verified unverified limits in bulk: 100 entries checked against
+  official pages; 90 limits confirmed and updated, 6 sites removed
+  (HuggingChat, Pika, Luma Dream Machine, Lexica, You.com — no longer
+  genuinely free for the listed task — and Microsoft Designer Image
+  Creator, a duplicate of Bing Image Creator), 4 still unverified
+  (Mage.space, ElevenLabs, LightPDF, CloudConvert — official pricing
+  pages unreachable this run, retry next). Trial/preview-only offers
+  (Online-Convert, Cutout.pro, Icons8 Background Remover, OpenArt,
+  Runway, Hailuo AI, Pictory, D-ID, Prodia) are now labelled as such
+  and demoted. Mistral Le Chat renamed to Mistral Vibe.
+- Added 14 newly researched and verified free sites: MVSEP,
+  YouCompress, Lara Translate, Catbox, Uguu, Language Transfer, NASA
+  Image and Video Library, Openclipart, 99Sounds, Haikei,
+  Tesseract.js Demo, SVGcode, Subtitle Tools and Voice Changer
+  (last two limits labelled unverified).
+- Spot-checked 10 existing links (Squoosh, Photopea, Excalidraw,
+  CyberChef, Unsplash, Khan Academy, DeepL Translator,
+  SwissTransfer, LanguageTool, TTSMP3): all alive and free; fixed
+  Excalidraw and DeepL limit text and added a SwissTransfer caveat.
+- Totals: 516 sites, 410 checked limits, 106 still labelled
+  "Limit unverified" (down from 200), 106 hidden gems (20.5%).
+  No limit was invented to clear the backlog.
+- Tested: typo search, stem-splitter and PNG-to-SVG searches,
+  category chips, combined filters, sort, favourite, report dialog,
+  empty and long searches, mobile layout with no overflow and no
+  console errors.
+- Note: the public share link still shows the previous version
+  until published.
+
 ## v7 — 2026-12-29 (508 sites)
 
 - Same 508-site catalogue as v6; this release implements all seven
