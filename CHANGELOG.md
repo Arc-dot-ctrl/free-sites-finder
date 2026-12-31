@@ -1,5 +1,41 @@
 # Changelog
 
+## v9 — 2026-12-31 (520 sites)
+
+- Re-verified the remaining 106 unverified limits against official
+  pages: 80 limits confirmed and updated on cards (79 kept in the
+  catalogue plus Cerebras, removed below), 23 still labelled
+  "Limit unverified" (official pricing pages unreachable/429 or no
+  numeric cap published — Mage.space, ElevenLabs, CloudConvert,
+  VocalRemover.org, OCR2Edit, Prepostseo, Duplichecker,
+  Translate.com, iTranslate, CodeSandbox, Jumpshare, Symbolab,
+  NotebookLM, Clipdrop, Mermaid Chart, Groq Playground, GroupDocs,
+  Aspose, JPEG.rocks, OneLook, Privnote, SankeyMATIC,
+  SequenceDiagram.org), to be retried. No limit was invented.
+- Removed 4: From Text To Speech (tool shut down), Together AI
+  Playground and Black Forest Labs FLUX Playground (no free tier),
+  Cerebras Inference (trial only, payment method required).
+  Preview/no-download free tiers (Murf AI, LALAL.AI, Notta, Visme,
+  Venngage, Infogram) are now labelled and demoted.
+- Added 8 newly researched free sites: Flixier, Video2Edit,
+  Python Tutor, VisuAlgo, RegExr, CK-12, LottieFiles and
+  Pattern Monster (Video2Edit and Pattern Monster limits labelled
+  unverified).
+- Spot-checked SVGcode, Pollinations and Stayput Background
+  Remover: alive and free; Pollinations caution now notes the
+  small logo on free Classic images.
+- Totals: 520 sites, 495 checked limits, 25 still labelled
+  "Limit unverified" (down from 106), 106 hidden gems (20.4%).
+  Best-pick verdicts unchanged.
+- Tested: typo search, new-site searches, category chips,
+  No-signup/Runs-in-browser/Hidden-gems/Checked-limits-only
+  filters (checked-only hides exactly the 25 unverified), sort,
+  favourites, shareable-link hash restore, report dialog, empty
+  and long searches, mobile layout with no overflow and no
+  console errors.
+- Note: the public share link still shows the previous version
+  until published.
+
 ## v8 — 2026-12-30 (516 sites)
 
 - Re-verified unverified limits in bulk: 100 entries checked against

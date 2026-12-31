@@ -43,6 +43,7 @@ excluded.
 | [v6](versions/v6-508-sites/index.html) | 2026-12-29 | 508 | 20 verified additions, no removals, 413 hidden gems |
 | [v7](versions/v7-508-sites/index.html) | 2026-12-29 | 508 | Critique fixes: best-pick verdicts, gems cut to 103, typo-tolerant search, favourites/share links; 200 limits still unverified |
 | [v8](versions/v8-516-sites/index.html) | 2026-12-30 | 516 | 14 additions, 6 removals (no longer free/duplicate), 94 unverified limits cleared; 106 still unverified, 106 hidden gems |
+| [v9](versions/v9-520-sites/index.html) | 2026-12-31 | 520 | 8 additions, 4 removals (dead/fake-free/trial-only), 80 unverified limits cleared; 25 still unverified, 106 hidden gems |
 
 [`index.html`](index.html) at the repository root is always the latest
 version. Each version is a single self-contained HTML file — open it in any
