@@ -3,313 +3,626 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#241a12">
 <link rel="icon" href="data:,">
-<title>Free Sites Finder</title>
+<title>The Free Tools Atlas — Free Sites Finder</title>
 <style>
 :root{
-  --bg:#edf1f6; --surface:#ffffff; --surface2:#f4f7fb; --ink:#101828; --muted:#526179;
-  --line:#d7e0ec; --navy:#0c1a2e; --navy2:#12263f; --lime:#b7e332; --lime-ink:#2c4a05;
-  --coral:#ff6b4a; --teal:#0e9594; --amber:#b7791f; --amber-bg:#fdf3d7;
-  --good:#177245; --good-bg:#e2f4e8; --bad:#b42318; --bad-bg:#fde8e5;
-  --gem-bg:#eef7cf; --well-bg:#e3ecfd; --well-ink:#274b9f;
-  --shadow:0 10px 30px rgba(16,24,40,.08);
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0a111d; --surface:#121e30; --surface2:#0f1a2a; --ink:#eaf0f8; --muted:#9db0c7;
-    --line:#26374f; --navy:#081222; --navy2:#0e2038; --lime:#b7e332; --lime-ink:#223d04;
-    --amber:#f0c35c; --amber-bg:#33290f; --good:#5fd598; --good-bg:#0f2c1e;
-    --bad:#ff9d94; --bad-bg:#381512; --gem-bg:#2a3a10; --well-bg:#1b2f57; --well-ink:#a9c3ff;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
-  }
+  color-scheme:light;
+  --paper:#f3e9d2; --paper2:#efe0c2; --card:#fffaf0; --card2:#f7ecd4;
+  --line:#c9b48c; --seal:#a63d2a; --seal-ink:#fff6e8; --brass:#9a6b1f;
+  --teal:#1f5f5b; --good:#276749; --good-bg:rgba(39,103,73,.10);
+  --bad:#9c3324; --amber:#8a5a12; --amber-bg:rgba(176,125,43,.16);
+  --gem-bg:rgba(154,107,31,.14); --well-bg:rgba(31,95,91,.12); --well-ink:#1f5f5b;
+  --shadow:0 14px 34px rgba(59,42,20,.18);
+  --chromeH:62px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;
+  padding-top:var(--chromeH);
   font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  background:var(--paper);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+html,body{overflow-x:clip}
+#bgDrift{position:fixed;inset:0;left:0;right:auto;width:100%;max-width:100vw;z-index:-2;
+  background:#f3e9d2;pointer-events:none}
+body.results #bgDrift,body.classic #bgDrift{background:#f3e9d2!important}
+/* faint contour lines + paper grain over every field */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;
+  background-image:
+    repeating-radial-gradient(circle at 88% 6%,transparent 0 46px,rgba(90,66,36,.10) 46px 47px,transparent 47px 92px),
+    repeating-radial-gradient(circle at 4% 92%,transparent 0 52px,rgba(90,66,36,.09) 52px 53px,transparent 53px 104px),
+    radial-gradient(1px 1px at 18% 30%,rgba(90,66,36,.25) 50%,transparent 51%),
+    radial-gradient(1px 1px at 64% 72%,rgba(90,66,36,.22) 50%,transparent 51%),
+    radial-gradient(1px 1px at 82% 44%,rgba(90,66,36,.2) 50%,transparent 51%);
+  background-size:900px 900px,900px 900px,340px 340px,340px 340px,340px 340px;}
+header,main,.controls,.wrap{position:relative;z-index:1}
 button,select,input{min-height:40px;font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.smallcaps{font-variant:small-caps;letter-spacing:.06em}
 
-/* Hero */
-.hero{background:linear-gradient(150deg,var(--navy) 55%,var(--navy2));color:#f2f6fc;padding:34px 0 30px}
-.hero .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--lime);margin:0 0 10px}
-.hero h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
-.hero h1 .hl{color:var(--lime)}
-.hero p.sub{margin:12px 0 0;color:#c3d2e6;font-size:16px;line-height:1.55;max-width:640px}
-.searchbox{margin-top:22px;display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;
-  box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.searchbox input{flex:1;min-width:0;border:0;background:transparent;color:#101828;font-size:17px;
-  padding:10px 12px;outline:none}
-.searchbox input::placeholder{color:#7a8799}
-.searchbox button{background:var(--lime);color:var(--lime-ink);border:0;border-radius:11px;
-  font-weight:800;padding:10px 18px}
+/* ===== Fixed chrome: ink bar, readable on every territory tint ===== */
+.chrome{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--chromeH);
+  display:flex;align-items:center;gap:10px;padding:8px 14px;
+  background:rgba(36,26,18,.97);color:#f7ecd4;
+  border-bottom:2px solid var(--brass);box-shadow:0 6px 22px rgba(43,33,24,.28)}
+.wordmark{display:flex;align-items:center;gap:9px;background:none;border:0;color:#f7ecd4;
+  font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:.01em;
+  padding:4px 2px;white-space:nowrap;text-align:left}
+.wordmark em{font-style:italic;color:#e8b34b}
+.wm-rose{width:24px;height:24px;flex:0 0 auto;color:#e8b34b}
+.searchbox{flex:1 1 340px;min-width:0;max-width:100%;display:flex;gap:8px;
+  background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:5px;
+  box-shadow:2px 3px 0 rgba(43,33,24,.35)}
+.searchbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:#2b2118;-webkit-text-fill-color:#2b2118;
+  font-size:16.5px;padding:10px 14px;outline:none}
+.searchbox input::placeholder{color:#8a7557}
+.searchbox button{background:var(--seal);color:var(--seal-ink);border:0;border-radius:999px;
+  font-weight:800;padding:10px 20px}
+.chrome .searchbox{flex:1 1 auto;max-width:540px;margin:0 auto;box-shadow:none;padding:3px}
+.chrome .searchbox input{padding:7px 12px;font-size:15px}
+.chrome .searchbox button{padding:7px 16px}
+.compass-ico{align-self:center;color:var(--seal);font-size:19px;padding-left:9px;line-height:1}
+.chrome-cat{display:flex;align-items:center;gap:7px;color:#f0e2c4;font-size:13px;font-weight:700;
+  white-space:nowrap;max-width:190px;overflow:hidden}
+.cdot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:#e8b34b;
+  border:1.5px solid rgba(247,236,212,.8)}
+.chrome-pill{background:transparent;color:#f7ecd4;border:1.5px solid rgba(247,236,212,.55);
+  border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.chrome-pill:hover{border-color:#e8b34b}
+.chrome-pill[aria-pressed="true"]{background:#e8b34b;border-color:#e8b34b;color:#2b2118}
+.terr-wrap{position:relative}
+.terr-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(310px,86vw);
+  max-height:min(70vh,560px);overflow:auto;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--ink);border-radius:14px;padding:8px;
+  box-shadow:4px 6px 0 rgba(43,33,24,.3);z-index:70}
+.terr-menu.open{display:block}
+.terr-menu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;
+  color:var(--ink);text-align:left;padding:9px 10px;border-radius:9px;font-size:14px;font-weight:600}
+.terr-menu button:hover,.terr-menu button:focus-visible{background:var(--card2)}
+.terr-menu button.active{font-weight:800}
+.terr-menu button.active::before{content:"★";color:var(--seal);flex:0 0 auto;font-size:12px}
+.terr-menu .cdot{border-color:rgba(43,33,24,.4)}
+.terr-menu .n{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:600}
+.viewtoggle{display:flex;min-width:0;max-width:100%;background:transparent;
+  border:1.5px solid rgba(247,236,212,.55);border-radius:999px;padding:3px;gap:4px}
+.viewtoggle button{background:transparent;color:#f0e2c4;border:0;border-radius:999px;
+  padding:6px 13px;font-weight:700;font-size:13px;white-space:nowrap}
+.viewtoggle button[aria-pressed="true"]{background:#f7ecd4;color:#2b2118}
+
+/* ===== Journey visibility ===== */
+body.journey .controls,body.journey main{display:none}
+body.results .hero-track,body.results #scenes,body.results .ending,body.results .bestwrap,
+body.classic .hero-track,body.classic #scenes,body.classic .ending{display:none}
+.hero-track,.bestwrap,#scenes,.ending,.controls,main{position:relative;z-index:1}
+
+/* ===== Opening: pinned atlas cover, scrubbed by scroll (--hp 0..1) ===== */
+.hero-track{height:250vh}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;
+  padding:calc(var(--chromeH) + 10px) 0 26px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:28px;
+  align-items:center;width:100%}
+.hero-copy{transform:translateY(calc(var(--hp,0) * -46px));opacity:calc(1 - var(--hp,0) * .55)}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 14px;
+  border:1.5px solid var(--ink);border-radius:999px;font-size:12.5px;font-weight:700;
+  color:var(--ink);background:rgba(255,250,240,.65)}
+.hero-pill .cdot{border-color:rgba(43,33,24,.4)}
+.hero-copy h1,.ending h2{margin:0;font-family:var(--serif);font-weight:700;
+  font-size:clamp(40px,5.4vw,70px);line-height:1.04;
+  letter-spacing:calc(-.01em - var(--hp,0) * .015em)}
+.hl-line{display:block}
+.hero-copy h1 .hl,.ending h2 .hl{color:var(--seal);font-style:italic}
+.hero-copy .sub,.ending .sub{margin:14px 0 0;color:var(--ink2);font-size:15.5px;
+  line-height:1.6;max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn-lime{background:var(--seal);color:var(--seal-ink);border:1.5px solid var(--seal);
+  border-radius:999px;font-weight:800;padding:12px 22px;font-size:15px;
+  box-shadow:2px 3px 0 rgba(43,33,24,.35)}
+.btn-ghost{background:rgba(255,250,240,.7);color:var(--ink);border:1.5px solid var(--ink);
+  border-radius:999px;font-weight:800;padding:12px 22px;font-size:15px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.quick button{background:rgba(255,255,255,.08);color:#e6eef9;border:1px solid rgba(255,255,255,.25);
-  border-radius:999px;padding:8px 14px;font-size:14px}
-.quick button:hover{background:rgba(255,255,255,.18)}
-.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:14px;color:#c3d2e6}
-.stats b{color:#fff;font-size:18px}
-.offline{display:none;margin-top:14px;background:#5a2b12;color:#ffd9c4;border:1px solid #a3542a;
+.quick button{background:rgba(255,250,240,.75);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.quick button:hover{border-color:var(--ink)}
+.quick button.extra{display:none}
+.quick.open button.extra{display:inline-block}
+.quick button.moreq{background:transparent;border-style:dashed}
+.hero-filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:14px}
+.hf-label{font-size:13px;font-weight:700;color:var(--ink2)}
+.toggle{background:rgba(255,250,240,.85);color:var(--ink2);border:1.5px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700}
+.toggle[aria-pressed="true"]{background:var(--ink);color:#f7ecd4;border-color:var(--ink)}
+.hero-filters .toggle{padding:6px 12px;font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:13.5px;color:var(--muted)}
+.stats b{color:var(--ink);font-size:17px;font-family:var(--serif)}
+.offline{display:none;margin-top:14px;background:#f6dfc9;color:#6b3410;border:1.5px solid #b07d2b;
   border-radius:12px;padding:10px 14px;font-size:14px}
 .offline.show{display:block}
+.scroll-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;
+  color:var(--ink2);font-size:13px;font-weight:700;letter-spacing:.08em;
+  font-variant:small-caps;opacity:calc(1 - var(--hp,0) * 3)}
+.wipe-seal{position:absolute;left:50%;top:58%;width:130px;height:130px;border-radius:50%;
+  transform:translate(-50%,-50%) scale(calc(var(--hp,0) * var(--hp,0) * 24));
+  background:radial-gradient(circle at 50% 50%,#f7ecd4,#e9d9b4 58%,#dcc491);
+  border:2px solid rgba(166,61,42,.5);
+  opacity:calc((var(--hp,0) - .62) * 2.6);pointer-events:none;z-index:3}
 
-/* Controls */
-.controls{background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
-@media (min-width:900px){
-  .controls{position:sticky;top:0;z-index:20}
-  .resultline,section.block{scroll-margin-top:185px}
-}
-@media (max-width:899px){.resultline,section.block{scroll-margin-top:12px}}
-.cats{display:flex;flex-wrap:wrap;gap:7px}
-.chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+/* ===== The atlas plate (territory chart) ===== */
+.plate{border:2px solid var(--ink);border-radius:6px;background:
+    repeating-radial-gradient(circle at 78% 18%,transparent 0 34px,rgba(90,66,36,.12) 34px 35px,transparent 35px 68px),
+    repeating-radial-gradient(circle at 14% 84%,transparent 0 40px,rgba(90,66,36,.10) 40px 41px,transparent 41px 80px),
+    linear-gradient(160deg,#f8efdb,#f1e2c2);
+  box-shadow:5px 7px 0 rgba(43,33,24,.28);padding:14px 16px 10px;position:relative}
+.plate::before{content:"";position:absolute;inset:6px;border:1px solid rgba(43,33,24,.45);
+  border-radius:3px;pointer-events:none}
+.hero-grid .plate{margin:0;transform:scale(calc(1 + var(--hp,0) * .30)) translateY(calc(var(--hp,0) * 26px));
+  opacity:calc(1 - var(--hp,0) * .3)}
+.plate-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;position:relative}
+.plate-head h2{margin:0;font-family:var(--serif);font-size:20px}
+.plate-head p{margin:0;color:var(--muted);font-size:13.5px}
+.plate-head .whole{margin-left:auto;background:none;border:0;color:var(--teal);font-weight:700;
+  font-size:14px;padding:6px 2px;text-decoration:underline;display:none}
+.plate.focused .whole{display:inline-block}
+.map{position:relative;height:min(56svh,520px);margin-top:4px;overflow:hidden}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.route-faint{fill:none;stroke:rgba(74,58,40,.45);stroke-width:.55;stroke-dasharray:2.2 1.8;
+  vector-effect:non-scaling-stroke}
+.route-draw{fill:none;stroke:var(--seal);stroke-width:1.6;stroke-linecap:round;
+  vector-effect:non-scaling-stroke;stroke-dasharray:100;
+  stroke-dashoffset:calc(100 - var(--hp,0) * 100);opacity:.75}
+.contour{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  border:1px dashed rgba(90,66,36,.35);border-radius:50%;pointer-events:none}
+.allplaces{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:104px;height:104px;border-radius:50%;border:2px solid var(--ink);
+  color:var(--ink);font-family:var(--serif);font-weight:700;font-size:14px;line-height:1.25;
+  padding:10px;background-color:#f7ecd4;
+  background-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 9px,rgba(90,66,36,.16) 9px 10px,transparent 10px 19px);
+  box-shadow:0 0 0 5px rgba(255,250,240,.55),0 0 0 6.5px rgba(43,33,24,.5),3px 5px 0 rgba(43,33,24,.3)}
+.allplaces small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.allplaces .rose{display:block;font-size:20px;color:var(--seal);line-height:1;
+  transform:rotate(calc(var(--hp,0) * 160deg))}
+.terr{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;
+  color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-height:0;transition:opacity .25s}
+.terr .marker{width:var(--ps);height:var(--ps);border-radius:50%;position:relative;flex:0 0 auto;
+  background-color:var(--pt,#e4dac9);
+  background-image:
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 5px,rgba(43,33,24,.20) 5px 6px,transparent 6px 11px),
+    repeating-linear-gradient(45deg,rgba(43,33,24,.10) 0 1px,transparent 1px 5px);
+  border:2px solid var(--pc);
+  box-shadow:0 0 0 3px rgba(255,250,240,.55),2px 3px 0 rgba(43,33,24,.25)}
+.terr .marker::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;
+  transform:translate(-50%,-50%);border-radius:50%;background:var(--pc);
+  box-shadow:0 0 0 2px rgba(255,250,240,.8)}
+.terr .marker::after{content:"";position:absolute;inset:-7px;border:1px dashed rgba(74,58,40,.5);
+  border-radius:50%;pointer-events:none}
+.terr .tlabel{font-size:11.5px;font-weight:700;line-height:1.15;text-align:center;max-width:94px;
+  font-variant:small-caps;letter-spacing:.03em;
+  text-shadow:0 1px 0 rgba(247,236,212,.9),0 0 6px rgba(247,236,212,.9)}
+.terr .tlabel .n{color:var(--seal);font-weight:800;margin-left:3px}
+.terr:hover .marker,.terr:focus-visible .marker{box-shadow:0 0 0 3px #fffaf0,0 0 0 5px var(--ink)}
+.terr[aria-pressed="true"] .marker{box-shadow:0 0 0 3px #fffaf0,0 0 0 5.5px var(--seal)}
+.map.has-focus .terr:not([aria-pressed="true"]){opacity:.4}
+.map.searching .terr.nomatch{opacity:.25}
+.map.searching .terr.match .marker{box-shadow:0 0 0 3px #fffaf0,0 0 0 5px var(--teal)}
+.compass-rose{position:absolute;right:14px;bottom:12px;width:64px;height:64px;color:rgba(74,58,40,.75);
+  transform:rotate(calc(var(--hp,0) * 140deg));pointer-events:none}
+
+/* ===== Best-pick capitals strip ===== */
+.bestwrap .bestsec{margin:calc(var(--chromeH) + 26px) 0 10px}
+body.journey .bestwrap .bestsec{margin-top:56px}
+.bestsec h2{font-family:var(--serif);font-size:clamp(28px,4vw,44px);letter-spacing:-.01em;margin:0 0 4px}
+.bestsec p{color:var(--ink2);margin:0 0 14px;font-size:14.5px;line-height:1.55;max-width:760px}
+.taskgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px}
+.taskcard{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:6px;
+  padding:13px 15px;color:var(--ink);box-shadow:3px 4px 0 rgba(43,33,24,.16)}
+.taskcard:hover{border-color:var(--ink)}
+.taskcard b{display:block;font-size:15px;font-family:var(--serif)}
+.taskcard span{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:3px}
+.taskcard .pick{color:var(--seal);font-weight:800;display:inline}
+
+/* ===== Territory scenes (plates) ===== */
+.scene{min-height:100svh;padding:calc(var(--chromeH) + 44px) 0 70px;scroll-margin-top:0}
+.scene-head{position:relative;margin-bottom:26px;overflow:clip;padding-bottom:6px}
+.scene-blob{position:absolute;right:2%;top:-6px;width:170px;height:150px;pointer-events:none;
+  background:
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 16px,rgba(43,33,24,.18) 16px 17px,transparent 17px 32px),
+    repeating-linear-gradient(45deg,rgba(43,33,24,.06) 0 1px,transparent 1px 6px),
+    linear-gradient(160deg,rgba(255,250,240,.55),transparent 55%);
+  background-color:var(--pc);
+  border:2px solid rgba(43,33,24,.65);
+  border-radius:58% 42% 55% 45%/48% 56% 44% 52%;
+  box-shadow:4px 6px 0 rgba(43,33,24,.22);
+  transform:scale(calc(.66 + var(--sp,.5) * .58)) translateY(calc((.5 - var(--sp,.5)) * 64px)) rotate(-4deg)}
+.scene-blob::after{content:"★";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  color:var(--seal);font-size:26px;text-shadow:0 1px 0 rgba(255,250,240,.8)}
+.scene-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  border:1.5px solid var(--ink);background:rgba(255,250,240,.65);
+  font-size:12.5px;font-weight:700;color:var(--ink);font-variant:small-caps;letter-spacing:.07em}
+.scene-kicker .cdot{border-color:rgba(43,33,24,.4)}
+.scene h2{margin:14px 0 0;font-family:var(--serif);font-size:clamp(38px,6vw,74px);
+  line-height:1.03;letter-spacing:-.015em;font-weight:700;max-width:820px}
+.scene h2 .hl-line{opacity:0;transform:translateY(34px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.scene h2 .hl-line:nth-child(2){transition-delay:.12s}
+.scene.in h2 .hl-line{opacity:1;transform:none}
+.scene-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;color:var(--ink2);font-size:14px}
+.scene-meta b{color:var(--ink);font-size:17px;font-family:var(--serif)}
+.scene-verdict{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 8px}
+.pick-card{background:rgba(255,250,240,.82);border:1.5px solid var(--line);border-radius:8px;
+  padding:20px;box-shadow:3px 5px 0 rgba(43,33,24,.16)}
+.pick-card.best{border:2px solid var(--seal)}
+.pick-card .badge{margin-bottom:8px;display:inline-block}
+.pick-card h3{margin:2px 0 6px;font-family:var(--serif);font-size:clamp(22px,3vw,32px);letter-spacing:-.01em}
+.pick-card p{margin:0;color:var(--ink2);line-height:1.55;font-size:14.5px}
+.pick-card .pick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pick-card .pick-actions button,.pick-card .pick-actions a{border-radius:999px;padding:9px 16px;
+  font-weight:800;font-size:13.5px;text-decoration:none}
+.pick-card .preview-btn{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.pick-card .open-mini{background:var(--seal);color:var(--seal-ink);border:1.5px solid var(--seal)}
+.scene-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);
+  grid-template-areas:"list preview";gap:20px;align-items:start;margin-top:18px}
+.scene-list{grid-area:list;display:flex;flex-direction:column;gap:8px}
+.scene-preview{grid-area:preview;position:sticky;top:calc(var(--chromeH) + 14px);
+  max-height:calc(100svh - var(--chromeH) - 28px);overflow:auto;border-radius:8px;scrollbar-width:thin}
+.scene-preview .card{box-shadow:4px 6px 0 rgba(43,33,24,.22)}
+.srow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);
+  background:rgba(255,250,240,.62);border:1.5px solid rgba(90,66,36,.4);border-radius:8px;
+  padding:12px 16px;transition:background .18s,border-color .18s}
+.srow:hover,.srow:focus-visible{background:rgba(255,250,240,.95);border-color:var(--ink)}
+.srow.active{background:var(--card);border-color:var(--ink);
+  box-shadow:3px 4px 0 rgba(43,33,24,.2)}
+.srow .sdot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;background:var(--pc);
+  border:1.5px solid rgba(43,33,24,.7)}
+.srow .sdot.gem{background:transparent;border:2px dashed var(--brass);width:13px;height:13px}
+.srow .smain{flex:1;min-width:0}
+.srow .sname{font-weight:800;font-size:15.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.srow .stask{color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srow .smeta{color:var(--ink2);font-size:12px;font-weight:700;white-space:nowrap;text-align:right}
+.srow .smeta span{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.scene-next{margin-top:34px;display:flex;justify-content:center}
+.scene-next button{background:none;border:0;color:var(--ink);font-weight:800;font-size:15px;
+  font-family:var(--serif);padding:10px 16px;text-decoration:underline;
+  text-decoration-style:dashed;text-underline-offset:5px}
+
+/* ===== Closing colophon ===== */
+.ending{min-height:96svh;display:flex;align-items:center;overflow:hidden;position:relative;
+  padding:calc(var(--chromeH) + 40px) 0 80px}
+.ending-seal{position:absolute;right:-70px;bottom:-90px;width:min(62vw,560px);height:min(62vw,560px);
+  border-radius:50%;pointer-events:none;color:rgba(166,61,42,.34);
+  border:3px double rgba(166,61,42,.4);
+  background:repeating-radial-gradient(circle at 50% 50%,transparent 0 44px,rgba(90,66,36,.10) 44px 45px,transparent 45px 88px)}
+.ending-seal svg{width:100%;height:100%}
+.ending-inner{position:relative;z-index:1;text-align:left}
+.ending-stats{margin-top:22px}
+.ending .sub{max-width:620px}
+
+/* ===== Compare tray ===== */
+.compare-tray{display:none;position:fixed;left:50%;transform:translateX(-50%);
+  bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:55;
+  align-items:center;gap:10px;max-width:min(680px,94vw);padding:10px 12px 10px 18px;
+  background:rgba(36,26,18,.97);color:#f7ecd4;border:2px solid var(--brass);border-radius:999px;
+  box-shadow:var(--shadow);font-size:13.5px;font-weight:700}
+.compare-tray.show{display:flex}
+.compare-tray button{background:#e8b34b;color:#2b2118;border:0;border-radius:999px;
+  font-weight:800;padding:8px 16px;white-space:nowrap}
+.compare-tray .tray-clear{background:none;color:#d8c9a8;padding:8px 6px}
+
+/* ===== Controls / results / classic ===== */
+.controls{padding:14px 0 10px}
+body.results .controls,body.classic .controls{position:sticky;top:var(--chromeH);z-index:40;
+  background:rgba(243,233,210,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.cats{display:none;flex-wrap:wrap;gap:7px;margin-bottom:11px}
+body.results .cats,body.classic .cats{display:flex}
+.chip{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;
   padding:7px 13px;font-size:13.5px;font-weight:600}
 .chip .n{color:var(--muted);font-weight:500;font-size:12px;margin-left:5px}
-.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.chip[aria-pressed="true"] .n{color:var(--lime)}
-@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
-  .chip[aria-pressed="true"] .n{color:var(--lime-ink)}}
-.filterrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
-.toggle{background:var(--surface);color:var(--muted);border:1.5px solid var(--line);border-radius:10px;
-  padding:7px 13px;font-size:13.5px;font-weight:700}
-.toggle[aria-pressed="true"]{background:var(--gem-bg);color:var(--ink);border-color:var(--lime)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#f7ecd4;border-color:var(--ink)}
+.chip[aria-pressed="true"] .n{color:#e8b34b}
+.filterrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .filterrow label{font-size:13.5px;color:var(--muted);font-weight:600;margin-left:auto}
-.filterrow select{background:var(--surface);color:var(--ink);border:1px solid var(--line);
+.filterrow select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);
   border-radius:10px;padding:7px 10px;font-size:13.5px}
-.resultline{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:18px 0 4px}
-.resultline h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.catsToggle{display:none;background:var(--card);border:1.5px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:8px 15px;font-weight:800;font-size:14px;margin:0 8px 9px 0}
+.resultline{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:16px 0 4px;
+  scroll-margin-top:calc(var(--chromeH) + 60px)}
+.resultline h2{margin:0;font-family:var(--serif);font-size:26px;letter-spacing:-.01em}
 .resultline .count{color:var(--muted);font-size:14px}
-.resultline button{margin-left:auto;background:none;border:0;color:var(--teal);font-weight:700;
-  font-size:14px;padding:8px 4px;text-decoration:underline}
+.resultline button{background:none;border:0;color:var(--teal);font-weight:700;
+  font-size:14px;padding:8px 4px;text-decoration:underline;margin-left:0}
+.resultline #clearAll{margin-left:auto}
+#backJourney{display:none}
+body.results #backJourney{display:inline-block}
+.ranknote{color:var(--muted);font-size:13px;margin:2px 0 0;line-height:1.5}
 
-/* Cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;
-  padding:12px 0 8px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+/* ===== Place cards ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;padding:12px 0 8px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:18px;
+  box-shadow:3px 5px 0 rgba(43,33,24,.14);display:flex;flex-direction:column;gap:9px;position:relative}
 .card .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.badge{font-size:11.5px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:4px 10px}
-.badge.gem{background:var(--gem-bg);color:var(--lime-ink)}
-@media (prefers-color-scheme:dark){.badge.gem{color:var(--lime)}}
+.badge{font-size:11.5px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:4px 10px;
+  font-variant:small-caps}
+.badge.best{background:var(--seal);color:var(--seal-ink)}
+.badge.runner{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.badge.gem{background:var(--gem-bg);color:#6d4a0e;border:1.5px dashed var(--brass)}
 .badge.well{background:var(--well-bg);color:var(--well-ink)}
-.badge.cat{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
-.card h3{margin:2px 0 0;font-size:20px;letter-spacing:-.01em}
+.badge.cat{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.badge.checked{background:transparent;color:var(--good);border:1.5px solid var(--good);
+  border-radius:4px;transform:rotate(-2deg);text-transform:uppercase;letter-spacing:.07em;font-size:10.5px}
+.badge.unchecked{background:var(--amber-bg);color:var(--amber);border-radius:4px;
+  transform:rotate(-2deg);text-transform:uppercase;letter-spacing:.07em;font-size:10.5px}
+.card h3{margin:2px 0 0;font-family:var(--serif);font-size:21px;letter-spacing:-.01em}
 .card h3 a{color:var(--ink);text-decoration:none}
-.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
-.domain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--teal);
-  word-break:break-all}
+.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--seal);text-decoration-thickness:3px}
+.domain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--teal);word-break:break-all}
 .task{font-weight:700;font-size:14.5px}
 .desc{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-.how{font-size:13.5px;line-height:1.5;background:var(--surface2);border:1px solid var(--line);
-  border-radius:11px;padding:9px 12px}
-.how b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
-  margin-bottom:2px}
+.how{font-size:13.5px;line-height:1.5;background:var(--card2);border:1px solid var(--line);
+  border-radius:6px;padding:9px 12px}
+.how b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:2px}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13px}
 .meta div span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;
   color:var(--muted);font-weight:700;margin-bottom:1px}
 .meta .wide{grid-column:1/-1}
-.caution{font-size:12.5px;line-height:1.45;color:var(--amber);background:var(--amber-bg);
-  border-radius:10px;padding:8px 11px}
-.openbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:7px;
-  background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;
-  padding:12px;font-size:15px}
-@media (prefers-color-scheme:dark){.openbtn{background:var(--lime);color:var(--lime-ink)}}
-.openbtn:hover{opacity:.88}
-
-.showmore{display:none;margin:14px auto 6px;background:var(--navy);color:#fff;border:0;
-  border-radius:12px;font-weight:800;padding:13px 26px;font-size:15px}
-@media (prefers-color-scheme:dark){.showmore{background:var(--lime);color:var(--lime-ink)}}
-.showmore.show{display:block}
-.showmore:hover{opacity:.88}
-
-/* Empty state */
-.empty{display:none;text-align:center;padding:48px 18px;background:var(--surface);
-  border:1.5px dashed var(--line);border-radius:18px;margin:14px 0}
-.empty.show{display:block}
-.empty h3{margin:0 0 8px;font-size:20px}
-.empty p{color:var(--muted);margin:0 auto 16px;max-width:440px;line-height:1.55}
-.empty .sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.empty .sugg button{background:var(--surface2);border:1px solid var(--line);color:var(--ink);
-  border-radius:999px;padding:9px 15px;font-weight:600}
-
-/* Sections */
-section.block{margin:38px 0}
-section.block>h2{font-size:26px;letter-spacing:-.015em;margin:0 0 8px}
-section.block>p.lead{color:var(--muted);line-height:1.6;margin:0 0 16px;max-width:720px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;
-  box-shadow:var(--shadow)}
-.runbtn{background:var(--lime);color:var(--lime-ink);border:0;border-radius:12px;font-weight:800;
-  padding:13px 22px;font-size:16px}
-.runbtn:disabled{opacity:.55;cursor:wait}
-.summary{display:none;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
-.summary.show{display:flex}
-.summary .pill{border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px}
-.pill.p{background:var(--good-bg);color:var(--good)}
-.pill.w{background:var(--amber-bg);color:var(--amber)}
-.pill.f{background:var(--bad-bg);color:var(--bad)}
-.checkgroup h3{margin:22px 0 8px;font-size:16px}
-.check{display:flex;gap:11px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
-.check:first-of-type{border-top:0}
-.status{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.05em;border-radius:7px;
-  padding:4px 8px;margin-top:1px;min-width:58px;text-align:center}
-.status.pass{background:var(--good-bg);color:var(--good)}
-.status.warn{background:var(--amber-bg);color:var(--amber)}
-.status.fail{background:var(--bad-bg);color:var(--bad)}
-.check .body b{display:block;font-size:14.5px}
-.check .body span{color:var(--muted);font-size:13.5px;line-height:1.5}
-table.audit{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-table.audit th,table.audit td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);
-  vertical-align:top;line-height:1.45}
-table.audit th{border-top:0;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
-@media (max-width:560px){
-  table.audit th:nth-child(2),table.audit td:nth-child(2){display:none}
-  .filterrow label{margin-left:0}
-  .searchbox button{padding:10px 13px}
-}
-footer{color:var(--muted);font-size:13.5px;line-height:1.6;padding:10px 0 44px}
-footer a{color:var(--teal)}
-.note{font-size:13px;color:var(--muted);line-height:1.55}
-
-/* Decision layer, trust labels, retention, compact mobile */
-.badge.best{background:var(--navy);color:var(--lime)}
-.badge.runner{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
-.badge.checked{background:var(--good-bg);color:var(--good)}
-.badge.unchecked{background:var(--amber-bg);color:var(--amber)}
+.caution{font-size:12.5px;line-height:1.45;color:#6b3410;background:var(--amber-bg);
+  border-radius:6px;padding:8px 11px}
 .trust{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted);align-items:center}
 .trust .dots{color:var(--teal);letter-spacing:2px;font-size:11px}
 .cardactions{display:flex;gap:7px;flex-wrap:wrap}
-.cardactions button{background:var(--surface2);border:1px solid var(--line);color:var(--ink);
-  border-radius:9px;padding:7px 11px;font-size:13px;font-weight:700}
-.cardactions button[aria-pressed="true"]{background:var(--gem-bg);border-color:var(--lime)}
-.bestsec{margin:20px 0 4px}
-.bestsec h2{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
-.bestsec p{color:var(--muted);margin:0 0 12px;font-size:14px;line-height:1.5}
-.taskgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px}
-.taskcard{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;
-  padding:13px 15px;color:var(--ink);box-shadow:var(--shadow)}
-.taskcard b{display:block;font-size:15px}
-.taskcard span{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:3px}
-.taskcard .pick{color:var(--teal);font-weight:800}
-.verdict{display:none;background:var(--surface);border:2px solid var(--lime);border-radius:18px;
-  padding:18px;margin:16px 0 4px;box-shadow:var(--shadow)}
+.cardactions button{background:transparent;border:1.5px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.cardactions button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f7ecd4}
+.openbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--ink);color:#f7ecd4;text-decoration:none;font-weight:800;border-radius:999px;
+  padding:12px;font-size:15px}
+.openbtn:hover{background:var(--seal)}
+.showmore{display:none;margin:14px auto 6px;background:var(--seal);color:var(--seal-ink);border:0;
+  border-radius:999px;font-weight:800;padding:13px 26px;font-size:15px}
+.showmore.show{display:block}
+
+/* ===== Empty, verdict, compare, recent ===== */
+.empty{display:none;text-align:center;padding:44px 18px;background:var(--card);
+  border:2px dashed var(--line);border-radius:8px;margin:14px 0}
+.empty.show{display:block}
+.empty h3{margin:0 0 8px;font-family:var(--serif);font-size:22px}
+.empty p{color:var(--muted);margin:0 auto 16px;max-width:460px;line-height:1.55}
+.empty .sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.empty .sugg button{background:transparent;border:1.5px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:9px 15px;font-weight:600}
+.verdict{display:none;background:var(--card);border:2px solid var(--seal);border-radius:8px;
+  padding:18px;margin:16px 0 4px;box-shadow:3px 5px 0 rgba(43,33,24,.16)}
 .verdict.show{display:block}
-.verdict h2{margin:0 0 6px;font-size:20px}
+.verdict h2{margin:0 0 6px;font-family:var(--serif);font-size:22px}
 .verdict p{margin:0 0 12px;color:var(--muted);line-height:1.55;font-size:14.5px}
 .verdict table,.comparebox table{width:100%;border-collapse:collapse;font-size:13.5px}
 .verdict th,.verdict td,.comparebox th,.comparebox td{text-align:left;padding:8px;
   border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
 .verdict th,.comparebox th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
-@media (max-width:560px){.verdict td:nth-child(3),.verdict th:nth-child(3){display:none}}
+.comparebox{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:8px;
+  padding:18px;margin:16px 0 4px;box-shadow:3px 5px 0 rgba(43,33,24,.14);overflow-x:auto}
+.comparebox.show{display:block}
+.comparebox h2{margin:0 0 8px;font-family:var(--serif);font-size:21px}
 .recent{display:none;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0 0;font-size:13.5px;color:var(--muted)}
 .recent.show{display:flex}
-.recent button{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+.recent button{background:var(--card);border:1.5px solid var(--line);border-radius:999px;
   padding:6px 12px;color:var(--ink);font-weight:600;font-size:13px}
-.comparebox{display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;
-  padding:18px;margin:16px 0 4px;box-shadow:var(--shadow);overflow-x:auto}
-.comparebox.show{display:block}
-.comparebox h2{margin:0 0 8px;font-size:19px}
-.ranknote{color:var(--muted);font-size:13px;margin:2px 0 0;line-height:1.5}
-details.trustnote{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+details.trustnote{background:var(--card);border:1.5px solid var(--line);border-radius:8px;
   padding:16px 20px;margin:34px 0 8px}
-details.trustnote summary{font-weight:800;cursor:pointer;font-size:16px}
+details.trustnote summary{font-weight:800;cursor:pointer;font-size:16px;font-family:var(--serif)}
 details.trustnote ul{color:var(--muted);line-height:1.6;font-size:14px;padding-left:20px}
-.catsToggle{display:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);
-  border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;margin-bottom:9px}
-.quick button.extra{display:none}
-.quick.open button.extra{display:inline-block}
-.quick button.moreq{background:transparent;border-style:dashed}
-dialog#reportDlg{border:1px solid var(--line);border-radius:18px;background:var(--surface);
-  color:var(--ink);max-width:min(520px,92vw);padding:22px}
-dialog#reportDlg::backdrop{background:rgba(8,18,34,.55)}
-dialog#reportDlg h2{margin:0 0 8px;font-size:20px}
+footer{color:var(--muted);font-size:13.5px;line-height:1.6;padding:10px 0 44px}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+dialog#reportDlg{border:2px solid var(--ink);border-radius:10px;background:var(--card);
+  color:var(--ink);max-width:min(520px,92vw);padding:22px;box-shadow:5px 7px 0 rgba(43,33,24,.3)}
+dialog#reportDlg::backdrop{background:rgba(43,33,24,.55)}
+dialog#reportDlg h2{margin:0 0 8px;font-family:var(--serif);font-size:22px}
 dialog#reportDlg label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 5px}
-dialog#reportDlg select,dialog#reportDlg textarea{width:100%;background:var(--surface2);
-  color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+dialog#reportDlg select,dialog#reportDlg textarea{width:100%;background:#fff;
+  color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:10px;font:inherit}
 dialog#reportDlg textarea{min-height:96px}
 .dlgrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.dlgrow button{border-radius:11px;padding:11px 18px;font-weight:800;border:1px solid var(--line);
-  background:var(--surface2);color:var(--ink)}
-.dlgrow button.primary{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.dlgrow button{border-radius:999px;padding:11px 18px;font-weight:800;border:1.5px solid var(--line);
+  background:transparent;color:var(--ink)}
+.dlgrow button.primary{background:var(--seal);color:var(--seal-ink);border-color:var(--seal)}
+
+/* ===== Responsive ===== */
+@media (max-height:820px) and (min-width:901px){
+  .hero-copy .stats{display:none}
+  .map{height:48svh}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:12px}
+  .map{height:230px}
+  .plate-head p{display:none}
+  .hero-copy .quick,.hero-copy .stats{display:none}
+  .scene-body{grid-template-columns:1fr;grid-template-areas:"preview" "list"}
+  .scene-preview{top:calc(var(--chromeH) + 8px);max-height:40svh;z-index:5}
+  .scene-verdict{grid-template-columns:1fr}
+  .scene-blob{width:110px;height:98px;opacity:.9}
+  .chrome-cat{display:none}
+}
 @media (max-width:700px){
-  .hero{padding:20px 0 18px}
-  .hero h1{font-size:29px}
-  .hero p.sub{font-size:14.5px;margin-top:8px}
-  .searchbox{margin-top:14px}
-  .quick{margin-top:10px;gap:6px}
-  .quick button{padding:7px 11px;font-size:13px}
-  .stats{margin-top:12px;font-size:12.5px;gap:5px 16px}
-  .stats b{font-size:15px}
+  :root{--chromeH:116px}
+  .chrome{flex-wrap:wrap;height:var(--chromeH);align-content:center;row-gap:6px;
+    padding:7px 10px;gap:6px}
+  .chrome .searchbox{order:5;flex:1 1 100%;max-width:none;padding:3px}
+  .chrome .searchbox input{padding:6px 8px;font-size:15px}
+  .chrome .searchbox button{padding:6px 14px}
+  .compass-ico{padding-left:6px;font-size:16px}
+  .terr-menu{position:fixed;left:10px;right:10px;top:calc(var(--chromeH) + 6px);width:auto}
+  .wordmark{font-size:14px;padding:2px 0}
+  .wm-rose{width:19px;height:19px}
+  .wordmark .wm-text{display:none}
+  .chrome-pill{padding:5px 8px;font-size:11.5px;min-height:36px}
+  #chromeFav{font-size:11.5px;padding:5px 8px}
+  .viewtoggle{padding:2px}
+  .viewtoggle button{padding:5px 7px;font-size:11.5px;min-height:32px}
+  .hero-track{height:220vh}
+  .hero-sticky{padding-top:calc(var(--chromeH) + 6px);padding-bottom:14px}
+  .hero-pill{margin-bottom:10px;font-size:11.5px;padding:5px 11px}
+  .hero-copy h1{font-size:clamp(34px,9.6vw,44px)}
+  .hero-copy .sub{font-size:13.5px;line-height:1.5;margin-top:9px;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hero-actions{margin-top:12px}
+  .btn-lime,.btn-ghost{padding:10px 17px;font-size:14px}
+  .hero-filters{margin-top:10px;gap:6px}
+  .hf-label{display:none}
+  .hero-filters .toggle{padding:5px 10px;font-size:12px;min-height:34px}
+  .hero-grid{gap:10px}
+  .plate{padding:9px 10px 6px}
+  .map{height:178px}
+  .plate-head h2{font-size:16px}
+  .allplaces{width:76px;height:76px;font-size:11.5px}
+  .terr .marker{width:calc(var(--ps)*.54);height:calc(var(--ps)*.54)}
+  .terr .tlabel{font-size:9.5px;max-width:60px}
+  .compass-rose{width:44px;height:44px;right:8px;bottom:8px}
+  .scroll-hint{display:none}
+  .offline{margin-top:10px;padding:8px 11px;font-size:13px}
+  .scene{padding-top:calc(var(--chromeH) + 30px)}
+  .scene h2{font-size:clamp(32px,9.5vw,46px)}
+  .srow{padding:11px 13px}
+  .srow .smeta{display:none}
+  .ending h2{font-size:clamp(34px,10vw,50px)}
   .controls{padding:11px 0 9px}
   .catsToggle{display:inline-block}
-  .cats{display:none}
-  .cats.open{display:flex}
-  .bestsec{margin-top:14px}
-  .taskgrid{grid-template-columns:1fr 1fr}
-  .taskcard{padding:11px 12px}
-}
-@media (max-width:430px){.taskgrid{grid-template-columns:1fr}}
-
-@media (max-width:700px){
-  .hero .kicker{display:none}
-  .hero p.sub{font-size:14px;line-height:1.45}
-  .quick button:nth-child(5),.quick button:nth-child(6){display:none}
-  .quick.open button:nth-child(5),.quick.open button:nth-child(6){display:inline-block}
-  .stats div:nth-child(n+3){display:none}
+  body.results .cats,body.classic .cats{display:none}
+  body.results .cats.open,body.classic .cats.open{display:flex}
   .filterrow{display:none}
   .filterrow.open{display:flex}
-  .bestsec h2{font-size:19px}
-  .bestsec p{display:none}
+  .filterrow label{margin-left:0}
   .taskgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .verdict td:nth-child(3),.verdict th:nth-child(3){display:none}
+}
+@media (max-width:430px){.taskgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .hero-track{height:auto}
+  .hero-sticky{position:static;height:auto;min-height:0;padding-top:calc(var(--chromeH) + 24px)}
+  .hero-copy,.hero-grid .plate{transform:none;opacity:1}
+  .wipe-seal,.scroll-hint{display:none}
+  .route-draw{stroke-dashoffset:0}
+  .compass-rose,.allplaces .rose{transform:none}
+  .scene{min-height:0}
+  .scene h2 .hl-line{opacity:1;transform:none}
+  .scene-blob{transform:rotate(-4deg)}
+  .ending{min-height:0}
 }
 </style>
 </head>
-<body>
+<body class="journey">
+<div id="bgDrift" aria-hidden="true"></div>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="kicker">Free tools · Limits stated before you click</p>
-    <h1>Find a free site for <span class="hl">any task</span></h1>
-    <p class="sub">Type the task. You get a best pick first, then the rest ranked by checked limits, no-signup and in-browser use — with signup, privacy and limit warnings on every card.</p>
-    <form class="searchbox" id="searchForm" role="search">
-      <input id="q" type="search" autocomplete="off" enterkeyhint="search"
-        placeholder="Try: compress video, OCR, text to speech…" aria-label="Search by task">
-      <button type="submit">Search</button>
-    </form>
-    <div class="offline" id="offlineBar" role="status">You appear to be offline. The catalogue below
-      still works — the listed sites themselves will need a connection when you open them.</div>
-    <div class="quick" id="quick"></div>
-    <div class="stats" id="stats"></div>
+<header class="chrome" id="chrome">
+  <button class="wordmark" id="wordmark" type="button" aria-label="The Free Tools Atlas — back to the cover">
+    <svg class="wm-rose" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L58 42 L98 50 L58 58 L50 98 L42 58 L2 50 L42 42 Z" fill="currentColor"/><circle cx="50" cy="50" r="7" fill="#241a12"/></svg><span class="wm-text">The Free Tools <em>Atlas</em></span>
+  </button>
+  <form class="searchbox" id="searchForm" role="search"><span class="compass-ico" aria-hidden="true">✦</span>
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search"
+      placeholder="Search the atlas — compress video, OCR, text to speech…" aria-label="Search the atlas by task">
+    <button type="submit">Search</button>
+  </form>
+  <div class="chrome-cat" id="chromeCat" aria-live="polite"><span class="cdot" id="chromeDot"></span><span id="chromeCatName">The whole atlas</span></div>
+  <div class="terr-wrap">
+    <button class="chrome-pill" id="terrBtn" type="button" aria-expanded="false" aria-haspopup="true">Territories ▾</button>
+    <nav class="terr-menu" id="terrMenu" aria-label="Jump to a territory"></nav>
+  </div>
+  <button class="chrome-pill" id="chromeFav" type="button" aria-pressed="false">★ Saved places</button>
+  <div class="viewtoggle" role="group" aria-label="View">
+    <button type="button" id="viewAtlas" aria-pressed="true">✦ Atlas</button>
+    <button type="button" id="viewClassic" aria-pressed="false">☰ Classic</button>
   </div>
 </header>
 
-<div class="wrap">
+<div class="hero-track" id="heroTrack">
+  <div class="hero-sticky">
+    <div class="wipe-seal" id="wipeSeal" aria-hidden="true"></div>
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <p class="hero-pill"><span class="cdot" style="background:var(--seal)"></span> 543 verified free places · limits checked 1 Jan 2027</p>
+        <h1 id="heroTitle"><span class="hl-line">Every free tool</span><span class="hl-line">has a <span class="hl">place</span></span><span class="hl-line">on this map.</span></h1>
+        <p class="sub">Scroll to travel the atlas — each territory is a category, its capital the best
+          pick, and dashed markers the uncharted places most people never find. Every place states its
+          real free limits, signup rule and privacy caution before you click. Or use the compass above
+          and skip the journey entirely.</p>
+        <div class="hero-actions">
+          <button class="btn-lime" id="skipJourney" type="button">Skip the journey ↓</button>
+          <button class="btn-ghost" id="searchNow" type="button">Search the atlas</button>
+        </div>
+        <div class="offline" id="offlineBar" role="status">You appear to be offline. The catalogue below
+          still works — the listed sites themselves will need a connection when you open them.</div>
+        <div class="quick" id="quick"></div>
+        <div class="hero-filters" id="heroFilters" role="group" aria-label="Filters">
+          <span class="hf-label">Filter the atlas:</span>
+          <button class="toggle" type="button" data-f="noSignup" aria-pressed="false">No signup</button>
+          <button class="toggle" type="button" data-f="browser" aria-pressed="false">Runs in browser</button>
+          <button class="toggle" type="button" data-f="gemsOnly" aria-pressed="false">Uncharted only</button>
+          <button class="toggle" type="button" data-f="checkedOnly" aria-pressed="false">Checked limits only</button>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <section class="plate" id="plate" aria-label="Atlas plate of territories">
+        <div class="plate-head">
+          <h2>Plate I — The territories</h2>
+          <p>20 territories · tap one to travel there</p>
+          <button class="whole" id="wholeAtlas" type="button">← Whole atlas</button>
+        </div>
+        <div class="map" id="map"></div>
+        <svg class="compass-rose" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L57 43 L98 50 L57 57 L50 98 L43 57 L2 50 L43 43 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="5" fill="currentColor"/><text x="50" y="14" text-anchor="middle" font-size="13" fill="currentColor" font-family="Georgia,serif">N</text></svg>
+      </section>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">Scroll to travel ↓</p>
+  </div>
+</div>
+
+<div class="wrap bestwrap">
   <section class="bestsec" id="bestSec">
-    <h2>Start here — best pick per task</h2>
-    <p>One recommendation and one runner-up for the tasks people actually come for. Tap a task to see why, and what you give up with each.</p>
+    <h2>Capitals of the atlas — best pick per task</h2>
+    <p>One capital and one second city for the tasks people actually come for. Tap a task to see why the capital wins, and what you give up with each. Then keep scrolling — the territories begin below.</p>
     <div class="taskgrid" id="taskGrid"></div>
   </section>
 </div>
 
+<div id="scenes"></div>
+
+<section class="ending" id="ending" aria-label="Colophon — end of the atlas">
+  <div class="ending-seal" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L57 43 L98 50 L57 57 L50 98 L43 57 L2 50 L43 43 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M50 18 L54 46 L82 50 L54 54 L50 82 L46 54 L18 50 L46 46 Z" fill="currentColor" opacity=".55"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg></div>
+  <div class="wrap ending-inner">
+    <p class="hero-pill"><span class="cdot" style="background:var(--seal)"></span> Colophon — end of the atlas, for now</p>
+    <h2><span class="hl-line">543 places charted.</span><span class="hl-line">20 territories.</span><span class="hl-line">Zero paywalls <span class="hl">hidden</span>.</span></h2>
+    <div class="stats ending-stats" id="endStats"></div>
+    <p class="sub">Bookmark this page's link to keep your saved places and filters — your route travels
+      inside the link itself, nothing is stored on a server. Share that link and someone else opens the
+      atlas exactly where you left it. New verified places are charted as they're checked.</p>
+    <div class="hero-actions">
+      <button class="btn-lime" id="endFav" type="button">★ Your saved places</button>
+      <button class="btn-ghost" id="backTop" type="button">↑ Back to the cover</button>
+    </div>
+  </div>
+</section>
+
 <div class="controls">
   <div class="wrap">
-    <button class="catsToggle" id="catsToggle" type="button" aria-expanded="false">Categories</button>
+    <button class="catsToggle" id="catsToggle" type="button" aria-expanded="false">Territories</button>
     <button class="catsToggle" id="filtersToggle" type="button" aria-expanded="false">Filters &amp; sort</button>
-    <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+    <div class="cats" id="cats" role="group" aria-label="Territories"></div>
     <div class="filterrow" id="filterRow">
       <button class="toggle" id="fNoSignup" aria-pressed="false">No signup</button>
       <button class="toggle" id="fBrowser" aria-pressed="false">Runs in browser</button>
-      <button class="toggle" id="fGems" aria-pressed="false">Hidden gems only</button>
+      <button class="toggle" id="fGems" aria-pressed="false">Uncharted places only</button>
       <button class="toggle" id="fChecked" aria-pressed="false">Checked limits only</button>
-      <button class="toggle" id="fFavs" aria-pressed="false">★ Favourites</button>
+      <button class="toggle" id="fFavs" aria-pressed="false">★ Saved places</button>
       <label for="sort">Sort
         <select id="sort">
           <option value="match">Best match</option>
-          <option value="gems">Hidden gems first</option>
+          <option value="gems">Uncharted first</option>
           <option value="nosignup">No-signup first</option>
           <option value="friction">Lowest friction first</option>
           <option value="checked">Checked limits first</option>
@@ -325,35 +638,39 @@ dialog#reportDlg textarea{min-height:96px}
   <div class="recent" id="recentRow"></div>
   <div class="comparebox" id="compareBox"></div>
   <div class="resultline">
-    <h2 id="resultTitle">All free sites</h2>
+    <h2 id="resultTitle">All charted places</h2>
     <span class="count" id="resultCount"></span>
+    <button id="backJourney" type="button">✦ Back to the atlas journey</button>
     <button id="clearAll" type="button">Clear search &amp; filters</button>
   </div>
   <p class="ranknote" id="rankNote"></p>
   <div class="grid" id="grid"></div>
-  <button class="showmore" id="showMore" type="button">Show more sites</button>
+  <button class="showmore" id="showMore" type="button">Show more places</button>
   <div class="empty" id="empty">
-    <h3>Nothing matched that yet</h3>
+    <h3>No place on the map matched that yet</h3>
     <p id="emptyText">Try describing the task in simpler words, or pick one of these common tasks:</p>
     <div class="sugg" id="sugg"></div>
   </div>
+</main>
 
+<div class="wrap">
   <details class="trustnote" id="how-verified">
-    <summary>How sites are checked, ranked and labelled</summary>
+    <summary>How places are checked, ranked and labelled</summary>
     <ul>
       <li><b>Checked 1 January 2027.</b> Every link is the real official site over HTTPS.
-        A card says <b>Limit checked</b> when its free limit was confirmed on the site's own pages,
+        A card carries the <b>Verified free</b> stamp when its free limit was confirmed on the site's own pages,
         and <b>Limit unverified</b> when it could not be — those sites rank lower and can be hidden
         with “Checked limits only”. Limits change, so confirm before relying on a number.</li>
       <li><b>Ranking:</b> best picks first, then search match, checked limits, no signup and
         in-browser use. The “low friction” dots summarise those same facts — they are not a
         quality rating. Weak duplicates are demoted, not deleted, so niche tools stay findable.</li>
-      <li><b>Hidden gem</b> is now reserved for roughly the top fifth of each category by that
-        low-friction score. Famous names are labelled “Well-known”; everything else gets no badge.</li>
+      <li><b>Uncharted place</b> (the dashed marker) is reserved for roughly the top fifth of each territory by that
+        low-friction score. Famous names are labelled “Well-known”; everything else gets no badge.
+        A territory's <b>capital</b> (★) is its best pick, with one second city beside it.</li>
       <li><b>Privacy:</b> “Runs in browser” tools never upload your file. “Uploaded to server”
         tools do — keep passports, bank documents and private photos away from them.
         This page itself loads no trackers, ads or external scripts, and asks for no device
-        permissions. Favourites and recently viewed sites live in this tab and in the page
+        permissions. Saved places and recently visited places live in this tab and in the page
         link (the part after #) — bookmark the link to keep them; nothing is stored on a server.</li>
       <li>Spot a dead link or a wrong limit? Use <b>Report</b> on its card to copy a ready-made
         correction note. One famous casualty: remove.bg shut down on 1 December 2026 and now
@@ -365,10 +682,12 @@ dialog#reportDlg textarea{min-height:96px}
     Limits and signup rules checked 1 January 2027 and can change without notice.
     Always check the domain in your address bar matches the card before uploading anything.
   </footer>
-</main>
+</div>
+
+<div class="compare-tray" id="compareTray" role="status"></div>
 
 <dialog id="reportDlg" aria-labelledby="reportTitle">
-  <h2 id="reportTitle">Report a problem</h2>
+  <h2 id="reportTitle">Report a wrong turning</h2>
   <p class="note" id="reportSite"></p>
   <label for="reportReason">What's wrong?</label>
   <select id="reportReason">
@@ -379,10 +698,10 @@ dialog#reportDlg textarea{min-height:96px}
     <option>Site looks like a clone or scam</option>
     <option>Something else</option>
   </select>
-  <label for="reportText">Correction note (copy and send it wherever you report issues)</label>
+  <label for="reportText">Map correction note (copy and send it wherever you report issues)</label>
   <textarea id="reportText" readonly></textarea>
   <div class="dlgrow">
-    <button class="primary" id="reportCopy" type="button">Copy report</button>
+    <button class="primary" id="reportCopy" type="button">Copy correction</button>
     <button id="reportClose" type="button">Close</button>
   </div>
   <p class="note" id="reportDone" role="status"></p>
@@ -533,7 +852,7 @@ var SITES = [
  "Prompts sent to their servers; free Classic images carry a small Pollinations logo.","ai image generator text to image open source"],
 ["Craiyon","https://www.craiyon.com/","aiimage",1,"The original DALL·E mini, still free",
  "Fast, playful AI images with style options.","Type a prompt, wait a few seconds, pick a result.",
- "Free with ads; faster queue on paid plans","No","server",
+ "Free, no sign-up: limited number of watermarked, public images; possible waits; retouch/upscale/SVG/video need paid credits","No","server",
  "Prompts sent to their servers.","ai image generator dall-e mini art"],
 ["Mage.space","https://www.mage.space/","aiimage",1,"Fast Stable Diffusion & Flux generation",
  "Snappy generator with many community models.","Enter a prompt, choose a model, generate.",
@@ -712,10 +1031,6 @@ var SITES = [
  "Real design tool with prototyping, free and open.","Design screens, prototype, export assets.",
  "Free cloud tier; self-hosting also free","Yes","server",
  "Designs stored in your Penpot account.","ui design figma alternative prototype open source"],
-["Vectr","https://vectr.com/","design",1,"Simple vector graphics editor",
- "Easy SVG editor for logos and illustrations.","Draw shapes, export SVG/PNG.",
- "Free; account to save online","Optional","mixed",
- "Saved designs stored online with an account.","vector editor svg logo illustration"],
 ["Boxy SVG","https://boxy-svg.com/","design",1,"Precise SVG editor in the browser",
  "Lightweight but exact vector editing, works offline as PWA.","Open or draw an SVG, export clean code/files.",
  "Free core editor","No","browser",
@@ -949,14 +1264,13 @@ var SITES = [
 ["Cockatoo", "https://www.cockatoo.com/", "stt", 1, "AI transcription for interviews & lectures", "Simple upload-and-transcribe service.", "Upload audio/video, download transcript.", "Free: unlimited full-length V4-Flash transcripts, no hour cap; V4-Pro previews up to 10/week", "Yes", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "transcribe interview lecture speech to text"],
 ["Giga Tools Local AI", "https://giga.tools/", "stt", 1, "Local AI: transcribe, TTS, OCR, bg removal", "AI models run in your browser, no uploads.", "Pick a tool; model downloads once, process locally.", "Free, no signup (per site)", "No", "browser", "Runs on your device — your files/text stay local unless the site itself says otherwise.", "transcribe tts ocr background local ai"],
 ["OCR2Edit", "https://www.ocr2edit.com/", "ocr", 1, "Convert scans & PDFs to editable text", "OCR plus PDF conversion tools.", "Upload a scan/PDF, convert, download.", "Free, no account, most of 14 apps: files up to 1 GB, 2 min per task, 1 task at a time, limited batch/AI, standard queue; 3 AI OCR engines are paid; ads on free", "No", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "ocr scan pdf editable text"],
-["Prepostseo Image to Text", "https://www.prepostseo.com/image-to-text", "ocr", 1, "Extract text from images free", "SEO-toolbox OCR with many languages.", "Upload an image, extract and copy text.", "Free with ads/limits (Unverified)", "No", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "ocr image to text extract"],
+["Prepostseo Image to Text", "https://www.prepostseo.com/image-to-text", "ocr", 1, "Extract text from images free", "SEO-toolbox OCR with many languages.", "Upload an image, extract and copy text.", "Free without sign-up (ads/captcha); no free numeric cap published on official pages — premium raises limits", "No", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "ocr image to text extract"],
 ["Yandex Translate", "https://translate.yandex.com/", "translate", 1, "Translate text, sites & images", "Strong translator with dictionary examples.", "Type, paste a URL or upload an image.", "Free for personal use; 10,000 characters input, file translation up to 5 MB", "No", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "translate language image website"],
 ["Linguee", "https://www.linguee.com/", "translate", 1, "Dictionary with real translated examples", "See words used in real bilingual texts.", "Search a word/phrase, read examples.", "Free, no account", "No", "web", "Mainly browse/download here — check the license or attribution rule before using assets commercially.", "dictionary translate examples language"],
 ["WordReference", "https://www.wordreference.com/", "translate", 1, "Dictionaries & verb conjugations", "Trusted language dictionaries and forums.", "Look up a word, check meanings/conjugations.", "Free with ads", "No", "web", "Mainly browse/download here — check the license or attribution rule before using assets commercially.", "dictionary language conjugation translate"],
 ["dict.cc", "https://www.dict.cc/", "translate", 1, "Community dictionary in many languages", "Fast word lookups, great for German/English.", "Type a word, get translations instantly.", "Free, no account", "No", "web", "Mainly browse/download here — check the license or attribution rule before using assets commercially.", "dictionary translate german language"],
 ["Glosbe", "https://glosbe.com/", "translate", 1, "Dictionary & translation memory", "Example sentences from real corpora.", "Search a phrase, see translations in context.", "Free core dictionary", "Optional", "web", "Mainly browse/download here — check the license or attribution rule before using assets commercially.", "dictionary translate examples phrases"],
 ["Translate.com", "https://www.translate.com/", "translate", 1, "Machine translation & human services", "Quick translator for text and documents.", "Paste text, choose languages, translate.", "Free machine translation: 500 characters/day", "Optional", "server", "Paid services discontinued (official pricing page says no new orders); free tool still live but very limited. Text is uploaded to their servers — avoid private or sensitive material.", "translate language document"],
-["iTranslate Web", "https://itranslate.com/", "translate", 1, "Translate text & voice in 100+ languages", "Clean translator with phrasebook.", "Type or speak, get translation.", "Free tier with limits (Unverified)", "Optional", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "translate language voice"],
 ["JSFiddle", "https://jsfiddle.net/", "coding", 1, "HTML/CSS/JS playground", "Classic front-end sandbox with shareable fiddles.", "Write code, run, share the link.", "Free public fiddles", "Optional", "mixed", "Partly in-browser, partly server — check what you upload before using private files.", "html css javascript playground code"],
 ["CodeSandbox", "https://codesandbox.io/", "coding", 1, "Online IDE for web projects", "Full project sandboxes with live preview.", "Start a template, code, share/deploy.", "Free workspace: 400 VM credits/month (about 40h on Nano VM), 20 Sandboxes per workspace; Browser Sandboxes don't use credits; VM Sandboxes freeze when credits run out", "Yes", "mixed", "Partly in-browser, partly server — check what you upload before using private files.", "ide react node code editor sandbox"],
 ["Replit", "https://replit.com/", "coding", 0, "Code, run & deploy in the browser", "IDE with AI help and hosting.", "Create a repl, code, run and share.", "Starter $0: free daily usage/Agent credits (amount not published), built-in database, publish 1 live project", "Yes", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "ide code python deploy ai"],
@@ -1037,7 +1351,7 @@ var SITES = [
 ["Photomath", "https://www.photomath.com/", "study", 1, "Scan maths problems for step-by-step help", "Camera maths solver by Google.", "Scan a problem with the app/web, see steps.", "Free core solving; Plus adds tutoring features", "Optional", "mixed", "Partly in-browser, partly server — check what you upload before using private files.", "maths solver scan homework steps"],
 ["Gemini Notebook (NotebookLM)", "https://notebooklm.google.com/", "study", 1, "AI notebook grounded in your sources", "Upload notes/PDFs, get summaries and audio overviews.", "Add sources, ask questions, generate overview.", "Free without an AI plan: 100 notebooks per user, 50 sources per notebook; limits subject to change", "Yes", "server", "Generated media may carry a visible watermark in India/Korea/Vietnam and SynthID marking. Files/text are uploaded to their servers — avoid private or sensitive material.", "ai notebook study summarize sources pdf"],
 ["Elicit", "https://elicit.com/", "study", 1, "AI research assistant for papers", "Find and summarize academic papers.", "Ask a research question, review paper table.", "Free Basic: unlimited search across 138M+ papers, unlimited summaries and chat with papers; Research Agent/Reports limited monthly usage", "Yes", "web", "Files/text are uploaded to their servers — avoid private or sensitive material.", "research papers academic ai literature"],
-["Consensus", "https://consensus.app/", "study", 1, "Answers from scientific research", "Search 200M+ papers for evidence-based answers.", "Ask a question, read consensus from studies.", "Free: limited monthly usage pool, Research Agent 10 messages/month", "Optional", "web", "Files/text are uploaded to their servers — avoid private or sensitive material.", "research science papers evidence answers"],
+["Consensus", "https://consensus.app/", "study", 1, "Answers from scientific research", "Search 200M+ papers for evidence-based answers.", "Ask a question, read consensus from studies.", "Free: unlimited paper searches, 10 Pro messages/month, 3 Deep reviews/month", "Optional", "web", "Files/text are uploaded to their servers — avoid private or sensitive material.", "research science papers evidence answers"],
 ["Semantic Scholar", "https://www.semanticscholar.org/", "study", 1, "AI-powered academic paper search", "Find papers, citations and TLDR summaries.", "Search a topic, explore papers/citations.", "Free, nonprofit (Allen Institute)", "Optional", "web", "Mainly browse/download here — check the license or attribution rule before using assets commercially.", "research papers academic search citations"],
 ["Google Scholar", "https://scholar.google.com/", "study", 0, "Search academic papers & citations", "The default scholarly search engine.", "Search papers, track citations, find PDFs.", "Free, no account needed", "Optional", "web", "Mainly browse/download here — check the license or attribution rule before using assets commercially.", "research papers academic scholar citations"],
 ["Project Gutenberg", "https://www.gutenberg.org/", "study", 1, "70,000+ free public-domain ebooks", "Classic books to read/download legally free.", "Search a book, download EPUB/Kindle/text.", "Free, no account", "No", "web", "Mainly browse/download here — check the license or attribution rule before using assets commercially.", "free books ebooks classics read"],
@@ -1169,7 +1483,7 @@ var SITES = [
 ["Internxt Send", "https://send.internxt.com/", "sharing", 1, "Send large files with encryption", "Privacy-focused file sending by Internxt.", "Upload files, share the link.", "Completely free: up to 5 GB at a time, up to 100 files, unlimited uses, link expires after 15 days, no account", "No", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "send large files share transfer"],
 ["Transfer.zip", "https://transfer.zip/", "sharing", 1, "Quick peer-to-peer file transfer", "Send files browser-to-browser via a link/code.", "Pick files, share link; keep tab open.", "Free Quick Transfers: no file-size limit, end-to-end encrypted, no storage; expires when tab closes", "No", "browser", "Partly in-browser, partly server — check what you upload before using private files.", "send files transfer peer to peer"],
 ["FilePizza", "https://file.pizza/", "sharing", 1, "Peer-to-peer file delivery in the browser", "Files go straight from your browser to theirs.", "Drop a file, share the link, keep tab open.", "Free, no account", "No", "mixed", "Partly in-browser, partly server — check what you upload before using private files.", "send files peer to peer share"],
-["ShareDrop", "https://www.sharedrop.io/", "sharing", 1, "AirDrop-style sharing between devices", "Send files to nearby devices via WebRTC.", "Open on both devices, tap to send.", "Free, no account", "No", "browser", "Runs on your device — your files are not uploaded. Still check the domain matches the card before use.", "share files airdrop nearby transfer"],
+["ShareDrop", "https://www.sharedrop.io/", "sharing", 1, "AirDrop-style sharing between devices", "Send files to nearby devices via WebRTC.", "Open on both devices, tap to send.", "Free, no account: direct browser-to-browser transfer, or share links up to 4 GB kept 3 days (20 GB / 7 days with free account)", "No", "mixed", "Direct mode is browser-to-browser; link mode uploads to a server. Check the domain matches the card.", "share files airdrop nearby transfer"],
 ["PDF4me", "https://www.pdf4me.com/", "pdf", 1, "PDF tools & document automation", "Convert, merge, compress, OCR and more.", "Pick a tool, upload, download.", "Free web tools: 4 actions then 1-hour cooling period, up to 4 documents/job, ads on free", "Optional", "web", "Files/text are uploaded to their servers — avoid private or sensitive material.", "pdf convert merge compress ocr"],
 ["GroupDocs Conversion", "https://products.groupdocs.app/conversion", "pdf", 1, "Convert documents between 100+ formats", "Word/PDF/Excel/image conversion by GroupDocs.", "Upload a file, choose format, download.", "Free online conversion, no registration; no daily/size cap published", "No", "server", "Files are stored on GroupDocs servers and auto-deleted after 24 hours — avoid private or sensitive material.", "convert pdf word excel document"],
 ["Aspose PDF Apps", "https://products.aspose.app/pdf", "pdf", 1, "Free PDF viewer, converter & editor apps", "View, convert, merge, sign PDFs online.", "Pick an app, upload, download result.", "Free online PDF tools, nothing to install; limits vary by tool (e.g. PDF Merger free up to 5 files)", "Optional", "server", "Files/text are uploaded to their servers — avoid private or sensitive material.", "pdf convert edit merge sign"],
@@ -1181,8 +1495,8 @@ var SITES = [
 ["Humaaans", "https://www.humaaans.com/", "design", 1, "Mix-and-match people illustrations", "Build diverse character scenes from parts.", "Combine bodies/outfits, export PNG/SVG.", "Free (CC0-style); check licence", "No", "web", "Mainly browse/download here — check the licence or attribution rule before using assets commercially.", "illustrations people characters design"],
 ["Open Peeps", "https://www.openpeeps.com/", "design", 1, "Hand-drawn character illustration library", "Sketchy, friendly people for presentations.", "Mix heads/bodies, download PNG/SVG.", "Free (CC0-style); check licence", "No", "web", "Mainly browse/download here — check the licence or attribution rule before using assets commercially.", "illustrations characters hand drawn"],
 ["SignWell","https://www.signwell.com/","pdf",0,"Send PDFs/documents for e-signature","E-signature service with a permanent free plan, audit trail and a reusable template.","Create a free account, upload the document, add signer fields, send by email; signers sign in the browser.","Free plan: 3 documents/month, 1 sender, 1 template, no credit card, does not expire","Yes","server","Documents are uploaded to SignWell servers — avoid highly sensitive files without checking retention.","sign pdf esign contract signature document signing"],
-["JPEG.rocks","https://jpeg.rocks/","compress",1,"Compress/optimize JPEG photos privately","Privacy-first JPEG optimizer using mozjpeg via WebAssembly, entirely client-side and open source.","Drop JPEGs, adjust quality, download smaller files; works offline after load.","Free; exact file count/size limit Unverified","No","browser","Lossy re-encode (not pixel-perfect); JPEG-focused. No cookies/local storage per official page; no watermark.","compress jpg jpeg optimizer shrink photo mozjpeg private"],
-["Cleanup.pictures","https://cleanup.pictures/","bg",1,"Remove objects, people or text from photos","AI inpainting: brush over an unwanted object/person/text and the background is reconstructed.","Drag in an image, paint over the area to remove, download the cleaned image.","Free with unlimited images; free export limited to 720px (Pro removes the size limit)","No","server","Photo and mask are uploaded to their servers; free export is small (720px), not print quality. Only remove watermarks from images you have rights to.","remove object erase person inpaint remove text photo cleanup"],
+["JPEG.rocks","https://jpeg.rocks/","compress",1,"Compress/optimize JPEG photos privately","Privacy-first JPEG optimizer using mozjpeg via WebAssembly, entirely client-side and open source.","Drop JPEGs, adjust quality, download smaller files; works offline after load.","Free in browser, no account; no file-size/count cap published on official pages","No","browser","Lossy re-encode (not pixel-perfect); JPEG-focused. No cookies/local storage per official page; no watermark.","compress jpg jpeg optimizer shrink photo mozjpeg private"],
+["Cleanup.pictures","https://cleanup.pictures/","bg",1,"Remove objects, people or text from photos","AI inpainting: brush over an unwanted object/person/text and the background is reconstructed.","Drag in an image, paint over the area to remove, download the cleaned image.","Free; export limited to 720px (Pro removes the size limit)","No","server","Photo and mask are uploaded to their servers; free export is small (720px), not print quality. Only remove watermarks from images you have rights to.","remove object erase person inpaint remove text photo cleanup"],
 ["miniPaint","https://viliusle.github.io/miniPaint/","image",1,"Photo editing with layers, PSD and filters","Free open-source (MIT) Photoshop-like editor running locally; even its AI tools run in the browser.","Open the editor, drop/paste an image or PSD, edit with layers/masks/filters, export PNG/JPG/WebP/PSD and more.","Completely free open-source (MIT), no account, no ads, images never uploaded","No","browser","Images are never uploaded per the project; heavy AI features need a modern browser. No watermark.","photo editor photoshop alternative psd layers remove background private"],
 ["Piskel","https://www.piskelapp.com/","image",1,"Pixel art and animated sprites","Free open-source sprite editor with frames, layers, onion skinning and live preview.","Create a sprite, draw frames, preview the animation, export GIF/PNG sprite sheet/ZIP.","Completely free, runs in browser, no account or upload; export before leaving, no autosave","No","browser","Work lives in the browser until exported — export often. Avoid piskel.net (unofficial lookalike). No watermark.","pixel art sprite animation gif maker game art"],
 ["DownSub","https://app.downsub.com/","video",1,"Download subtitles/transcripts from a video link","Paste a YouTube/Viki/Vimeo or other supported link and save its caption tracks as SRT, VTT, TXT and more.","Paste the link, pick a subtitle language (including auto-generated) and format, download or read the transcript.","Free $0 forever, no card, no account; single subtitle/transcript downloads free (AI translation/batch are Pro)","No","server","Only works if the video already has a caption track; downloaded captions remain subject to copyright.","youtube transcript subtitle downloader srt vtt captions video to text"],
@@ -1194,7 +1508,7 @@ var SITES = [
 ["JSON Crack","https://jsoncrack.com/","coding",0,"Visualise JSON/YAML/XML/CSV as a graph","Turns nested data into a zoomable node graph; also formats, validates, converts and generates types/schema.","Paste/upload data in the editor; the graph renders instantly; export PNG/JPEG/SVG.","Free open-source visualizer; data never stored on servers, everything on your device","No","browser","Data is processed on your device per the official site; avoid the ToDiagram handoff for sensitive data.","json viewer yaml xml csv graph formatter validator jq schema"],
 ["fffuel","https://fffuel.co/","design",1,"Generate SVG backgrounds, patterns and gradients","50+ small generative tools: mesh/fluid gradients, noise textures, seamless patterns, logo makers, palettes.","Open a generator, tweak sliders, copy the SVG code or download SVG/PNG.","Free with no sign-up and no usage limits per official pages","No","browser","Licence allows personal + commercial use with no attribution, but do not resell/redistribute the generated images as standalone assets.","svg generator background gradient pattern logo maker texture colour palette"],
 ["nomnoml","https://www.nomnoml.com/","diagram",1,"Draw UML diagrams from simple text","Class, component, use-case, state and flow diagrams written as compact text, with live preview.","Type code on the left, the diagram redraws on the right; export an image.","Free outright, MIT-licensed, no paid plan or cap found","No","browser","Work is saved only in browser localStorage with no guarantees — export anything important.","uml class diagram text to diagram flowchart use case component diagram"],
-["OneLook Reverse Dictionary","https://onelook.com/","writing",1,"Find the word you can describe but cannot remember","Reverse dictionary + thesaurus: describe a concept and get ranked candidate words, synonyms and pattern matches.","Type a description (e.g. urge to travel), press Enter, filter results, click a word for definitions.","Free web version, no account; usage cap Unverified","No","server","Queries are logged for 24 hours then deleted per official privacy note; verify a word's definition before using it.","reverse dictionary thesaurus find a word synonyms crossword anagram vocabulary"],
+["OneLook Reverse Dictionary","https://www.onelook.com/thesaurus/","writing",1,"Find the word you can describe but cannot remember","Reverse dictionary + thesaurus: describe a concept and get ranked candidate words, synonyms and pattern matches.","Type a description (e.g. urge to travel), press Enter, filter results, click a word for definitions.","Free search, no account; no query cap published on official pages","No","server","Queries are logged for 24 hours then deleted per official privacy note; verify a word's definition before using it.","reverse dictionary thesaurus find a word synonyms crossword anagram vocabulary"],
 ["PhET Interactive Simulations","https://phet.colorado.edu/","study",0,"Free interactive physics, chemistry, biology and maths sims","175 research-based HTML5 simulations from University of Colorado Boulder, in 133 languages.","Browse by subject/level, open a simulation, manipulate variables to see effects.","Simulations free to run on the website; no registration needed","No","browser","Free use is non-commercial/educational with attribution; commercial use needs a separate licence.","physics simulation chemistry maths science lab stem interactive learning"],
 ["Apertium","https://apertium.org/","translate",1,"Translate between related/under-served languages","Free open-source (GPL) rule-based translator, strong for pairs like Spanish-Catalan.","Pick a language pair, paste text or upload a document, get an instant translation.","Free open-source machine translation (GPL), 50 stable language pairs","No","server","Far fewer language pairs than Google/DeepL and rule-based quality — best for related languages.","open source translator catalan spanish document translation gpl"],
 ["EasyUpload","https://easyupload.io/","sharing",1,"Send large files by link","WeTransfer-style transfer with browser-side AES-256 encryption claimed on official pages.","Upload a file/folder, copy the link; the recipient downloads in the browser with no account.","No account: 4 GB per transfer, link lasts 3 days, 20 files/day. Free account: 20 GB per transfer, 7-day expiry","Optional","mixed","Trap to know: free transfers over 4 GB can be downloaded only once; keep transfers at or under 4 GB for group sharing.","send large files wetransfer alternative encrypted transfer 4gb"],
@@ -1236,7 +1550,7 @@ var SITES = [
 ["Fontpair","https://fontpair.co/all","design",1,"Find free font pairings","Curated Google Fonts + Fontshare heading/body pairings with previews and CSS.","Browse/search pairings, preview, copy CSS/import fonts.","3,000+ curated free pairings; all featured fonts free","No","web","Fonts load from Google Fonts/Fontshare (third-party requests); check each font's own license before logo/merch use; no watermark.","font pairings fonts typography google fonts heading body pair css"],
 ["Resumake","https://beta.resumake.io/","writing",1,"Build a resume PDF","Free open-source resume builder with live preview and print-ready PDF.","Fill sections, pick one of 13 templates, download PDF (JSON export also offered).","$0 forever; 13 templates; no watermark, ads or accounts","No","mixed","Saved in browser; resume data is sent to the server only to compile the PDF, then the temporary copy is deleted. Clearing browser storage loses the local save, so export a JSON backup.","resume builder cv pdf templates free no watermark open source"],
 ["Shots","https://shots.so/","design",1,"Screenshot and device mockups","Puts screenshots into iPhone/Android/MacBook/browser frames and social/App Store layouts.","Drop in a screenshot, pick device/layout/background, export the image.","Free image design/export, clean/no watermark; video export, higher quality and full toolkit are paid. Account only needed to save","Optional","mixed","Runs in browser per official site; server handling of uploads Unverified — avoid sensitive screenshots until upload/retention is confirmed. Free exports stated clean and commercial use allowed.","mockup screenshot iphone android macbook browser frame app store social device"],
-["SequenceDiagram.org","https://sequencediagram.org","diagram",1,"UML sequence and architecture diagrams","Text + drag-and-drop editor for sequence (and architecture) diagrams.","Type notation or drag participants/messages, export SVG/PNG/print-to-PDF.","Free web editor, no paid plan for the web app; limits Unverified","No","browser","All parsing, processing and drawing is client-side. Sharing URLs encode diagram data; optional Google Drive/OneDrive storage collects data via those services; no license imposed on output.","sequence diagram uml architecture diagram drag drop svg png"],
+["SequenceDiagram.org","https://sequencediagram.org","diagram",1,"UML sequence and architecture diagrams","Text + drag-and-drop editor for sequence (and architecture) diagrams.","Type notation or drag participants/messages, export SVG/PNG/print-to-PDF.","Free web editor, no account; no cap, paywall or paid plan published on official page","No","browser","All parsing, processing and drawing is client-side. Sharing URLs encode diagram data; optional Google Drive/OneDrive storage collects data via those services; no license imposed on output.","sequence diagram uml architecture diagram drag drop svg png"],
 ["Standard Ebooks","https://standardebooks.org/","study",1,"Download beautifully formatted public-domain ebooks","Volunteer-produced, proofread editions of classic books in EPUB/Kindle/Kobo formats.","Browse the catalogue, open a book, download the format for your ereader or read online.","Free of cost for the whole catalogue (over 1,560 ebooks); Patrons Circle only adds feeds/bulk downloads/voting, not the books","No","web","No DRM; books are U.S. public domain — check local copyright law outside the U.S.","free ebooks public domain classics epub kindle kobo books read standard"],
 ["Ptable","https://ptable.com/","study",1,"Interactive periodic table — properties, electrons, isotopes, compounds","Dynamic chemistry reference with temperature/state-of-matter and discovery-year sliders.","Hover/click any element to see properties, orbitals and isotopes, or use the Compounds tab.","Full table free with a single ad banner; optional $1/month Patreon removes ads","No","browser","Installable for offline use. Standard server logs, cookie-free Plausible analytics, one labeled ad banner.","periodic table chemistry elements isotopes electrons compounds science orbitals"],
 ["Tatoeba","https://tatoeba.org/","translate",1,"Find example sentences with translations in hundreds of languages","Open, volunteer-built database of sentences and their translations for language learners.","Search a word/phrase, filter by language, compare linked translations (some with native-speaker audio).","Free for any purpose (private/public/commercial); no account needed to search (account only to contribute); corpus downloadable (CC BY, some CC0)","Optional","server","Volunteer translations can contain errors — compare several examples; reuse requires CC BY attribution.","example sentences translations language learning tatoeba sentences audio vocabulary"],
@@ -1258,7 +1572,6 @@ var SITES = [
 ["Video2Edit", "https://www.video2edit.com/", "video", 1, "Convert, compress, cut & merge videos online", "All-in-one online video converter/editor for MP4, MOV, WEBM, MKV, AVI and more.", "Pick a tool, upload the file, choose settings, download the result.", "Free, no account: max file 1 GB, 3 tasks at once, 2 min per task, limited batch, most of 46 apps, limited AI; ads on free", "No", "server", "Videos uploaded to server; larger files and batch need subscription.", "video converter compress video cut merge mp4 no signup"],
 ["Python Tutor", "https://pythontutor.com/", "coding", 1, "Visualize code execution step by step", "Step forward/backward through Python, Java, C, C++ or JavaScript seeing variables, objects and stack frames.", "Paste a short program, click Visualize, step through the execution trace.", "Free, no account: about 1,000 executed steps (Python/Java/JavaScript), about 300 for C/C++; sandboxed, no file/network access", "No", "server", "Code runs on their server — do not paste secrets or private code; small programs only.", "visualize code debugger python java javascript dsa learn programming"],
 ["VisuAlgo", "https://visualgo.net/", "coding", 1, "Animated data-structure & algorithm visualizations", "24 visualization modules (sorting, heaps, BST, graphs) with e-Lecture mode and training quizzes, from NUS.", "Pick a module, enter your own input, step through the animation with pseudocode, take the quiz.", "Free at no cost to the global CS community; no usage cap stated", "Optional", "browser", "Dense interface, best on larger screens.", "algorithms data structures dsa sorting graphs visualization quiz"],
-["RegExr", "https://regexr.com/", "coding", 1, "Learn, build & test regular expressions", "Open-source regex tool with live match highlighting, explain/reference panel and community patterns (JavaScript & PCRE).", "Type a pattern, paste test text, matches update live; use Explain/Replace/Tests.", "Free open-source (GPL-3.0), no paid tier, no usage cap stated", "No", "browser", "Only JavaScript and PCRE flavours; ad-supported.", "regex regular expressions tester pattern matching developer"],
 ["CK-12", "https://www.ck12.org/", "study", 0, "Free digital textbooks, practice & simulations", "Nonprofit FlexBook textbooks (strong in maths/science) with interactive lessons, videos, simulations and practice.", "Browse by subject/grade, open a chapter, study then practise; optional free account saves progress.", "Free digital textbooks and practice; no paid tier for core content", "Optional", "web", "Mainly school level, US-curriculum aligned; non-commercial licence.", "textbooks flexbooks maths science practice school homework"],
 ["LottieFiles", "https://lottiefiles.com/free-animations", "design", 0, "Download free Lottie animations for web & apps", "Large library of lightweight vector animations as dotLottie/JSON, with an editor to recolour.", "Browse free animations, open one, download in your format, embed in site/app.", "Free plan: download up to 10 public animations/month, quota resets monthly", "Yes", "server", "Premium animations are paid; check each animation licence.", "lottie animation json loading animation web design app"],
 ["Pattern Monster", "https://pattern.monster/collections", "design", 1, "Generate seamless SVG background patterns", "Hundreds of repeatable tile patterns customizable by colour, stroke and scale; export SVG/PNG/CSS.", "Pick a pattern, adjust colours/parameters, copy CSS or download the tile.", "Patterns labelled free are free as PNG & CSS copy/download; premium/Pro patterns are paid; no published web download cap (separate API: free account key 500 requests/month)", "Optional", "browser", "Commercial licence is stated only for paid plans — check before commercial reuse.", "svg pattern background pattern seamless tile css background"],
@@ -1276,7 +1589,19 @@ var SITES = [
 ["Integral Calculator", "https://www.integral-calculator.com/", "study", 1, "Solve integrals with step-by-step working", "Symbolic integral solver showing substitution/parts/partial-fraction steps with graph.", "Type function, set variable/bounds, click Go; result, steps and graph appear.", "Free with ads; full step-by-step working not paywalled; no account; no published daily cap", "No", "mixed", "Your typed function is sent to their server for computation (Maxima). Ads on page.", "integral calculator antiderivative calculus integration steps maths solver homework"],
 ["AutoTracer", "https://www.autotracer.org", "image", 1, "Convert images to vector SVG/PDF/EPS/DXF", "Image vectorizer with style presets and detail controls; DXF suits plotters/lasers.", "Drop image, pick style, fine-tune, download vector file.", "Free, no sign-up; inputs up to 25 MB; outputs SVG/PDF/AI/EPS/DXF; ad-financed with per-visitor rate limits (exact numbers not published)", "No", "server", "Uploads processed on their server and a copy stored to improve the service — don't upload confidential artwork. No watermark.", "vectorize image to svg png to svg logo trace dxf eps"],
 ["Picjumbo", "https://picjumbo.com/", "media", 1, "Download free high-resolution stock photos", "Free photo library for backgrounds, blog headers and websites, new images daily.", "Search/browse, open a photo, download high-resolution file directly.", "All published photos free to download, no watermark, personal and commercial use, credit not required; optional paid PREMIUM collections", "No", "server", "Don't resell/redistribute the photo files; some photos lack model/property releases — clear people/brands for ads.", "free stock photos free images backgrounds wallpapers commercial use royalty free"],
-["SQL Online IDE", "https://sqliteonline.com", "coding", 1, "Run SQL & edit SQLite databases in browser", "SQL editor with SQLite/DuckDB/PGLite in-page plus server demo engines; import/export DB/CSV/JSON.", "Open editor, run queries on demo or imported database, browse tables, export results.", "Core editor free with no login; persistent private databases, AI hints and cloud storage are paid", "No", "mixed", "Official disclaimer: not intended for personal data — use non-sensitive data only, especially on server engines. Ads present.", "sql online sqlite editor run sql database viewer duckdb postgresql practice"]
+["SQL Online IDE", "https://sqliteonline.com", "coding", 1, "Run SQL & edit SQLite databases in browser", "SQL editor with SQLite/DuckDB/PGLite in-page plus server demo engines; import/export DB/CSV/JSON.", "Open editor, run queries on demo or imported database, browse tables, export results.", "Core editor free with no login; persistent private databases, AI hints and cloud storage are paid", "No", "mixed", "Official disclaimer: not intended for personal data — use non-sensitive data only, especially on server engines. Ads present.", "sql online sqlite editor run sql database viewer duckdb postgresql practice"],
+["pdfpix","https://pdfpix.com/","pdf",1,"Merge, compress, convert & redact PDFs — never uploaded","38 PDF tools that run entirely in your browser tab and verify their own output before download.","Pick a tool, open your PDF from disk, download the verified result.","Free: 38 tools, no account, no daily/task cap stated; big files limited only by your device","No","browser","Newer, lesser-known site — check the domain is exactly pdfpix.com. No upload, so privacy is strong.","pdf merge split compress convert redact sign browser private no upload"],
+["i2PDF","https://www.i2pdf.com/","pdf",1,"153 free PDF tools: edit, OCR, convert, compress","Huge PDF toolbox including Arabic/RTL PDF-to-Word and multilingual OCR.","Pick a tool, upload, adjust, download.","Free: all 153 tools, no paid subscription; per-tool file-size/page limits apply; no branding watermark","No","mixed","Some tools process on their servers (deleted within 30 minutes), some on-device — each tool states which. Ad-heavy.","pdf edit ocr convert word excel merge compress sign arabic"],
+["Aconvert","https://www.aconvert.com/","other",1,"Convert documents, ebooks, images, video, audio & archives","Old-school universal converter covering 263 formats, including obscure ones.","Pick a category/conversion, upload (batch supported), download.","100% free: documents/ebooks/archives up to 40 MB, image/video/audio up to 200 MB (video merger/extractor 1 GB); execution-time caps per category","No","server","Files uploaded and stored 1-2 hours before auto-delete; avoid sensitive files. Dated, ad-supported interface.","convert file document ebook image video audio archive format"],
+["PineTools","https://pinetools.com/c-images/","image",1,"Resize, crop, merge & bulk-edit images, plus 100s of small tools","No-frills suite of single-purpose tools: image effects, bulk image jobs, text, maths, colours.","Open the exact tool you need, upload/paste, download or copy the result.","Free tools with no account; no usage cap published on the official pages checked","No","web","Ad-supported and basic — great for one quick job, not a full editor. Processing location varies by tool.","image resize crop merge bulk invert sharpen text math color tools"],
+["AudioTrimmer Video Cutter","https://audiotrimmer.com/video-cutter/","video",1,"Trim/cut video (and audio) online, no watermark","Simple timeline cutter: trim, remove middle sections, change speed, mute, grab stills.","Choose a file, drag the timeline handles, press Trim/Export, download.","Free, no watermark; official guide states files up to 250 MB; no registration","No","server","File uploads to their servers in the background while you edit — avoid private footage.","video trim cut crop speed mute audio mp4 mov mkv no watermark"],
+["db<>fiddle","https://dbfiddle.uk/","coding",1,"Run SQL on real Postgres, MySQL, Oracle, SQL Server & more","Shareable SQL playground across many engines and versions, with permanent result links.","Pick engine/version, write SQL in batches, run, share the link.","Free, no account; max 1000 batches, 1 MB SQL total, 1 MB output per batch; submissions are CC0","No","server","Everything submitted is public/CC0 — never paste real or private data.","sql postgres mysql oracle sqlite sqlserver database query fiddle"],
+["Try It Online","https://tio.run/","coding",1,"Run code in hundreds of programming languages","Online interpreters for practical and recreational languages, with shareable permalinks.","Pick a language, type code and input, click run.","Free of charge, ad-free, no tracking cookies; no usage cap published on official page","No","server","Code is sent to a sandboxed server arena to execute — don't embed secrets in snippets.","code run compiler interpreter python java languages online execute"],
+["Blobmaker","https://blobmaker.app/","design",1,"Generate organic SVG blob shapes","Random blob generator; control complexity and contrast.","Adjust sliders, press the dice until you like it, download SVG or copy code.","Free generative tool; no cap published","No","browser","Single-purpose; check licence terms if using commercially at scale.","svg blob shape generator background design organic"],
+["Hero Patterns","https://heropatterns.com/","design",1,"Free repeatable SVG background patterns","Subtle tiling patterns with colour/opacity controls.","Pick a pattern, set foreground/background colour and opacity, copy CSS or download SVG.","Free — creator states it will always be free; no cap published","No","browser","Patterns are reported as CC BY 4.0 — give attribution and check current terms before commercial use.","svg pattern background texture css repeatable design"],
+["Uiverse","https://uiverse.io/","design",1,"Copy-paste open-source UI elements: buttons, loaders, cards","Community library of UI elements copyable as HTML/CSS, Tailwind, React or Figma.","Browse/search elements, open one, copy the code format you need.","100% free for personal and commercial use (MIT elements); no cap published","Optional","web","Account only needed to contribute/save. Separate paid AI section exists — the element library itself is free.","ui elements buttons loaders cards css tailwind react components copy"],
+["Slick Write","https://www.slickwrite.com","writing",1,"Proofread grammar, style, flow & vocabulary in depth","Long-running free checker with critique, structure, flow, vocabulary and statistics views.","Paste your text, click Check, work through the flagged issues by tab.","Free with no paid plan found; 200,000 characters (~30,000 words) per submission, longer text trimmed","No","web","Document autosaves to browser local storage — avoid on shared computers. No spelling checker.","grammar proofread style writing checker passive voice readability"],
+["Write & Improve with Cambridge","https://writeandimprove.com/","study",1,"Practise English writing with CEFR feedback","University of Cambridge tool: hundreds of tasks at all levels with automatic feedback.","Choose a task (or create your own), write, submit, revise from the feedback.","Free core tool with hundreds of tasks; no submission cap published","Optional","web","Use without registering, or create a profile to save work. CEFR level is an estimate, not an official qualification.","english writing practice cefr essay feedback cambridge study ielts"]
 ];
 
 /* ---------- Helpers ---------- */
@@ -1285,10 +1610,10 @@ function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=c
   if(text!=null)n.textContent=text;return n;}
 function domainOf(url){try{return new URL(url).hostname.replace(/^www\./,"");}catch(e){return url;}}
 var CHECKED_ON="1 Jan 2027";
-/* Hidden gem is reserved for roughly the top fifth of each category, ranked by
+/* Uncharted place is reserved for roughly the top fifth of each territory, ranked by
    the low-friction score below (checked limit, no signup, in-browser use).
    Famous names never get it, however good they are. */
-var GEM_SET={}; ["BentoPDF", "ezyZip", "PDFgear", "FreeFileConvert", "AvePDF", "BulkResizePhotos", "Birme", "Online PNG Tools", "Favicon.io", "PhotoEnhancer.co", "Xilfy Image Upscaler", "PicForge Image Compressor", "Optimizilla", "JPEG Optimizer", "Pixmunk Background Remover", "Stayput Background Remover", "LMArena", "Pi", "Lumo by Proton", "Craiyon", "Pollinations", "Dezgo", "instamp4", "ClipLime", "SayScreen Tools", "GetTezly", "VideoSmaller", "Smooth Clip Tools", "AudioMass", "Chrome Music Lab", "Online Sequencer", "Bear Audio Tool", "GetSongBPM", "ToolCMB Text & Audio", "AudioSaw Text to Speech", "SubtitleKit Text to Speech", "Omnibus Tools Text to Speech", "SpeechTexter", "Dictation.io", "Whisper Web", "Pixkoala Image to Text", "ZipTool OCR", "PixelTools OCR", "Linguee", "WordReference", "dict.cc", "LibreTranslate", "DevDocs", "JSONLint", "Transform Tools", "Animista", "GeoJSON.io", "CSS Gradient", "Hoppscotch", "Boxy SVG", "fffuel", "Realtime Colors", "Fontshare", "DaFont", "1001 Fonts", "Font Squirrel", "Lucide", "Heroicons", "Mermaid Live Editor", "Markmap", "RAWGraphs", "nomnoml", "tldraw", "ToffeeShare", "PairDrop", "Snapdrop", "ShareDrop", "FilePizza", "Vert.sh", "IT Tools", "Omni Calculator", "OptiPix", "NativeConvert", "FreelyIMG", "ZeroTools", "RevUpBrain Utilities", "WordCounter", "OpenResume", "Utilvo Academic Tools", "Thesaurus.com", "Dictionary.com", "Ptable", "LibriVox", "Standard Ebooks", "GeoGebra", "Photomath", "Semantic Scholar", "OpenStax", "Life of Pix", "StockSnap", "Gratisography", "Incompetech", "Free Music Archive", "MVSEP", "Language Transfer", "99Sounds", "Haikei", "SVGcode", "ForgePlug Transcriber", "PencilToText", "PhotoBGRemover", "LiveCodes", "Kleki"].forEach(function(n){GEM_SET[n]=1;});
+var GEM_SET={}; ["BentoPDF", "ezyZip", "PDFgear", "FreeFileConvert", "AvePDF", "BulkResizePhotos", "Birme", "Online PNG Tools", "Favicon.io", "PhotoEnhancer.co", "Xilfy Image Upscaler", "PicForge Image Compressor", "Optimizilla", "JPEG Optimizer", "Pixmunk Background Remover", "Stayput Background Remover", "LMArena", "Pi", "Lumo by Proton", "Craiyon", "Pollinations", "Dezgo", "instamp4", "ClipLime", "SayScreen Tools", "GetTezly", "VideoSmaller", "Smooth Clip Tools", "AudioMass", "Chrome Music Lab", "Online Sequencer", "Bear Audio Tool", "GetSongBPM", "ToolCMB Text & Audio", "AudioSaw Text to Speech", "SubtitleKit Text to Speech", "Omnibus Tools Text to Speech", "SpeechTexter", "Dictation.io", "Whisper Web", "Pixkoala Image to Text", "ZipTool OCR", "PixelTools OCR", "Linguee", "WordReference", "dict.cc", "LibreTranslate", "DevDocs", "JSONLint", "Transform Tools", "Animista", "GeoJSON.io", "CSS Gradient", "Hoppscotch", "Boxy SVG", "fffuel", "Realtime Colors", "Fontshare", "DaFont", "1001 Fonts", "Font Squirrel", "Lucide", "Heroicons", "Mermaid Live Editor", "Markmap", "RAWGraphs", "nomnoml", "tldraw", "ToffeeShare", "PairDrop", "Snapdrop", "ShareDrop", "FilePizza", "Vert.sh", "IT Tools", "Omni Calculator", "OptiPix", "NativeConvert", "FreelyIMG", "ZeroTools", "RevUpBrain Utilities", "WordCounter", "OpenResume", "Utilvo Academic Tools", "Thesaurus.com", "Dictionary.com", "Ptable", "LibriVox", "Standard Ebooks", "GeoGebra", "Photomath", "Semantic Scholar", "OpenStax", "Life of Pix", "StockSnap", "Gratisography", "Incompetech", "Free Music Archive", "MVSEP", "Language Transfer", "99Sounds", "Haikei", "SVGcode", "ForgePlug Transcriber", "PencilToText", "PhotoBGRemover", "LiveCodes", "Kleki", "pdfpix", "db<>fiddle"].forEach(function(n){GEM_SET[n]=1;});
 var FAMOUS_EXTRA={"Adobe Color":1,"AnkiWeb":1,"Grammarly":1,"Quizlet":1,"Google Fonts":1,
   "Unsplash":1,"Pexels":1,"Pixabay":1,"freeCodeCamp":1,"MDN Web Docs":1,"LanguageTool":1};
 function isGem(s){return !!GEM_SET[s[0]];}
@@ -1371,7 +1696,7 @@ var TASKS=[
  {label:"AI image generator",q:"ai image generator",keys:["ai image","image generator","text to image"],
   best:"Perchance AI Image Generator",runner:"Craiyon",
   why:"Perchance generates with styles and no account wall; speed varies with load.",
-  alt:"Craiyon is quicker and playful, with ads and a faster paid queue."},
+  alt:"Craiyon is quicker and playful and needs no account, but free images are limited, watermarked and public."},
  {label:"Send large files",q:"send large files",keys:["send large","send file","share file","transfer file","wetransfer"],
   best:"SwissTransfer",runner:"PairDrop",
   why:"SwissTransfer sends up to 50 GB free with no account, links lasting up to 30 days.",
@@ -1417,6 +1742,17 @@ var CAT_TASK={pdf:0,image:4,compress:2,bg:1,aichat:9,aiimage:10,video:3,audio:18
   ocr:5,translate:6,coding:null,design:20,diagram:12,sharing:11,writing:13,study:15,media:14,other:17};
 var BEST_RANK={};
 TASKS.forEach(function(t){BEST_RANK[t.best]=0;if(!(t.runner in BEST_RANK))BEST_RANK[t.runner]=1;});
+/* A territory has exactly one capital and one second city (its own task's
+   verdict). Winners of other tasks keep an honest Best pick / Runner-up badge
+   instead of a second capital in the wrong territory. */
+function verdictBadge(s){
+  var ti=CAT_TASK[s[2]],task=ti!=null?TASKS[ti]:null;
+  if(task&&s[0]===task.best)return["best","★ Capital"];
+  if(task&&s[0]===task.runner)return["runner","Second city"];
+  if(BEST_RANK[s[0]]===0)return["best","★ Best pick"];
+  if(BEST_RANK[s[0]]===1)return["runner","Runner-up"];
+  return null;
+}
 function taskForQuery(q){
   q=(q||"").toLowerCase().trim(); if(!q)return null;
   for(var i=0;i<TASKS.length;i++){
@@ -1608,7 +1944,7 @@ function filterSites(opts){
 
 /* ---------- State: in-tab, mirrored into the page link (hash) ---------- */
 var state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,
-  checkedOnly:false,favsOnly:false,sort:"match"};
+  checkedOnly:false,favsOnly:false,sort:"match",view:"atlas"};
 var favourites={},recent=[],compareList=[];
 var RUNS_LABEL={browser:"Runs in browser — no upload",server:"Uploaded to server",
   mixed:"Mixed — partly in browser",web:"Website — browse / download"};
@@ -1616,13 +1952,15 @@ function syncHash(){
   try{
     var p=[];
     if(state.query)p.push("q="+encodeURIComponent(state.query));
-    if(state.category!=="all")p.push("cat="+encodeURIComponent(state.category));
+    var catOut=state.category!=="all"?state.category:(journeyActive()&&activeCat!=="all"?activeCat:null);
+    if(catOut)p.push("cat="+encodeURIComponent(catOut));
     if(state.noSignup)p.push("ns=1");
     if(state.browser)p.push("br=1");
     if(state.gemsOnly)p.push("gem=1");
     if(state.checkedOnly)p.push("chk=1");
     if(state.favsOnly)p.push("favonly=1");
     if(state.sort!=="match")p.push("sort="+encodeURIComponent(state.sort));
+    if(state.view==="classic")p.push("view=classic");
     var favs=Object.keys(favourites);
     if(favs.length)p.push("fav="+encodeURIComponent(favs.join("|")));
     var hash=p.length?"#"+p.join("&"):"";
@@ -1644,6 +1982,7 @@ function readHash(){
       else if(k==="chk")state.checkedOnly=v==="1";
       else if(k==="favonly")state.favsOnly=v==="1";
       else if(k==="sort")state.sort=v;
+      else if(k==="view")state.view=(v==="classic"?"classic":"atlas");
       else if(k==="fav")v.split("|").forEach(function(n){if(BY_NAME[n])favourites[n]=1;});
     });
   }catch(e){}
@@ -1658,14 +1997,13 @@ function noteRecent(name){
 function cardFor(s){
   var card=el("article","card");
   var top=el("div","top");
-  if(s[0] in BEST_RANK)
-    top.appendChild(el("span","badge "+(BEST_RANK[s[0]]===0?"best":"runner"),
-      BEST_RANK[s[0]]===0?"★ Best pick":"Runner-up"));
-  if(isGem(s))top.appendChild(el("span","badge gem","◆ Hidden gem"));
+  var vb=verdictBadge(s);
+  if(vb)top.appendChild(el("span","badge "+vb[0],vb[1]));
+  if(isGem(s))top.appendChild(el("span","badge gem","◇ Uncharted place"));
   else if(isWellKnown(s))top.appendChild(el("span","badge well","Well-known"));
   top.appendChild(el("span","badge cat",CATS[s[2]]));
   top.appendChild(el("span","badge "+(limitChecked(s)?"checked":"unchecked"),
-    limitChecked(s)?"Limit checked":"Limit unverified"));
+    limitChecked(s)?"✓ Verified free":"Limit unverified"));
   card.appendChild(top);
 
   var h=el("h3");var a=el("a",null,s[0]);
@@ -1701,12 +2039,12 @@ function cardFor(s){
   card.appendChild(trust);
 
   var actions=el("div","cardactions");
-  var fav=el("button",null,favourites[s[0]]?"★ Favourited":"☆ Favourite");
+  var fav=el("button",null,favourites[s[0]]?"★ Saved":"☆ Save place");
   fav.type="button";fav.setAttribute("aria-pressed",favourites[s[0]]?"true":"false");
-  fav.setAttribute("aria-label","Favourite "+s[0]);
+  fav.setAttribute("aria-label","Save "+s[0]+" to your saved places");
   fav.addEventListener("click",function(){
     if(favourites[s[0]])delete favourites[s[0]];else favourites[s[0]]=1;
-    syncToggles();render(true);
+    syncToggles();render(true);refreshPreview(s);renderCompareTray();
   });
   actions.appendChild(fav);
   var cmp=el("button",null,compareList.indexOf(s[0])!==-1?"✓ Comparing":"⇄ Compare");
@@ -1716,11 +2054,11 @@ function cardFor(s){
     var i=compareList.indexOf(s[0]);
     if(i!==-1)compareList.splice(i,1);
     else{compareList.push(s[0]);if(compareList.length>3)compareList.shift();}
-    renderCompare();render(true);
+    renderCompare();render(true);refreshPreview(s);renderCompareTray();
   });
   actions.appendChild(cmp);
-  var rep=el("button",null,"⚑ Report");
-  rep.type="button";rep.setAttribute("aria-label","Report a problem with "+s[0]);
+  var rep=el("button",null,"⚑ Wrong turning?");
+  rep.type="button";rep.setAttribute("aria-label","Report a wrong turning for "+s[0]);
   rep.addEventListener("click",function(){openReport(s);});
   actions.appendChild(rep);
   card.appendChild(actions);
@@ -1760,8 +2098,8 @@ function renderVerdict(){
   var best=BY_NAME[task.best],runner=BY_NAME[task.runner];
   if(!best||!runner){box.className="verdict";return;}
   box.className="verdict show";
-  box.appendChild(el("h2",null,"Best pick for "+task.label.toLowerCase()+": "+task.best));
-  box.appendChild(el("p",null,task.why+" Runner-up: "+task.alt));
+  box.appendChild(el("h2",null,"★ Capital for "+task.label.toLowerCase()+": "+task.best));
+  box.appendChild(el("p",null,task.why+" Second city ("+task.runner+"): "+task.alt));
   box.appendChild(compareTable([best,runner]));
 }
 function renderCompare(){
@@ -1770,8 +2108,8 @@ function renderCompare(){
     box.className="comparebox";
     if(compareList.length===1){
       box.className="comparebox show";
-      box.appendChild(el("h2",null,"Comparing: "+compareList[0]));
-      box.appendChild(el("p","note","Add one or two more sites with their Compare buttons to see them side by side."));
+      box.appendChild(el("h2",null,"Comparing places: "+compareList[0]));
+      box.appendChild(el("p","note","Add one or two more places with their Compare buttons to see them side by side."));
     }
     return;
   }
@@ -1786,7 +2124,7 @@ function renderRecent(){
   var row=$("recentRow");row.textContent="";
   if(!recent.length){row.className="recent";return;}
   row.className="recent show";
-  row.appendChild(el("span",null,"Recently viewed (this tab):"));
+  row.appendChild(el("span",null,"Recently visited (this tab):"));
   recent.forEach(function(n){
     var b=el("button",null,n);b.type="button";
     b.addEventListener("click",function(){setQuery(n);});
@@ -1807,33 +2145,35 @@ function render(keepLimit){
   var more=$("showMore");
   if(results.length>shown.length){
     more.className="showmore show";
-    more.textContent="Show more sites ("+shown.length+" of "+results.length+" shown)";
+    more.textContent="Show more places ("+shown.length+" of "+results.length+" shown)";
   }else more.className="showmore";
 
   var isHome=!state.query&&state.category==="all"&&!state.noSignup&&!state.browser&&
     !state.gemsOnly&&!state.checkedOnly&&!state.favsOnly;
   $("bestSec").style.display=isHome?"":"none";
-  var title="Curated catalogue — best picks first";
-  if(state.favsOnly)title="Your favourites";
+  document.body.className=state.view==="classic"?"classic":(journeyActive()?"journey":"results");
+  var title=state.view==="classic"?"The catalogue — capitals first":"Places across the atlas — capitals first";
+  if(state.favsOnly)title="Your saved places";
   else if(state.query)title="Results for “"+state.query.slice(0,60)+"”";
   else if(state.category!=="all")title=CATS[state.category];
   $("resultTitle").textContent=title;
-  $("resultCount").textContent=results.length+" of "+SITES.length+" sites"+
+  $("resultCount").textContent="Showing "+results.length+" of "+SITES.length+" places"+
     (results.length>shown.length?" · showing first "+shown.length:"");
   $("rankNote").textContent=state.query
-    ?"Ranked by how well each site matches every word (typos tolerated), then checked limits, no signup and in-browser use. Sites with unverified limits sink unless they match best."
-    :"Ranked by best picks first, then checked limits, no signup and in-browser use — not A–Z, and not by how many sites exist.";
+    ?"Ranked by how well each place matches every word (typos tolerated), then checked limits, no signup and in-browser use. Places with unverified limits sink unless they match best."
+    :"Ranked by capitals first, then checked limits, no signup and in-browser use — not A–Z, and not by how many places exist.";
   $("empty").className="empty"+(results.length?"":" show");
   if(!results.length){
     var sugg=didYouMean(state.query);
     $("emptyText").textContent=state.favsOnly&&!Object.keys(favourites).length
-      ?"No favourites yet — tap ☆ Favourite on any card. Favourites live in this tab and in the page link, so bookmark the link to keep them."
+      ?"No saved places yet — tap ☆ Save place on any card. Saved places live in this tab and in the page link, so bookmark the link to keep your route."
       :(state.query
-        ?"No site matched “"+state.query.slice(0,60)+"” with the current filters."+
+        ?"No place matched “"+state.query.slice(0,60)+"” with the current filters."+
           (sugg?" Did you mean “"+sugg+"”?":" Try simpler task words, clear a filter, or pick a common task:")
-        :"No site matches the current filter combination. Try removing a filter or pick a common task:");
+        :"No place matches the current filter combination. Try removing a filter or pick a common task:");
   }
   renderVerdict();
+  updateAtlas(results);
   syncHash();
 }
 function didYouMean(q){
@@ -1852,7 +2192,7 @@ function buildCats(){
   var counts={};SITES.forEach(function(s){counts[s[2]]=(counts[s[2]]||0)+1;});
   var box=$("cats");box.textContent="";
   var all=el("button","chip");all.type="button";
-  all.appendChild(document.createTextNode("All categories"));
+  all.appendChild(document.createTextNode("All territories"));
   all.appendChild(el("span","n",String(SITES.length)));
   all.setAttribute("aria-pressed",state.category==="all"?"true":"false");
   all.addEventListener("click",function(){state.category="all";buildCats();render();});
@@ -1868,7 +2208,8 @@ function buildCats(){
     });
     box.appendChild(b);
   });
-  $("catsToggle").textContent="Categories"+(state.category==="all"?"":" · "+CATS[state.category])+" ▾";
+  $("catsToggle").textContent="Territories"+(state.category==="all"?"":" · "+CATS[state.category])+" ▾";
+  buildTerritories(counts);
 }
 $("filtersToggle").addEventListener("click",function(){
   var open=$("filterRow").classList.toggle("open");
@@ -1879,19 +2220,142 @@ $("catsToggle").addEventListener("click",function(){
   this.setAttribute("aria-expanded",open?"true":"false");
 });
 
+
+/* ---------- Atlas plate: territories = categories, places = sites ---------- */
+/* Cartographer's palette: deep ink for markers, muted tint for the field.
+   The background drifts tint to tint as you travel territory to territory. */
+var TERR_INK={pdf:"#b4552d",image:"#3d7a8c",compress:"#2e7f86",bg:"#8a5a9e",
+  aichat:"#4a5aa8",aiimage:"#b04a6e",video:"#c07a24",audio:"#3d8577",tts:"#6d9440",
+  stt:"#3d7fa8",ocr:"#a8871f",translate:"#3d6fa8",coding:"#3d8a52",design:"#c0653a",
+  diagram:"#6a5aa8",sharing:"#2e8a94",writing:"#b05a72",study:"#b08a1f",
+  media:"#8a6d4a",other:"#6d7268"};
+var TERR_TINT={pdf:"#ecd9ba",image:"#d3e2da",compress:"#cfe0e2",bg:"#e6d6e2",
+  aichat:"#d6dbec",aiimage:"#f0d6dc",video:"#f2e0c0",audio:"#d2e4d6",tts:"#e0eac9",
+  stt:"#d2e6ef",ocr:"#f4e9c0",translate:"#d2e0f0",coding:"#cfe9d4",design:"#f2dcc6",
+  diagram:"#dfd9ee",sharing:"#cbe7e3",writing:"#f4dbe0",study:"#f2e5ba",
+  media:"#e4dac9",other:"#dedacd"};
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII",
+  "XIV","XV","XVI","XVII","XVIII","XIX","XX"];
+var TERR_SHORT={pdf:"PDF & files",image:"Image",compress:"Compress",bg:"BG removal",
+  aichat:"AI chat",aiimage:"AI images",video:"Video",audio:"Audio",tts:"Text→voice",
+  stt:"Voice→text",ocr:"OCR",translate:"Translate",coding:"Coding",design:"Design",
+  diagram:"Diagrams",sharing:"Sharing",writing:"Writing",study:"Study",
+  media:"Free media",other:"More tools"};
+var terrEls={};
+function buildTerritories(counts){
+  var map=$("map"); if(!map)return;
+  map.textContent=""; terrEls={};
+  [[62,58],[84,80],[99,96]].forEach(function(r){
+    var o=el("div","contour");
+    o.style.width=r[0]+"%"; o.style.height=r[1]+"%";
+    map.appendChild(o);
+  });
+  var sun=el("button","allplaces"); sun.type="button";
+  sun.appendChild(el("span","rose","✦"));
+  sun.appendChild(document.createTextNode("All places"));
+  sun.appendChild(el("small",null,SITES.length+" charted"));
+  sun.setAttribute("aria-label","Show all "+SITES.length+" charted places");
+  sun.addEventListener("click",function(){
+    if(journeyActive()){window.scrollTo({top:0,behavior:reducedMotion()?"auto":"smooth"});return;}
+    state.category="all"; buildCats(); render();
+  });
+  map.appendChild(sun);
+  var POS={design:[37.4,79.3],coding:[87,51.1],study:[72,36.6],other:[28,52.4],
+    image:[65.9,82.3],video:[22.2,36.4],pdf:[16.1,71.3],media:[68,13.2],
+    audio:[89,81.1],sharing:[69.7,62.2],diagram:[19.9,13.1],writing:[43.7,10],
+    aichat:[31.9,23.2],aiimage:[10.5,55.2],tts:[46.3,88],translate:[35.8,62.8],
+    stt:[57,72.2],bg:[47.7,33.7],compress:[82.8,89],ocr:[88,65.6]};
+  var keys=Object.keys(CATS).filter(function(k){return counts[k];});
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","route-svg"); svg.setAttribute("viewBox","0 0 100 100");
+  svg.setAttribute("preserveAspectRatio","none"); svg.setAttribute("aria-hidden","true");
+  var pts=keys.map(function(k){var xy=POS[k]||[50,50];return xy[0]+","+xy[1];}).join(" ");
+  [["route-faint",null],["route-draw","100"]].forEach(function(cfg){
+    var pl=document.createElementNS("http://www.w3.org/2000/svg","polyline");
+    pl.setAttribute("class",cfg[0]); pl.setAttribute("points",pts);
+    if(cfg[1])pl.setAttribute("pathLength",cfg[1]);
+    svg.appendChild(pl);
+  });
+  map.appendChild(svg);
+  keys.forEach(function(key,i){
+    var xy=POS[key]||[15+(i%5)*18,15+Math.floor(i/5)*22];
+    var x=xy[0], y=xy[1];
+    var size=Math.round(26+Math.sqrt(counts[key])*4);
+    var b=el("button","terr"); b.type="button";
+    b.style.left=x+"%"; b.style.top=y+"%";
+    b.style.setProperty("--pc",TERR_INK[key]||"#6d7268");
+    b.style.setProperty("--pt",TERR_TINT[key]||"#dedacd");
+    b.style.setProperty("--ps",size+"px");
+    b.setAttribute("aria-pressed",state.category===key?"true":"false");
+    b.setAttribute("aria-label",CATS[key]+" territory — "+counts[key]+" places");
+    b.appendChild(el("span","marker"));
+    var lab=el("span","tlabel");
+    lab.appendChild(document.createTextNode(TERR_SHORT[key]||CATS[key]+" "));
+    lab.appendChild(el("span","n",String(counts[key])));
+    b.appendChild(lab);
+    b.addEventListener("click",function(){
+      if(journeyActive()){scrollToScene(key);return;}
+      state.category=(state.category===key?"all":key);
+      buildCats(); render(); jumpTop();
+    });
+    terrEls[key]=b;
+    map.appendChild(b);
+  });
+}
+function applyView(){
+  $("viewAtlas").setAttribute("aria-pressed",state.view!=="classic"?"true":"false");
+  $("viewClassic").setAttribute("aria-pressed",state.view==="classic"?"true":"false");
+}
+function updateAtlas(results){
+  applyView();
+  var map=$("map"); if(!map)return;
+  var searching=!!(state.query||state.noSignup||state.browser||state.gemsOnly||
+    state.checkedOnly||state.favsOnly);
+  var counts={};
+  if(searching){
+    var allOpts={query:state.query,category:"all",noSignup:state.noSignup,
+      browser:state.browser,gemsOnly:state.gemsOnly,checkedOnly:state.checkedOnly,
+      favsOnly:state.favsOnly,sort:"match"};
+    filterSites(allOpts).forEach(function(s){counts[s[2]]=(counts[s[2]]||0)+1;});
+  }
+  map.className="map"+(state.category!=="all"?" has-focus":"")+(searching?" searching":"");
+  $("plate").className="plate"+(state.category!=="all"?" focused":"");
+  Object.keys(terrEls).forEach(function(key){
+    var b=terrEls[key];
+    b.setAttribute("aria-pressed",state.category===key?"true":"false");
+    b.classList.toggle("match",searching&&!!counts[key]);
+    b.classList.toggle("nomatch",searching&&!counts[key]);
+    var n=b.querySelector(".n");
+    if(n){
+      var total=SITES.filter(function(s){return s[2]===key;}).length;
+      n.textContent=searching?((counts[key]||0)+" found"):String(total);
+    }
+  });
+}
+$("wholeAtlas").addEventListener("click",function(){
+  state.category="all"; buildCats(); render();
+  window.scrollTo({top:0,behavior:reducedMotion()?"auto":"smooth"});
+});
+$("viewAtlas").addEventListener("click",function(){
+  state.view="atlas"; forceResults=false; applyView(); render(true); jumpTop();
+});
+$("viewClassic").addEventListener("click",function(){
+  state.view="classic"; forceResults=false; applyView(); render(true); jumpTop();
+});
+
 /* Best-pick task cards + quick searches (first few visible, rest behind More) */
 var QUICK=["Convert PDF","Remove background","Compress video","OCR","Translate",
   "AI image generator","Text to speech","Transcribe audio","Send large files","Mind map",
   "Grammar checker","Free stock photos","Learn coding","AI video generator"];
 function setQuery(q){
-  state.query=q;$("q").value=q;render();
-  document.querySelector(".resultline").scrollIntoView({behavior:"smooth",block:"start"});
+  state.query=q;$("q").value=q;forceResults=false;render();
+  jumpTop();
 }
 TASKS.slice(0,12).forEach(function(t){
   var b=el("button","taskcard");b.type="button";
   b.appendChild(el("b",null,t.label));
-  var sp=el("span");sp.appendChild(el("span","pick","★ "+t.best));
-  sp.appendChild(document.createTextNode(" · runner-up "+t.runner));
+  var sp=el("span");sp.appendChild(el("span","pick","★ Capital: "+t.best));
+  sp.appendChild(document.createTextNode(" · second city "+t.runner));
   b.appendChild(sp);
   b.addEventListener("click",function(){setQuery(t.q);});
   $("taskGrid").appendChild(b);
@@ -1922,18 +2386,22 @@ var debounceTimer=null;
 $("q").addEventListener("input",function(e){
   if(debounceTimer)clearTimeout(debounceTimer);
   var value=e.target.value;
+  if(value.trim()&&journeyActive()){
+    document.body.className="results"; jumpTop();
+  }
   debounceTimer=setTimeout(function(){
     debounceTimer=null;
     state.query=value.trim().slice(0,200);
-    render();
+    forceResults=false; render();
+    if(!state.query)jumpTop();
   },140);
 });
 $("searchForm").addEventListener("submit",function(e){
   e.preventDefault();
   if(debounceTimer){clearTimeout(debounceTimer);debounceTimer=null;}
   state.query=$("q").value.trim().slice(0,200);
-  render();
-  document.querySelector(".resultline").scrollIntoView({behavior:"smooth",block:"start"});
+  forceResults=false; render();
+  jumpTop();
 });
 
 /* Filter toggles */
@@ -1943,8 +2411,15 @@ function syncToggles(){
   $("fGems").setAttribute("aria-pressed",state.gemsOnly?"true":"false");
   $("fChecked").setAttribute("aria-pressed",state.checkedOnly?"true":"false");
   var n=Object.keys(favourites).length;
-  $("fFavs").textContent="★ Favourites"+(n?" ("+n+")":"");
+  $("fFavs").textContent="★ Saved places"+(n?" ("+n+")":"");
   $("fFavs").setAttribute("aria-pressed",state.favsOnly?"true":"false");
+  document.querySelectorAll("#heroFilters .toggle").forEach(function(b){
+    b.setAttribute("aria-pressed",state[b.getAttribute("data-f")]?"true":"false");
+  });
+  var cf=$("chromeFav");
+  cf.textContent="★ Saved places"+(n?" ("+n+")":"");
+  cf.setAttribute("aria-pressed",state.favsOnly?"true":"false");
+  $("endFav").textContent="★ Your saved places"+(n?" ("+n+")":"");
 }
 [["fNoSignup","noSignup"],["fBrowser","browser"],["fGems","gemsOnly"],
  ["fChecked","checkedOnly"],["fFavs","favsOnly"]].forEach(function(pair){
@@ -1956,9 +2431,10 @@ $("sort").addEventListener("change",function(e){state.sort=e.target.value;render
 $("clearAll").addEventListener("click",function(){
   var favs=favourites;
   state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,
-    checkedOnly:false,favsOnly:false,sort:"match"};
+    checkedOnly:false,favsOnly:false,sort:"match",view:state.view};
   favourites=favs;
-  $("q").value="";$("sort").value="match";syncToggles();buildCats();render();
+  $("q").value="";$("sort").value="match";forceResults=false;
+  syncToggles();buildCats();render();jumpTop();
 });
 
 /* Honest headline stats, with denominators */
@@ -1969,21 +2445,22 @@ $("clearAll").addEventListener("click",function(){
   var checked=SITES.filter(limitChecked).length;
   function pct(n){return Math.round(n/SITES.length*100)+"%";}
   var box=$("stats");
-  [[SITES.length,"sites listed"],
+  [[SITES.length,"places charted"],
    [noSignup+" ("+pct(noSignup)+")","need no signup"],
    [local+" ("+pct(local)+")","run fully in your browser"],
    [checked+" ("+pct(checked)+")","with checked free limits"],
-   [gems,"hidden gems (top fifth per category)"]].forEach(function(pair){
+   [gems,"uncharted places (top fifth per territory)"]].forEach(function(pair){
     var d=el("div");d.appendChild(el("b",null,String(pair[0])+" "));
     d.appendChild(document.createTextNode(pair[1]));box.appendChild(d);
   });
+  $("endStats").innerHTML=box.innerHTML;
 })();
 
 /* Report a broken/wrong card: builds a copyable note, sends nothing. */
 var reportSite=null;
 function refreshReport(){
   if(!reportSite)return;
-  $("reportText").value="Free Sites Finder correction\nSite: "+reportSite[0]+
+  $("reportText").value="Free Tools Atlas map correction\nPlace: "+reportSite[0]+
     " ("+reportSite[1]+")\nProblem: "+$("reportReason").value+
     "\nCard currently says — free limits: "+reportSite[7]+
     "; signup: "+reportSite[8]+"; runs: "+RUNS_LABEL[reportSite[9]]+
@@ -2019,17 +2496,390 @@ $("showMore").addEventListener("click",function(){
   visibleLimit+=PAGE_SIZE;render(true);
 });
 
+
+/* ---------- Journey: territory plates, sticky preview, scroll FX ---------- */
+var forceResults=false, activeCat="all", pendingScene=null;
+var previewSiteByCat={}, sceneEls={};
+function jumpTop(){window.scrollTo({top:0,left:0,behavior:"instant"});}
+function journeyActive(){
+  return state.view!=="classic"&&!forceResults&&!state.query&&state.category==="all"&&
+    !state.noSignup&&!state.browser&&!state.gemsOnly&&!state.checkedOnly&&!state.favsOnly;
+}
+function scrollToScene(key){
+  var n=sceneEls[key]; if(!n)return;
+  var far=Math.abs(n.getBoundingClientRect().top)>window.innerHeight*1.6;
+  n.scrollIntoView({behavior:(reducedMotion()||far)?"instant":"smooth",block:"start"});
+}
+function reducedMotion(){
+  return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function setPreview(key,site){
+  var scene=sceneEls[key]; if(!scene||!site)return;
+  previewSiteByCat[key]=site[0];
+  var pane=scene.querySelector(".scene-preview");
+  pane.textContent=""; pane.appendChild(cardFor(site));
+  scene.querySelectorAll(".srow").forEach(function(r){
+    r.classList.toggle("active",r.getAttribute("data-name")===site[0]);
+  });
+}
+function refreshPreview(site){
+  Object.keys(previewSiteByCat).forEach(function(key){
+    if(previewSiteByCat[key]!==site[0])return;
+    var pane=sceneEls[key].querySelector(".scene-preview");
+    var btns=pane.querySelectorAll(".cardactions button");
+    if(btns[0]){btns[0].textContent=favourites[site[0]]?"★ Saved":"☆ Save place";
+      btns[0].setAttribute("aria-pressed",favourites[site[0]]?"true":"false");}
+    if(btns[1]){var on=compareList.indexOf(site[0])!==-1;
+      btns[1].textContent=on?"✓ Comparing":"⇄ Compare";
+      btns[1].setAttribute("aria-pressed",on?"true":"false");}
+  });
+}
+function adoptHashScene(){
+  if(state.category!=="all"&&state.view==="atlas"&&!state.query&&!state.noSignup&&
+     !state.browser&&!state.gemsOnly&&!state.checkedOnly&&!state.favsOnly){
+    pendingScene=state.category; state.category="all";
+  }
+}
+function pickCard(task,which,key){
+  var site=BY_NAME[which==="best"?task.best:task.runner];
+  var card=el("div","pick-card"+(which==="best"?" best":""));
+  card.appendChild(el("span","badge "+(which==="best"?"best":"runner"),
+    which==="best"?"★ Capital":"Second city"));
+  card.appendChild(el("h3",null,site[0]));
+  card.appendChild(el("p",null,which==="best"?task.why:task.alt));
+  var acts=el("div","pick-actions");
+  var prev=el("button","preview-btn","Preview details"); prev.type="button";
+  prev.addEventListener("click",function(){
+    setPreview(key,site);
+    var pane=sceneEls[key].querySelector(".scene-preview");
+    pane.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"nearest"});
+  });
+  acts.appendChild(prev);
+  var open=el("a","open-mini","Open site ↗");
+  open.href=site[1];open.target="_blank";open.rel="noopener noreferrer";
+  open.addEventListener("click",function(){noteRecent(site[0]);});
+  acts.appendChild(open);
+  card.appendChild(acts);
+  return card;
+}
+function buildScenes(){
+  var host=$("scenes"); host.textContent=""; sceneEls={};
+  var keys=Object.keys(CATS);
+  keys.forEach(function(key,idx){
+    var sites=filterSites({query:"",category:key,sort:"match"});
+    if(!sites.length)return;
+    var gems=sites.filter(isGem).length;
+    var noSignup=sites.filter(function(s){return s[8]==="No";}).length;
+    var local=sites.filter(function(s){return s[9]==="browser";}).length;
+    var sec=el("section","scene"); sec.id="scene-"+key;
+    sec.setAttribute("data-cat",key);
+    sec.setAttribute("aria-label",CATS[key]);
+    sec.style.setProperty("--pc",TERR_TINT[key]||"#dedacd");
+    var wrap=el("div","wrap");
+    var head=el("div","scene-head");
+    head.appendChild(el("div","scene-blob"));
+    var kick=el("span","scene-kicker");
+    var dot=el("span","cdot"); dot.style.background=TERR_INK[key]||"#6d7268";
+    dot.style.color=TERR_INK[key]||"#6d7268";
+    kick.appendChild(dot);
+    kick.appendChild(document.createTextNode("Plate "+(ROMAN[idx]||(idx+1))+" of "+keys.length+" · "+sites.length+" places charted"));
+    head.appendChild(kick);
+    var words=CATS[key].split(" ");
+    var cut=Math.max(1,Math.ceil(words.length/2));
+    var h=el("h2");
+    h.appendChild(el("span","hl-line",words.slice(0,cut).join(" ")));
+    if(words.length>cut)h.appendChild(el("span","hl-line",words.slice(cut).join(" ")+"."));
+    head.appendChild(h);
+    var meta=el("div","scene-meta");
+    [[sites.length,"places charted"],[gems,"uncharted ◇"],[noSignup,"need no signup"],
+     [local,"run in your browser"]].forEach(function(pair){
+      var d=el("div");d.appendChild(el("b",null,String(pair[0])+" "));
+      d.appendChild(document.createTextNode(pair[1]));meta.appendChild(d);
+    });
+    head.appendChild(meta);
+    wrap.appendChild(head);
+
+    var task=CAT_TASK[key]!=null?TASKS[CAT_TASK[key]]:null;
+    if(task&&BY_NAME[task.best]&&BY_NAME[task.runner]){
+      var verdict=el("div","scene-verdict");
+      verdict.appendChild(pickCard(task,"best",key));
+      verdict.appendChild(pickCard(task,"runner",key));
+      wrap.appendChild(verdict);
+    }else if(sites.length>1){
+      var fb=el("div","scene-verdict");
+      [0,1].forEach(function(i){
+        var site=sites[i];
+        var card=el("div","pick-card"+(i===0?" best":""));
+        card.appendChild(el("span","badge "+(i===0?"best":"runner"),
+          i===0?"★ Highest-ranked place here":"Also strong"));
+        card.appendChild(el("h3",null,site[0]));
+        card.appendChild(el("p",null,site[4]+". No single capital verdict for this "+
+          "territory — ranked honestly by checked limits, no signup and in-browser use — "+
+          frictionWhy(site)+"."));
+        var acts=el("div","pick-actions");
+        var prev=el("button","preview-btn","Preview details"); prev.type="button";
+        prev.addEventListener("click",function(){
+          setPreview(key,site);
+          sceneEls[key].querySelector(".scene-preview")
+            .scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"nearest"});
+        });
+        acts.appendChild(prev);
+        var open=el("a","open-mini","Open site ↗");
+        open.href=site[1];open.target="_blank";open.rel="noopener noreferrer";
+        open.addEventListener("click",function(){noteRecent(site[0]);});
+        acts.appendChild(open);
+        card.appendChild(acts);
+        fb.appendChild(card);
+      });
+      wrap.appendChild(fb);
+    }
+
+    var bodyEl=el("div","scene-body");
+    var pane=el("div","scene-preview");
+    pane.setAttribute("aria-live","polite");
+    pane.setAttribute("aria-label","Site details preview");
+    bodyEl.appendChild(pane);
+    var list=el("div","scene-list");
+    sites.forEach(function(site){
+      var row=el("button","srow"); row.type="button";
+      row.setAttribute("data-name",site[0]);
+      row.setAttribute("aria-label",site[0]+" — "+site[4]+". Show details");
+      row.appendChild(el("span","sdot"+(isGem(site)?" gem":"")));
+      var main=el("span","smain");
+      var name=el("span","sname",site[0]);
+      var vb2=verdictBadge(site);
+      if(vb2)name.appendChild(el("span","badge "+vb2[0],vb2[1]));
+      else if(isGem(site))name.appendChild(el("span","badge gem","◇ Uncharted"));
+      main.appendChild(name);
+      main.appendChild(el("span","stask",site[4]));
+      row.appendChild(main);
+      var sm=el("span","smeta",site[8]==="No"?"No signup":(site[8]==="Yes"?"Signup":"Signup optional"));
+      sm.appendChild(el("span",null,site[9]==="browser"?"In browser":
+        (site[9]==="server"?"Uploaded":(site[9]==="mixed"?"Partly local":"Website"))));
+      row.appendChild(sm);
+      row.addEventListener("click",function(){setPreview(key,site);});
+      row.addEventListener("mouseenter",function(){setPreview(key,site);});
+      row.addEventListener("focus",function(){setPreview(key,site);});
+      list.appendChild(row);
+    });
+    bodyEl.appendChild(list);
+    wrap.appendChild(bodyEl);
+
+    var next=el("div","scene-next");
+    var nb=el("button",null,idx<keys.length-1?
+      "Next territory: "+CATS[keys[idx+1]]+" ↓":"Last territory — to the colophon ↓");
+    nb.type="button";
+    nb.addEventListener("click",function(){
+      if(idx<keys.length-1)scrollToScene(keys[idx+1]);
+      else $("ending").scrollIntoView({behavior:reducedMotion()?"auto":"smooth"});
+    });
+    next.appendChild(nb);
+    wrap.appendChild(next);
+    sec.appendChild(wrap);
+    host.appendChild(sec);
+    sceneEls[key]=sec;
+    setPreview(key,task&&BY_NAME[task.best]?BY_NAME[task.best]:sites[0]);
+  });
+}
+function setActiveCat(key){
+  if(activeCat===key)return;
+  activeCat=key;
+  var name=key==="all"?"The whole atlas":CATS[key];
+  $("chromeCatName").textContent=name;
+  var dot=$("chromeDot");
+  var c=key==="all"?"#e8b34b":(TERR_INK[key]||"#6d7268");
+  dot.style.background=c; dot.style.color=c;
+  document.querySelectorAll("#terrMenu button").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("data-cat")===key);
+  });
+  if(journeyActive())syncHash();
+}
+function buildTerrMenu(){
+  var menu=$("terrMenu"); menu.textContent="";
+  var counts={};SITES.forEach(function(s){counts[s[2]]=(counts[s[2]]||0)+1;});
+  Object.keys(CATS).forEach(function(key){
+    if(!counts[key])return;
+    var b=el("button"); b.type="button"; b.setAttribute("data-cat",key);
+    var dot=el("span","cdot");
+    dot.style.background=TERR_INK[key]||"#6d7268";
+    dot.style.color=TERR_INK[key]||"#6d7268";
+    b.appendChild(dot);
+    b.appendChild(document.createTextNode(CATS[key]));
+    b.appendChild(el("span","n",String(counts[key])));
+    b.addEventListener("click",function(){
+      menu.classList.remove("open");
+      $("terrBtn").setAttribute("aria-expanded","false");
+      if(journeyActive()){scrollToScene(key);}
+      else{
+        state.category=key; forceResults=false;
+        buildCats(); render(); jumpTop();
+      }
+    });
+    menu.appendChild(b);
+  });
+}
+function renderCompareTray(){
+  var tray=$("compareTray"); tray.textContent="";
+  if(!compareList.length||!journeyActive()){tray.className="compare-tray";return;}
+  tray.className="compare-tray show";
+  tray.appendChild(el("span",null,"Comparing places: "+compareList.join(" · ")));
+  var view=el("button",null,compareList.length<2?"Add one more":"View comparison");
+  view.type="button";
+  view.addEventListener("click",function(){
+    if(compareList.length<2)return;
+    forceResults=true; render(); jumpTop();
+  });
+  tray.appendChild(view);
+  var clear=el("button","tray-clear","Clear"); clear.type="button";
+  clear.addEventListener("click",function(){
+    compareList=[]; renderCompare(); renderCompareTray(); render(true);
+  });
+  tray.appendChild(clear);
+}
+/* Scroll FX: cover scrub, territory blob scale, parchment tint drift.
+   One rAF-throttled handler; fully off under prefers-reduced-motion. */
+function hexRgb(hex){
+  return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
+}
+function driftColour(hex){ return hexRgb(hex); }
+var fxAnchors=[];
+function measureFx(){
+  fxAnchors=[];
+  function add(node,hex){
+    if(!node)return;
+    var r=node.getBoundingClientRect();
+    fxAnchors.push({y:r.top+window.scrollY+r.height/2,rgb:driftColour(hex)});
+  }
+  add($("heroTrack"),"#f3e9d2");
+  add($("bestSec"),"#efe3c6");
+  Object.keys(sceneEls).forEach(function(key){add(sceneEls[key],TERR_TINT[key]||"#dedacd");});
+  add($("ending"),"#e9dcc0");
+  fxAnchors.sort(function(a,b){return a.y-b.y;});
+}
+var fxQueued=false;
+function runFx(){
+  fxQueued=false;
+  if(reducedMotion()||!journeyActive())return;
+  var vh=window.innerHeight, y=window.scrollY;
+  var track=$("heroTrack");
+  var span=Math.max(1,track.offsetHeight-vh);
+  var hp=Math.min(1,Math.max(0,y/span));
+  track.style.setProperty("--hp",hp.toFixed(3));
+  Object.keys(sceneEls).forEach(function(key){
+    var sec=sceneEls[key], r=sec.getBoundingClientRect();
+    if(r.bottom<-200||r.top>vh+200)return;
+    var sp=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));
+    sec.style.setProperty("--sp",sp.toFixed(3));
+  });
+  if(fxAnchors.length){
+    var mid=y+vh/2, a=fxAnchors[0], b=fxAnchors[fxAnchors.length-1];
+    for(var i=0;i<fxAnchors.length-1;i++){
+      if(mid>=fxAnchors[i].y&&mid<=fxAnchors[i+1].y){a=fxAnchors[i];b=fxAnchors[i+1];break;}
+    }
+    if(mid<fxAnchors[0].y){a=b=fxAnchors[0];}
+    if(mid>fxAnchors[fxAnchors.length-1].y){a=b=fxAnchors[fxAnchors.length-1];}
+    var t=b.y>a.y?Math.min(1,Math.max(0,(mid-a.y)/(b.y-a.y))):0;
+    var rgb=a.rgb.map(function(v,i){return Math.round(v+(b.rgb[i]-v)*t);});
+    $("bgDrift").style.background="rgb("+rgb.join(",")+")";
+  }
+}
+function queueFx(){
+  if(fxQueued)return; fxQueued=true;
+  window.requestAnimationFrame(runFx);
+}
+function initJourneyFx(){
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          setActiveCat(en.target.getAttribute("data-cat"));
+        }
+      });
+    },{rootMargin:"-42% 0px -52% 0px"});
+    Object.keys(sceneEls).forEach(function(key){io.observe(sceneEls[key]);});
+    var heroIo=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting)setActiveCat("all");});
+    },{rootMargin:"-60% 0px -35% 0px"});
+    heroIo.observe($("heroTrack"));
+  }else{
+    Object.keys(sceneEls).forEach(function(key){sceneEls[key].classList.add("in");});
+  }
+  window.addEventListener("scroll",queueFx,{passive:true});
+  window.addEventListener("resize",function(){measureFx();queueFx();});
+  measureFx(); queueFx();
+}
+/* Chrome + journey controls */
+$("terrBtn").addEventListener("click",function(){
+  var open=$("terrMenu").classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest||!e.target.closest(".terr-wrap")){
+    $("terrMenu").classList.remove("open");
+    $("terrBtn").setAttribute("aria-expanded","false");
+  }
+});
+function goHome(){
+  var favs=favourites;
+  state={query:"",category:"all",noSignup:false,browser:false,gemsOnly:false,
+    checkedOnly:false,favsOnly:false,sort:"match",view:"atlas"};
+  favourites=favs; forceResults=false;
+  $("q").value="";$("sort").value="match";
+  syncToggles();buildCats();render();jumpTop();
+}
+$("wordmark").addEventListener("click",goHome);
+$("backJourney").addEventListener("click",goHome);
+$("skipJourney").addEventListener("click",function(){
+  var first=Object.keys(CATS)[0];
+  scrollToScene(first);
+});
+$("searchNow").addEventListener("click",function(){
+  jumpTop(); $("q").focus();
+});
+$("backTop").addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:reducedMotion()?"auto":"smooth"});
+});
+function toggleFavsOnly(){
+  state.favsOnly=!state.favsOnly; forceResults=false;
+  syncToggles(); render(); jumpTop();
+}
+$("chromeFav").addEventListener("click",toggleFavsOnly);
+$("endFav").addEventListener("click",toggleFavsOnly);
+document.querySelectorAll("#heroFilters .toggle").forEach(function(b){
+  b.addEventListener("click",function(){
+    var key=b.getAttribute("data-f");
+    state[key]=!state[key]; forceResults=false;
+    syncToggles(); render(); jumpTop();
+  });
+});
+
+
 /* Restore search/filters/favourites from the page link, then render. */
-readHash();
+readHash(); adoptHashScene();
 $("q").value=state.query;
 if($("sort").querySelector('option[value="'+state.sort+'"]'))$("sort").value=state.sort;
 else state.sort="match";
-buildCats();syncToggles();renderCompare();render();
+buildScenes(); buildTerrMenu();
+buildCats();syncToggles();renderCompare();render();renderCompareTray();
+initJourneyFx();
+if(pendingScene&&journeyActive()){
+  var target=pendingScene; pendingScene=null;
+  window.requestAnimationFrame(function(){
+    if(sceneEls[target])sceneEls[target].scrollIntoView({block:"start"});
+    setActiveCat(target);
+  });
+}
 window.addEventListener("hashchange",function(){
   var before=location.hash;
-  readHash();
+  readHash(); adoptHashScene();
   $("q").value=state.query;$("sort").value=state.sort;
   buildCats();syncToggles();render();
+  if(pendingScene&&journeyActive()){
+    var t=pendingScene; pendingScene=null;
+    if(sceneEls[t])sceneEls[t].scrollIntoView({block:"start"});
+    setActiveCat(t);
+  }
   if(location.hash!==before)syncHash();
 });
 </script>

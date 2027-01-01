@@ -1,5 +1,71 @@
 # Changelog
 
+## v12 — 2027-01-02 (543 sites)
+
+- Complete UI redesign: **The Free Tools Atlas**. The 20
+  categories are territories on numbered plates (Plate I–XX)
+  in a hand-drawn parchment atlas; each best pick is its
+  ★ Capital with a second city, hidden gems are ◇ Uncharted
+  places, search is the compass in the fixed chrome, and
+  favourites are Saved places on your route.
+- Cinematic scroll behaviour throughout (quality bar:
+  casadisolare.com, adapted — not copied): pinned cover
+  scrubbed by scroll with a self-drawing dashed expedition
+  route and rotating compass rose, parchment tint drifting
+  continuously territory to territory, line-reveal serif
+  headlines, sticky detail preview updating on hover/focus/tap,
+  and a colophon closing scene.
+- Search and filters break out instantly into dense ranked
+  results ("Showing N of 543", typo-tolerant search preserved);
+  clearing returns to the journey. Atlas/Classic toggle keeps
+  a plain list view, and prefers-reduced-motion disables
+  pinning, parallax and drift.
+- Catalogue unchanged from v11: same 543 sites (verified
+  byte-identical), 110 hidden gems, 0 unverified limits,
+  best-pick/runner-up verdicts, filters, sort, saved places,
+  recently visited, compare, report-a-problem and shareable
+  hash links all preserved. Coding, which has no verdict data,
+  honestly shows its highest-ranked places instead of a capital.
+- Tested on mobile and desktop: scroll journey forward/back,
+  skip journey, typo search mid-journey, filters, territory
+  jumps, sticky preview by tap/hover, favourites, Classic
+  toggle — no overflow, no console errors.
+- Note: v11 was staged locally on 2027-01-01 and is included
+  in this same push; the public share link still shows the
+  previous version until published.
+
+## v11 — 2027-01-01 (543 sites)
+
+- Cleared the last 4 unverified limits against official pages:
+  Prepostseo Image to Text, JPEG.rocks, OneLook Reverse
+  Dictionary (URL moved to onelook.com/thesaurus/) and
+  SequenceDiagram.org — each now states the confirmed position
+  (free, no cap published on official pages). No limit invented.
+  Unverified count is now 0 of 543 (down from 200 on 2026-12-29).
+- Removed 3: iTranslate Web (free translation is app-only, no
+  usable free web translator), Vectr (paid-only model, no free
+  plan) and RegExr (temporarily offline).
+- Added 12 newly researched and verified free sites: pdfpix,
+  i2PDF, Aconvert, PineTools, AudioTrimmer Video Cutter,
+  db<>fiddle, Try It Online, Blobmaker, Hero Patterns, Uiverse,
+  Slick Write and Write & Improve with Cambridge. Only pdfpix
+  and db<>fiddle marked hidden gems.
+- Spot-checked 12 existing links; corrected Craiyon (free images
+  limited/watermarked/public), Consensus (10 Pro messages +
+  3 Deep reviews/month), ShareDrop (link mode 4 GB/3 days,
+  mixed processing) and Cleanup.pictures (dropped unverified
+  unlimited claim). Haikei verified still free.
+- Totals: 543 sites, 543 checked limits (100%), 0 unverified,
+  110 hidden gems (20.3%). Best-pick verdicts unchanged except
+  Craiyon runner-up wording.
+- Tested: typo search, new-site searches, category chips,
+  No-signup/Runs-in-browser/Hidden-gems/Checked-limits-only
+  filters (checked-only hides zero), sort, favourites,
+  shareable-link hash restore, report dialog, empty and long
+  searches, mobile layout with no overflow and no console errors.
+- Note: the public share link still shows the previous version
+  until published.
+
 ## v10 — 2027-01-01 (534 sites)
 
 - Re-verified 19 of the 25 remaining unverified limits against

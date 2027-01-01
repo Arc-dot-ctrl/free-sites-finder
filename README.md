@@ -45,6 +45,8 @@ excluded.
 | [v8](versions/v8-516-sites/index.html) | 2026-12-30 | 516 | 14 additions, 6 removals (no longer free/duplicate), 94 unverified limits cleared; 106 still unverified, 106 hidden gems |
 | [v9](versions/v9-520-sites/index.html) | 2026-12-31 | 520 | 8 additions, 4 removals (dead/fake-free/trial-only), 80 unverified limits cleared; 25 still unverified, 106 hidden gems |
 | [v10](versions/v10-534-sites/index.html) | 2027-01-01 | 534 | 15 additions, 1 removal (Duplichecker tool page gone), 19 unverified limits cleared; 5 still unverified, 108 hidden gems |
+| [v11](versions/v11-543-sites/index.html) | 2027-01-01 | 543 | 12 additions, 3 removals (iTranslate app-only, Vectr paid-only, RegExr offline), last 4 unverified limits cleared — 0 unverified left, 110 hidden gems |
+| [v12](versions/v12-543-sites/index.html) | 2027-01-02 | 543 | Atlas UI redesign — categories as territories on numbered plates, best pick as ★ Capital, hidden gems as uncharted places, search as compass; cinematic scroll journey with instant search breakout and Classic view. Same 543-site catalogue as v11 |
 
 [`index.html`](index.html) at the repository root is always the latest
 version. Each version is a single self-contained HTML file — open it in any
