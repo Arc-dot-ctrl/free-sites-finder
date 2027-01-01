@@ -1,5 +1,43 @@
 # Changelog
 
+## v10 — 2027-01-01 (534 sites)
+
+- Re-verified 19 of the 25 remaining unverified limits against
+  official pages: Mage.space (300 one-time welcome Gems, account
+  required), ElevenLabs (10,000 credits/month), CloudConvert
+  (10 credits/day), VocalRemover.org, OCR2Edit, Translate.com
+  (500 characters/day; paid services discontinued), CodeSandbox,
+  Jumpshare, Symbolab, NotebookLM (renamed Gemini Notebook),
+  Clipdrop, Mermaid Chart, Groq Playground, GroupDocs Conversion,
+  Aspose PDF Apps, Privnote, SankeyMATIC, Video2Edit and
+  Pattern Monster. No limit was invented.
+- Removed 1: Duplichecker Image to Text (official tool URL
+  returns 404, no current replacement).
+- Still labelled "Limit unverified" (5): Prepostseo Image to
+  Text, iTranslate Web, JPEG.rocks, OneLook Reverse Dictionary
+  and SequenceDiagram.org — official pages publish no free cap;
+  retried in later runs.
+- Added 15 newly researched and verified free sites: ForgePlug
+  Transcriber, tl;dv, PencilToText, PocketWebTools Background
+  Remover, PhotoBGRemover, Compress-or-Die, Kagi Translate,
+  ImagineArt, ASCIIFlow, LiveCodes, Kleki, Integral Calculator,
+  AutoTracer, Picjumbo and SQL Online IDE. Candidates whose
+  limits could not be confirmed directly (Mathpix Snip, Baidu
+  Translate, Connected Papers, Kroki, Workupload) were held back.
+- Spot-checked SplitPhotos, Phosphor Icons, Mathigon and Ptable:
+  alive and free as listed, no removals.
+- Totals: 534 sites, 529 checked limits (99%), 5 still labelled
+  "Limit unverified" (down from 25), 108 hidden gems (20.2%).
+  Best-pick verdicts unchanged.
+- Tested: typo searches, new-site name searches, category chips,
+  No-signup/Runs-in-browser/Hidden-gems/Checked-limits-only
+  filters (checked-only hides exactly the 5 unverified), sort,
+  favourites, shareable-link hash restore, report dialog, empty
+  and long searches, mobile layout with no overflow and no
+  console errors.
+- Note: the public share link still shows the previous version
+  until published.
+
 ## v9 — 2026-12-31 (520 sites)
 
 - Re-verified the remaining 106 unverified limits against official
